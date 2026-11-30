@@ -3,6 +3,8 @@ import { Check, Copy, Mail, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "lucide-legacy";
 import { contact_blurb, location, social_links } from "@/config/personal.tsx";
 
+const [mailUser, mailDomain] = social_links.email.split("@");
+
 export function Contact() {
     const [copied, setCopied] = useState(false);
     const timer = useRef<number | undefined>(undefined);
@@ -36,7 +38,10 @@ export function Contact() {
 
             <div className="lg:border-l lg:border-[var(--h-line)] lg:pl-10 flex flex-col justify-center">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <span className="break-all text-[15px] font-medium text-[var(--h-fg)]">{social_links.email}</span>
+                    <span className="[overflow-wrap:anywhere] text-[15px] font-medium text-[var(--h-fg)]">
+                        {/* Prefer breaking before the @ on narrow screens */}
+                        {mailUser}<wbr />@{mailDomain}
+                    </span>
                     <button
                         type="button"
                         onClick={copy}

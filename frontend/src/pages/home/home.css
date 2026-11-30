@@ -12,6 +12,7 @@
   --h-accent: oklch(0.540 0.191 257.481);
   --h-accent-hover: oklch(0.49 0.191 257.481);
   --h-accent-subtle: oklch(0.955 0.02 257.5);
+  --h-seg: var(--h-surface);
   --h-positive: oklch(0.524 0.140 148.039);
   --h-line: oklch(0.19 0 0 / 0.08);
   --h-line-strong: oklch(0.19 0 0 / 0.16);
@@ -26,8 +27,9 @@
 }
 .dark .home {
   --h-canvas: oklch(0.16 0 0);
-  --h-surface: oklch(0.185 0 0);
-  --h-inset: oklch(0.21 0 0);
+  --h-surface: oklch(0.19 0 0);
+  --h-inset: oklch(0.232 0 0);
+  --h-seg: oklch(0.32 0 0);
   --h-fg: oklch(0.96 0 0); --h-soft: oklch(0.80 0 0); --h-muted: oklch(0.66 0 0);
   --h-accent: oklch(0.663 0.169 255.917);
   --h-accent-hover: oklch(0.72 0.15 255.917);
@@ -55,6 +57,9 @@
 
 .home .h-section { border-top: 1px solid var(--h-line); padding-block: 4rem; }
 @media (min-width: 768px) { .home .h-section { padding-block: 6rem; } }
+
+/* Shared two-column rows, so Experience, Education and Skills line up on one grid */
+@media (min-width: 768px) { .home .h-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 1.5rem; } }
 
 .home .h-h2 { font-size: 1.75rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
 .home .h-sub { margin-top: .5rem; font-size: 1rem; color: var(--h-soft); max-width: 60ch; }
@@ -84,6 +89,18 @@
 .home .h-btn-secondary:hover { background: var(--h-inset); }
 .home .h-icon-btn { width: 2.75rem; padding-inline: 0; }
 .home .h-btn-sm { height: 2rem; padding-inline: .75rem; font-size: .8125rem; }
+
+/* 44px touch targets on touch screens; mouse layouts stay compact */
+@media (pointer: coarse) {
+  .home .h-btn-sm, .home .h-seg { height: 2.75rem; }
+  .home .h-tap { min-height: 2.75rem; min-width: 2.75rem; display: inline-flex; align-items: center; }
+  .home header .h-theme { width: 2.75rem; height: 2.75rem; }
+}
+
+/* Narrow phones: keeps the nav on one line */
+@media (max-width: 359px) {
+  .home .h-container { padding-inline: 1rem; }
+}
 
 .home :is(a, button):focus-visible {
   outline: 2px solid var(--h-accent);

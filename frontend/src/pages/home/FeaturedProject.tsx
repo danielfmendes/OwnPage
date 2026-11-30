@@ -32,7 +32,7 @@ export function FeaturedProject({ project }: { project: Project }) {
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group mt-8 lg:mt-auto lg:pt-8 self-start inline-flex items-center gap-1 text-[15px] font-medium text-[var(--h-accent)] rounded-[var(--h-r-tag)] hover:underline underline-offset-4"
+                    className="h-tap group mt-8 lg:mt-auto lg:pt-8 self-start inline-flex items-center gap-1 text-[15px] font-medium text-[var(--h-accent)] rounded-[var(--h-r-tag)] hover:underline underline-offset-4"
                 >
                     Live demo
                     <ArrowUpRight className="size-4 transition-transform duration-[var(--h-dur)] ease-[var(--h-ease)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />

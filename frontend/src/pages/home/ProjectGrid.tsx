@@ -19,9 +19,9 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <h3 className="text-[1.125rem] font-semibold">More projects</h3>
                 <div
-                    role="tablist"
+                    role="group"
                     aria-label="Filter projects"
-                    className="inline-flex p-0.5 gap-0.5 rounded-[var(--h-r-control)] bg-[var(--h-inset)] ring-1 ring-[var(--h-line)]"
+                    className="flex w-full sm:w-auto p-0.5 gap-0.5 rounded-[var(--h-r-control)] bg-[var(--h-inset)] ring-1 ring-[var(--h-line)]"
                 >
                     {FILTERS.map((f) => {
                         const selected = filter === f.value;
@@ -29,13 +29,12 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                             <button
                                 key={f.value}
                                 type="button"
-                                role="tab"
-                                aria-selected={selected}
+                                aria-pressed={selected}
                                 aria-controls="project-grid"
                                 onClick={() => setFilter(f.value)}
-                                className={`h-8 px-3 text-[13px] font-medium rounded-[8px] transition-colors duration-[var(--h-dur)] ${
+                                className={`h-seg flex-auto h-8 px-1.5 sm:px-3 text-[13px] font-medium rounded-[8px] transition-colors duration-[var(--h-dur)] ${
                                     selected
-                                        ? "bg-[var(--h-surface)] text-[var(--h-fg)] shadow-[var(--h-shadow-rest)] ring-1 ring-[var(--h-line)]"
+                                        ? "bg-[var(--h-seg)] text-[var(--h-fg)] shadow-[var(--h-shadow-rest)] ring-1 ring-[var(--h-line)]"
                                         : "text-[var(--h-muted)] hover:text-[var(--h-fg)]"
                                 }`}
                             >
@@ -46,7 +45,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                 </div>
             </div>
 
-            <ul id="project-grid" role="tabpanel" className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <ul id="project-grid" className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {shown.map((p) => (
                     <li key={p.title} className="flex">
                         <ProjectCard project={p} />
@@ -71,7 +70,7 @@ function ProjectCard({ project }: { project: Project }) {
                 />
             </div>
             <h4 className="text-[1.125rem] leading-snug font-semibold">{project.title}</h4>
-            <p className="text-[15px] leading-relaxed text-[var(--h-soft)] line-clamp-4">{project.desc}</p>
+            <p className="text-[15px] leading-relaxed text-[var(--h-soft)]">{project.desc}</p>
             <ul className="mt-auto pt-2 flex flex-wrap gap-1.5" aria-label="Stack">
                 {project.stack.map((s) => (
                     <li key={s} className="h-chip">{s}</li>

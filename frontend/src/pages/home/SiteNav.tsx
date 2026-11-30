@@ -32,8 +32,8 @@ export function SiteNav() {
             }`}
             style={{ background: "color-mix(in oklch, var(--h-canvas) 80%, transparent)" }}
         >
-            <div className="h-container h-full flex items-center justify-between gap-6">
-                <a href="#top" className="text-[15px] font-semibold tracking-[-0.01em] rounded-[var(--h-r-tag)]">
+            <div className="h-container h-full flex items-center justify-between gap-3 md:gap-6">
+                <a href="#top" className="h-tap whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em] rounded-[var(--h-r-tag)]">
                     Daniel Freire Mendes
                 </a>
 
@@ -69,7 +69,7 @@ export function SiteNav() {
                         <FileDown className="size-4" aria-hidden />
                         CV
                     </a>
-                    <ThemeToggle className="size-10 text-[var(--h-soft)] hover:text-[var(--h-fg)] hover:bg-[var(--h-inset)] rounded-[var(--h-r-control)]" />
+                    <ThemeToggle className="h-theme size-10 text-[var(--h-soft)] hover:text-[var(--h-fg)] hover:bg-[var(--h-inset)] rounded-[var(--h-r-control)]" />
                 </div>
             </div>
         </header>

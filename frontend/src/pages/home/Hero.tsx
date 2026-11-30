@@ -11,7 +11,7 @@ export function Hero() {
         <section id="top" className="h-container pt-12 md:pt-24 pb-14 md:pb-20">
             <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[1fr_auto] lg:gap-12 lg:items-center">
                 <div className="rise order-2 lg:order-1">
-                    <p className="inline-flex items-center gap-2 rounded-[14px] border border-[var(--h-line-strong)] bg-[var(--h-surface)] px-3 min-h-7 py-1 text-[13px] leading-snug text-[var(--h-soft)]">
+                    <p className="inline-flex items-center gap-2 rounded-[14px] border border-[var(--h-line-strong)] bg-[var(--h-surface)] px-3 min-h-7 py-1 text-[13px] leading-snug text-[var(--h-soft)] text-balance">
                         <span aria-hidden className="shrink-0 size-2 rounded-full bg-[var(--h-positive)] text-[var(--h-positive)] live-ring" />
                         {availability}
                     </p>
@@ -32,24 +32,27 @@ export function Hero() {
                             <span className="sm:hidden">CV</span>
                             <span className="hidden sm:inline">Download CV</span>
                         </a>
-                        <a
-                            href={social_links.linkedin}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="LinkedIn profile"
-                            className="h-btn h-btn-secondary h-icon-btn"
-                        >
-                            <LinkedinIcon className="size-[18px]" aria-hidden />
-                        </a>
-                        <a
-                            href={social_links.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="GitHub profile"
-                            className="h-btn h-btn-secondary h-icon-btn"
-                        >
-                            <GithubIcon className="size-[18px]" aria-hidden />
-                        </a>
+                        {/* Grouped so the two icon buttons never wrap apart */}
+                        <div className="flex gap-3">
+                            <a
+                                href={social_links.linkedin}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="LinkedIn profile"
+                                className="h-btn h-btn-secondary h-icon-btn"
+                            >
+                                <LinkedinIcon className="size-[18px]" aria-hidden />
+                            </a>
+                            <a
+                                href={social_links.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="GitHub profile"
+                                className="h-btn h-btn-secondary h-icon-btn"
+                            >
+                                <GithubIcon className="size-[18px]" aria-hidden />
+                            </a>
+                        </div>
                     </div>
                 </div>
 
