@@ -33,10 +33,6 @@ export function Skills() {
     return (
         <div className="grid gap-3 md:gap-4 md:grid-cols-2 lg:grid-cols-3">
             <section className="h-card relative isolate overflow-hidden rounded-[var(--h-r-card)] p-5 md:p-6 md:col-span-2 flex flex-col">
-                <div
-                    aria-hidden
-                    className="h-graph absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_60%_at_100%_100%,#000_10%,transparent_70%)]"
-                />
                 <TileHeader tile={main} />
                 <div className="mt-5 grid gap-5 sm:grid-cols-3 sm:gap-6">
                     {main.groups.map((g, i) => (

@@ -1,7 +1,7 @@
 // TEMP (variant lab): hero variants B–D. A is Hero.
-import { ArrowRight, ArrowUpRight, FileDown, Mail, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarCheck, FileDown, Mail, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "lucide-legacy";
-import { cv_url, pitch, role, social_links } from "@/config/personal.tsx";
+import { availability_detail, availability_label, cv_url, pitch, role, social_links } from "@/config/personal.tsx";
 import { Portrait } from "./shared";
 
 function Actions() {
@@ -26,39 +26,30 @@ function Name({ className = "" }: { className?: string }) {
     );
 }
 
-// B: profile card, refined. Flat card on a hairline offset frame, facts as a divided row.
-// Text always comes first, so on phones it sits above the picture.
+// B: B's text on the left, A's round portrait with the dashed orbit on the right.
+// Text comes first in the markup, so on phones it sits above the photo.
 export function HeroProfile() {
-    const facts = [["Available", "Mar 2027"], ["Based in", "Lisbon"], ["GPA", "18.63 / 20"]];
     return (
         <section id="top" className="relative isolate overflow-hidden">
-            <div aria-hidden className="h-graph h-graph-fade absolute inset-0 -z-10" />
-            <div className="h-container pt-10 md:pt-16 pb-12 md:pb-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16 items-center">
-                <div className="rise">
+            <div className="h-container pt-10 md:pt-16 pb-12 md:pb-16 flex flex-col items-center gap-12 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:items-center">
+                <div className="rise w-full">
                     <p className="text-[15px] font-medium text-[var(--h-accent)]">{role}</p>
                     <Name className="mt-3" />
                     <p className="mt-5 max-w-[54ch] text-[17px] leading-relaxed text-[var(--h-soft)] text-pretty">{pitch}</p>
                     <div className="mt-8"><Actions /></div>
+                    <p className="mt-6 flex items-start gap-2 text-[14px] leading-snug text-[var(--h-muted)]">
+                        <CalendarCheck className="size-4 mt-px shrink-0 text-[var(--h-accent)]" aria-hidden />
+                        <span>{availability_label}. {availability_detail}.</span>
+                    </p>
                 </div>
 
-                <figure className="relative mx-auto w-full max-w-[320px] lg:max-w-none">
-                    <div aria-hidden className="absolute inset-0 translate-x-[14px] translate-y-[14px] rounded-[28px] border border-[var(--h-line-strong)] bg-[var(--h-accent-subtle)]" />
-                    <div className="relative rounded-[28px] bg-[var(--h-surface)] border border-[var(--h-line)] shadow-[var(--h-shadow-raise)] p-2">
-                        <Portrait sizes="340px" className="block w-full aspect-[5/5.4] object-cover object-[50%_22%] rounded-[22px] bg-[var(--h-inset)]" />
-                        <figcaption className="px-3 pt-4 pb-2">
-                            <p className="text-[16px] font-semibold leading-tight">Daniel Freire Mendes</p>
-                            <p className="mt-0.5 text-[13px] text-[var(--h-muted)]">MSc Business Analytics, Católica Lisbon</p>
-                            <dl className="mt-4 grid grid-cols-3 divide-x divide-[var(--h-line)] border-t border-[var(--h-line)] pt-3">
-                                {facts.map(([k, v], i) => (
-                                    <div key={k} className={i === 0 ? "pr-3" : "px-3"}>
-                                        <dt className="text-[11.5px] text-[var(--h-muted)]">{k}</dt>
-                                        <dd className="tnum mt-0.5 text-[14px] font-semibold whitespace-nowrap">{v}</dd>
-                                    </div>
-                                ))}
-                            </dl>
-                        </figcaption>
-                    </div>
-                </figure>
+                <div className="relative m-[18px] lg:mr-4 shrink-0">
+                    <span aria-hidden className="h-orbit" />
+                    <Portrait
+                        sizes="(min-width: 768px) 300px, 208px"
+                        className="relative block size-[208px] md:size-[300px] object-cover object-[50%_22%] rounded-full bg-[var(--h-inset)] border-[6px] md:border-8 border-[var(--h-surface)] shadow-[var(--h-shadow-raise)]"
+                    />
+                </div>
             </div>
         </section>
     );
@@ -80,12 +71,11 @@ export function HeroBento() {
                     <Portrait sizes="(min-width: 1024px) 260px, 50vw" className="block size-full object-cover object-[50%_22%] bg-[var(--h-inset)]" />
                 </div>
                 <div className="rounded-[var(--h-r-panel)] p-5 flex flex-col justify-between bg-[var(--h-fg)] text-[var(--h-canvas)]">
-                    <p className="text-[13px] opacity-70">Available from</p>
+                    <p className="text-[13px] opacity-70">Starting full-time</p>
                     <p className="mt-6 text-[clamp(1.5rem,3vw,2rem)] leading-none font-semibold tracking-[-0.03em]">Mar 2027</p>
-                    <p className="mt-2 text-[13px] opacity-70">Full-time</p>
+                    <p className="mt-2 text-[13px] opacity-70">Graduating Feb 2027</p>
                 </div>
                 <div className={`${tile} relative isolate overflow-hidden p-5 flex flex-col justify-between`}>
-                    <div aria-hidden className="h-graph absolute inset-0 -z-10 opacity-80" />
                     <MapPin className="size-5 text-[var(--h-accent)]" aria-hidden />
                     <div className="mt-6">
                         <p className="text-[17px] font-semibold leading-tight">Lisbon</p>
@@ -116,7 +106,7 @@ export function HeroArch() {
     const chips = [
         { t: "SQL, Python, TypeScript", cls: "left-[-18%] top-[18%]", d: "0s" },
         { t: "GPA 18.63 / 20", cls: "right-[-16%] top-[42%]", d: "1.2s" },
-        { t: "From Mar 2027", cls: "left-[-10%] bottom-[14%]", d: "2.1s" },
+        { t: "Graduating Feb 2027", cls: "left-[-10%] bottom-[14%]", d: "2.1s" },
     ];
     return (
         <section id="top" className="relative isolate overflow-hidden">

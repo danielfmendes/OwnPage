@@ -15,7 +15,7 @@ function TileIcon({ i }: { i: number }) {
 }
 
 // Round-2 languages row: name, level and six dots.
-const LEVEL_DOTS: Record<string, number> = { "A2–B1": 2, B1: 3, B2: 4, C1: 5, Native: 6 };
+const LEVEL_DOTS: Record<string, number> = { "A2/B1": 2, B1: 3, B2: 4, C1: 5, Native: 6 };
 function LanguagesDots() {
     return (
         <section className="h-card rounded-[var(--h-r-card)] p-5 md:p-6">
@@ -44,7 +44,6 @@ export function SkillsClustersDots() {
     return (
         <div className="space-y-4">
             <div className="h-card relative isolate overflow-hidden rounded-[var(--h-r-panel)] p-6 md:p-10">
-                <div aria-hidden className="h-graph absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,#000_20%,transparent_80%)]" />
                 <div className="grid gap-10 lg:grid-cols-3 lg:gap-8">
                     {skill_tiles.map((t, i) => (
                         <section key={t.label}>
@@ -81,7 +80,7 @@ const TIERS: [string, string, string[]][] = [
     ["Familiar", "Used in a course or a project", ["R", "Power BI", "Go", "Java", "Vue", "Tailwind CSS", "Cloudflare Workers", "D1"]],
 ];
 const RULER = ["A1", "A2", "B1", "B2", "C1", "C2", "Native"];
-const RULER_POS: Record<string, number> = { "A2–B1": 1.5, B1: 2, B2: 3, C1: 4, Native: 6 };
+const RULER_POS: Record<string, number> = { "A2/B1": 1.5, B1: 2, B2: 3, C1: 4, Native: 6 };
 
 export function SkillsTiers() {
     return (
@@ -193,7 +192,7 @@ export function SkillsTabs() {
                                     <circle cx="32" cy="32" r={r} fill="none" stroke="var(--h-inset)" strokeWidth="5" />
                                     <circle cx="32" cy="32" r={r} fill="none" stroke="var(--h-accent)" strokeWidth="5" strokeLinecap="round" strokeDasharray={`${c * l.share} ${c}`} />
                                 </svg>
-                                <span className="text-[12px] font-semibold">{l.level === "Native" ? "N" : l.level.replace("–", "/")}</span>
+                                <span className="text-[12px] font-semibold">{l.level === "Native" ? "N" : l.level}</span>
                             </span>
                             <span className="mt-2 text-[14px]">{l.name}</span>
                         </li>

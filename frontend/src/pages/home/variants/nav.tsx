@@ -18,6 +18,7 @@ const themeBtn = "h-theme size-9 text-[var(--h-soft)] hover:text-[var(--h-fg)] h
 const glass = { background: "color-mix(in oklch, var(--h-surface) 82%, transparent)" };
 
 // B: desktop keeps A's sticky bar; phones get a floating dock at the bottom instead of the chip row.
+// At the top nothing in the dock is active; the name in the bar carries the underline.
 export function NavBarDock() {
     const active = useActiveSection(IDS);
     return (
@@ -29,18 +30,6 @@ export function NavBarDock() {
                 style={glass}
             >
                 <ul className="flex w-max mx-auto">
-                    <li>
-                        <a
-                            href="#top"
-                            aria-label="Back to top"
-                            aria-current={active === TOP ? "true" : undefined}
-                            className={`grid place-items-center size-9 rounded-full text-[12px] font-semibold transition-colors ${
-                                active === TOP ? "bg-[var(--h-fg)] text-[var(--h-canvas)]" : "text-[var(--h-soft)]"
-                            }`}
-                        >
-                            DFM
-                        </a>
-                    </li>
                     {LINKS.map((l) => (
                         <li key={l.id}>
                             <a

@@ -1,11 +1,11 @@
 // TEMP (variant lab): experience + education variants B–D. A is the two Timelines side by side.
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { Briefcase, GraduationCap } from "lucide-react";
 import { education, experience, type TimelineItem } from "@/config/personal.tsx";
 import { Logo } from "../Timeline";
 import { formatPeriod, isCurrent } from "../period";
 import { SectionHeader } from "./shared";
-import { toYear } from "./utils";
+import { toYear, useDesktop } from "./utils";
 
 type Kind = "work" | "edu";
 type Entry = { item: TimelineItem; kind: Kind };
@@ -15,7 +15,7 @@ const work: Entry[] = experience.map((item) => ({ item, kind: "work" }));
 const byEnd = (a: Entry, b: Entry) => toYear(formatPeriod(b.item.period).end) - toYear(formatPeriod(a.item.period).end);
 const merged = [...edu, ...work].sort(byEnd);
 
-// Short labels for the chart rows (the config keeps the full names).
+// Short organisation names for tab labels (the config keeps the full names).
 const SHORT: Record<string, [string, string]> = {
     "Master of Science in Business Analytics": ["Católica Lisbon", "MSc Business Analytics"],
     "Bachelor of Science in Business Informatics": ["HAW Hamburg", "BSc Business Informatics"],
@@ -28,21 +28,8 @@ const org = (i: TimelineItem) => i.company ?? i.institution ?? "";
 const kindColor = (k: Kind) => (k === "work" ? "var(--h-accent)" : "var(--h-positive)");
 const years = (period: string) => {
     const [a, b] = Object.values(formatPeriod(period)).map((d) => d.split("/")[1]);
-    return a === b ? a : `${a}–${b}`;
+    return a === b ? a : `${a} - ${b}`;
 };
-
-const desktopQuery = "(min-width: 1024px)";
-function useDesktop() {
-    return useSyncExternalStore(
-        (cb) => {
-            const m = window.matchMedia(desktopQuery);
-            m.addEventListener("change", cb);
-            return () => m.removeEventListener("change", cb);
-        },
-        () => window.matchMedia(desktopQuery).matches,
-        () => true,
-    );
-}
 
 function Bullets({ items }: { items: string[] }) {
     return (
@@ -63,81 +50,108 @@ function KindTag({ kind }: { kind: Kind }) {
     );
 }
 
-// ---------- B: Gantt on desktop, compact timeline on phones ----------
+// ---------- B desktop: logo tabs with a richer detail panel ----------
 
-function Gantt() {
+const KIND_OF: Record<string, string> = {
+    "Master of Science in Business Analytics": "Master's degree",
+    "Bachelor of Science in Business Informatics": "Bachelor's degree",
+    "German Abitur": "School",
+    "Software Development Intern": "Internship",
+    "Working Student, Software Development & Data Science": "Working student",
+};
+const PLACE: Record<string, string> = {
+    "Master of Science in Business Analytics": "Lisbon",
+    "Bachelor of Science in Business Informatics": "Hamburg",
+    "German Abitur": "Großhansdorf",
+    "Software Development Intern": "Hamburg / Remote",
+    "Working Student, Software Development & Data Science": "Hamburg",
+};
+// Tools named in the bullets, shown as chips (only what the text itself mentions).
+const TOOLS = ["SQL", "Python", "React", "Vue 3", "Vuetify 3", "TypeScript", "Cypress", "GitHub Actions", "Go", "Random Forest", "XGBoost", "MySQL", "PostgreSQL", "AWS", "GCP", "Azure"];
+const toolsIn = (i: TimelineItem) => TOOLS.filter((t) => i.description.some((d) => d.includes(t)));
+const gradeIn = (i: TimelineItem) => i.description.join(" ").match(/GPA (\d+\.\d+\/\d+)|grade (\d+\.\d+\/\d+|\d\.\d)\b/i)?.slice(1).find(Boolean);
+
+function duration(period: string) {
+    const { start, end } = formatPeriod(period);
+    const [sm, sy] = start.split("/").map(Number);
+    const [em, ey] = end.split("/").map(Number);
+    const months = (ey - sy) * 12 + (em - sm) + 1;
+    const y = Math.floor(months / 12), m = months % 12;
+    return [y && `${y} ${y === 1 ? "year" : "years"}`, m && `${m} ${m === 1 ? "month" : "months"}`].filter(Boolean).join(", ");
+}
+
+function RichTabs() {
+    const groups: [string, Entry[]][] = [["Education", edu], ["Work", work]];
     const [sel, setSel] = useState(edu[0].item.title);
-    const from = 2020, to = 2027.5;
-    const pos = (y: number) => ((Math.max(from, Math.min(to, y)) - from) / (to - from)) * 100;
-    const ticks = Array.from({ length: Math.floor(to) - from + 1 }, (_, i) => from + i);
-    const selected = [...edu, ...work].find((e) => e.item.title === sel)!;
-    const { start, end } = formatPeriod(selected.item.period);
-
-    const group = (label: string, entries: Entry[]) => (
-        <div role="group" aria-label={label}>
-            <p className="grid grid-cols-[240px_1fr] items-center h-8">
-                <span className="text-[11.5px] font-medium text-[var(--h-muted)]">{label}</span>
-            </p>
-            <ul>
-                {entries.map(({ item, kind }) => {
-                    const p = formatPeriod(item.period);
-                    const s = toYear(p.start), e = toYear(p.end) + 1 / 12;
-                    const clipped = s < from;
-                    const on = item.title === sel;
-                    const [name, sub] = SHORT[item.title] ?? [org(item), item.title];
-                    return (
-                        <li key={item.title} className="grid grid-cols-[240px_1fr] items-center h-14">
-                            <button type="button" onClick={() => setSel(item.title)} className="text-left pr-4 min-w-0">
-                                <span className={`block text-[14px] leading-tight truncate ${on ? "font-semibold" : ""}`}>{name}</span>
-                                <span className="block mt-0.5 text-[12px] text-[var(--h-muted)] truncate">{sub}</span>
-                            </button>
-                            <span className="relative h-full">
-                                {ticks.map((y) => <span key={y} aria-hidden className="absolute top-0 bottom-0 w-px bg-[var(--h-line)]" style={{ left: `${pos(y)}%` }} />)}
-                                <button
-                                    type="button"
-                                    onClick={() => setSel(item.title)}
-                                    aria-pressed={on}
-                                    aria-label={`${item.title}, ${item.period}`}
-                                    className={`absolute top-1/2 -translate-y-1/2 h-6 rounded-full transition-[background-color,outline-color] ${clipped ? "rounded-l-none" : ""}`}
-                                    style={{
-                                        left: `${pos(s)}%`,
-                                        width: `${pos(e) - pos(s)}%`,
-                                        background: on ? kindColor(kind) : `color-mix(in srgb, ${kindColor(kind)} 30%, var(--h-surface))`,
-                                        outline: `2px solid ${on ? kindColor(kind) : "transparent"}`,
-                                        outlineOffset: 3,
-                                        maskImage: clipped ? "linear-gradient(90deg,transparent,#000 28px)" : undefined,
-                                    }}
-                                />
-                                {clipped && <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[11px] text-[var(--h-muted)] pointer-events-none">since {p.start.split("/")[1]}</span>}
-                            </span>
-                        </li>
-                    );
-                })}
-            </ul>
-        </div>
-    );
+    const cur = [...edu, ...work].find((e) => e.item.title === sel)!;
+    const { start, end } = formatPeriod(cur.item.period);
+    const current = isCurrent(end);
+    const grade = gradeIn(cur.item);
+    const tools = toolsIn(cur.item);
+    const facts: [string, string][] = [
+        ["Type", KIND_OF[cur.item.title] ?? (cur.kind === "work" ? "Work" : "Education")],
+        ["Where", PLACE[cur.item.title] ?? ""],
+        ["When", `${start} - ${end}`],
+        ["Duration", duration(cur.item.period)],
+        ...(grade ? [["Grade", grade] as [string, string]] : []),
+    ];
 
     return (
         <>
-            <div className="h-card rounded-[var(--h-r-card)] p-6">
-                <div className="relative ml-[240px] h-6 text-[12px] text-[var(--h-muted)]">
-                    {ticks.map((y) => <span key={y} className="tnum absolute -translate-x-1/2" style={{ left: `${pos(y)}%` }}>{y}</span>)}
-                </div>
-                {group("Education", edu)}
-                <div className="my-2 border-t border-[var(--h-line)]" />
-                {group("Work", work)}
+            <div className="flex gap-8" role="tablist" aria-label="Experience and education">
+                {groups.map(([label, entries]) => (
+                    <div key={label}>
+                        <p className="mb-2"><KindTag kind={label === "Work" ? "work" : "edu"} /></p>
+                        <div className="flex gap-2">
+                            {entries.map(({ item, kind }) => {
+                                const on = item.title === sel;
+                                return (
+                                    <button
+                                        key={item.title}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={on}
+                                        aria-label={`${SHORT[item.title]?.[0] ?? org(item)}, ${item.period}`}
+                                        onClick={() => setSel(item.title)}
+                                        className={`relative flex flex-col items-center justify-center gap-2 h-[96px] w-[160px] px-4 rounded-[var(--h-r-card)] border transition-colors [&_img]:max-h-9 [&_img]:max-w-full ${
+                                            on ? "bg-[var(--h-surface)] border-[var(--h-line-strong)] shadow-[var(--h-shadow-raise)]" : "border-transparent hover:bg-[var(--h-surface)] opacity-75 hover:opacity-100"
+                                        }`}
+                                    >
+                                        <Logo item={item} />
+                                        <span className="tnum text-[11.5px] text-[var(--h-muted)]">{years(item.period)}</span>
+                                        <span aria-hidden className={`absolute -bottom-px left-6 right-6 h-0.5 rounded-full transition-opacity ${on ? "opacity-100" : "opacity-0"}`} style={{ background: kindColor(kind) }} />
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
+                ))}
             </div>
-            <article id="education" key={sel} className="v-rise mt-4 h-card rounded-[var(--h-r-card)] p-8 grid gap-8 grid-cols-[200px_minmax(0,1fr)] scroll-mt-[72px]">
+            <article id="education" key={sel} role="tabpanel" className="v-rise mt-6 h-card rounded-[var(--h-r-panel)] p-10 grid gap-10 grid-cols-[minmax(0,1fr)_240px] scroll-mt-[72px]">
                 <div>
-                    <Logo item={selected.item} />
-                    <p className="mt-4"><KindTag kind={selected.kind} /></p>
-                    <p className="tnum mt-1 text-[13px] text-[var(--h-muted)]">{start}&nbsp;–&nbsp;{end}</p>
+                    <KindTag kind={cur.kind} />
+                    <h3 className="mt-2 text-[1.625rem] leading-snug font-semibold tracking-[-0.02em]">{cur.item.title}</h3>
+                    <p className="mt-1 text-[15px] text-[var(--h-soft)]">{org(cur.item)}</p>
+                    <Bullets items={cur.item.description} />
+                    {tools.length > 0 && (
+                        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tools mentioned">
+                            {tools.map((t) => <li key={t} className="h-chip-outline">{t}</li>)}
+                        </ul>
+                    )}
                 </div>
-                <div>
-                    <h3 className="text-[19px] leading-snug font-semibold">{selected.item.title}</h3>
-                    <p className="mt-0.5 text-[15px] text-[var(--h-soft)]">{org(selected.item)}</p>
-                    <Bullets items={selected.item.description} />
-                </div>
+                <dl className="border-l border-[var(--h-line)] pl-8 space-y-4 content-start">
+                    {facts.map(([k, v]) => (
+                        <div key={k}>
+                            <dt className="text-[12px] text-[var(--h-muted)]">{k}</dt>
+                            <dd className={`mt-0.5 font-semibold ${k === "Grade" ? "tnum text-[22px] tracking-[-0.02em]" : "text-[15px]"}`}>{v}</dd>
+                        </div>
+                    ))}
+                    {current && (
+                        <span className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-[var(--h-positive-subtle)] text-[var(--h-positive)] text-[12px] font-medium">
+                            <span aria-hidden className="size-1.5 rounded-full bg-current" />In progress
+                        </span>
+                    )}
+                </dl>
             </article>
         </>
     );
@@ -177,8 +191,8 @@ export function TimelineResponsive() {
     return (
         <div className="h-band">
             <section id="experience" className="h-container h-section">
-                <SectionHeader title="Experience & education" sub={desktop ? "Pick a row to see the details." : "Newest first."} />
-                {desktop ? <Gantt /> : <CompactTimeline />}
+                <SectionHeader title="Experience & education" sub={desktop ? "Pick a logo to see the details." : "Newest first."} />
+                {desktop ? <RichTabs /> : <CompactTimeline />}
             </section>
         </div>
     );
@@ -215,7 +229,7 @@ export function TimelineSpine() {
                                 <article className="h-card rounded-[var(--h-r-card)] p-5 text-left">
                                     <div className={`flex items-center justify-between gap-3 ${left ? "lg:flex-row-reverse" : ""}`}>
                                         <Logo item={item} />
-                                        <span className="tnum shrink-0 text-[12px] text-[var(--h-muted)]">{start} – {end}</span>
+                                        <span className="tnum shrink-0 text-[12px] text-[var(--h-muted)]">{start} - {end}</span>
                                     </div>
                                     <h3 className="mt-3 text-[16.5px] leading-snug font-semibold">{item.title}</h3>
                                     <p className="mt-0.5 text-[14px] text-[var(--h-muted)]">{org(item)}</p>

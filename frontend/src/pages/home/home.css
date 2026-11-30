@@ -126,17 +126,6 @@
   .home *, .home *::before, .home *::after { animation: none !important; transition: none !important; }
 }
 
-/* Graph paper behind the hero and the contact card, fading out towards the edges */
-.home .h-graph {
-  background-image:
-    linear-gradient(var(--h-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--h-grid) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: -1px -1px;
-}
-.home .h-graph-fade { mask-image: radial-gradient(ellipse 75% 70% at 70% 40%, #000 30%, transparent 75%); }
-@media (max-width: 1023px) { .home .h-graph-fade { mask-image: radial-gradient(ellipse 90% 60% at 50% 25%, #000 25%, transparent 75%); } }
-
 /* Portrait: round photo on a thick ring, with a dashed orbit carrying two data points */
 .home .h-orbit {
   position: absolute; inset: -18px; border-radius: 9999px;

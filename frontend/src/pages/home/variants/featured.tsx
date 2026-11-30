@@ -1,7 +1,7 @@
-// TEMP (variant lab): featured-project variants C–D. A (and B, your pick) is FeaturedProject.
+// TEMP (variant lab): featured-project variants B–D. A is FeaturedProject.
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import type { Project } from "@/config/personal.tsx";
+import { ArrowRight, ArrowUpRight, Check, FileDown, FileText } from "lucide-react";
+import { bachelor_thesis, type Project } from "@/config/personal.tsx";
 import { DashboardPlaceholder } from "../FeaturedProject";
 
 const shortDesc = "Guided self-service BI for small cafés, from point-of-sale data to forecasts.";
@@ -17,7 +17,90 @@ function DemoLink({ project }: { project: Project }) {
 
 function Tag({ project }: { project: Project }) {
     return (
-        <span className="inline-flex items-center h-6 px-2 rounded-[var(--h-r-tag)] bg-[var(--h-accent-subtle)] text-[var(--h-accent)] text-[13px] font-medium">{project.tag}</span>
+        <span className="self-start inline-flex items-center h-6 px-2 rounded-[var(--h-r-tag)] bg-[var(--h-accent-subtle)] text-[var(--h-accent)] text-[13px] font-medium">{project.tag}</span>
+    );
+}
+
+// Research questions of the MSc thesis, shortened from the introduction chapter.
+// Each points at the bullet (by index) that answers it.
+const RQS: { q: string; a: number }[] = [
+    { q: "Can a café's scattered data become one auditable model, without losing a euro?", a: 0 },
+    { q: "Does context-aware forecasting beat simple baselines for a single café?", a: 2 },
+    { q: "How can a dashboard adapt to data quality and still be trusted by non-experts?", a: 1 },
+];
+
+// B: A's card, with the left side framed as the thesis' three research questions,
+// and the Bachelor thesis as a slim card underneath.
+export function FeaturedResearch({ project }: { project: Project }) {
+    return (
+        <div className="h-container">
+            <article className="h-card rounded-[var(--h-r-panel)] overflow-hidden grid lg:grid-cols-2">
+                <div className="p-6 md:p-10 flex flex-col">
+                    <Tag project={project} />
+                    <h3 className="mt-4 text-[1.5rem] leading-tight font-semibold tracking-[-0.02em]">Café BI</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-[var(--h-soft)]">{shortDesc}</p>
+
+                    <p className="mt-6 text-[12px] font-medium text-[var(--h-muted)]">Three research questions</p>
+                    <ol className="mt-3 space-y-4">
+                        {RQS.map((r, i) => (
+                            <li key={r.q} className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-3">
+                                <span className="v-mono inline-flex items-center justify-center h-6 rounded-[var(--h-r-tag)] bg-[var(--h-accent-subtle)] text-[var(--h-accent)] text-[11.5px] font-semibold">RQ{i + 1}</span>
+                                <div>
+                                    <p className="text-[15px] font-medium leading-snug">{r.q}</p>
+                                    <p className="mt-1 flex gap-1.5 text-[14px] leading-snug text-[var(--h-soft)]">
+                                        <Check className="size-4 mt-px shrink-0 text-[var(--h-positive)]" aria-hidden />
+                                        {project.bullets?.[r.a]}
+                                    </p>
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
+
+                    <ul className="mt-6 flex flex-wrap gap-2" aria-label="Stack">
+                        {project.stack.map((s) => <li key={s} className="h-chip">{s}</li>)}
+                    </ul>
+                    <div className="mt-8 lg:mt-auto lg:pt-8"><DemoLink project={project} /></div>
+                </div>
+                <div className="bg-[var(--h-inset)] border-t lg:border-t-0 lg:border-l border-[var(--h-line)] p-5 md:p-8 flex items-center">
+                    <DashboardPlaceholder />
+                </div>
+            </article>
+            <BachelorThesis />
+        </div>
+    );
+}
+
+// The Bachelor thesis: deliberately smaller than the MSc card, with the German PDF to download.
+function BachelorThesis() {
+    const t = bachelor_thesis;
+    return (
+        <article className="mt-3 h-card rounded-[var(--h-r-card)] p-5 md:p-6 grid gap-5 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center">
+            <span aria-hidden className="hidden md:grid place-items-center size-11 rounded-[var(--h-r-control)] bg-[var(--h-inset)] text-[var(--h-soft)]">
+                <FileText className="size-5" />
+            </span>
+            <div className="min-w-0">
+                <p className="flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--h-muted)]">
+                    <span className="inline-flex items-center h-6 px-2 rounded-[var(--h-r-tag)] bg-[var(--h-inset)] text-[var(--h-soft)] font-medium">{t.context}, {t.year}</span>
+                    <span>Grade {t.grade}</span>
+                </p>
+                <h3 className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <span lang="de" className="text-[17px] font-semibold leading-snug">{t.title}</span>
+                    <span className="text-[14px] text-[var(--h-muted)]">({t.title_en})</span>
+                </h3>
+                <p className="mt-1.5 max-w-[80ch] text-[14px] leading-relaxed text-[var(--h-soft)]">{t.desc}</p>
+                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Stack">
+                    {t.stack.map((s) => <li key={s} className="h-chip-outline">{s}</li>)}
+                </ul>
+            </div>
+            <div className="flex flex-col items-start md:items-end gap-1.5">
+                <a href={t.pdf} download className="h-btn h-btn-secondary">
+                    <FileDown className="size-4" aria-hidden />
+                    Download PDF
+                    <span className="inline-flex items-center h-5 px-1.5 rounded-[5px] bg-[var(--h-inset)] text-[11px] font-semibold text-[var(--h-soft)]">DE</span>
+                </a>
+                <span className="text-[12px] text-[var(--h-muted)]">Written in German, {t.pages} pages</span>
+            </div>
+        </article>
     );
 }
 

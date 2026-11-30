@@ -98,7 +98,6 @@ export function ProjectsPanels({ projects }: { projects: Project[] }) {
                                     on ? "bg-[var(--h-surface)] border-[var(--h-line-strong)] shadow-[var(--h-shadow-raise)]" : "bg-[var(--h-inset)] border-[var(--h-line)]"
                                 }`}
                             >
-                                <div aria-hidden className={`h-graph absolute inset-0 -z-10 transition-opacity ${on ? "opacity-60" : "opacity-0"}`} />
                                 <span aria-hidden className={`grid place-items-center size-10 shrink-0 rounded-[var(--h-r-control)] transition-colors ${on ? "bg-[var(--h-accent)] text-[var(--h-on-accent)]" : "bg-[var(--h-accent-subtle)] text-[var(--h-accent)]"}`}>
                                     <Icon className="size-5" />
                                 </span>

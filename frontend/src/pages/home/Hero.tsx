@@ -9,7 +9,6 @@ const portraitSizes = "(min-width: 768px) 300px, 208px";
 export function Hero() {
     return (
         <section id="top" className="relative isolate overflow-hidden">
-            <div aria-hidden className="h-graph h-graph-fade absolute inset-0 -z-10" />
             <div className="h-container pt-10 md:pt-16 pb-10 md:pb-12 flex flex-col gap-12 lg:grid lg:grid-cols-[1fr_auto] lg:gap-16 lg:items-center">
                 <div className="rise order-2 lg:order-1">
                     <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[13px] leading-5 min-[440px]:rounded-full min-[440px]:border min-[440px]:border-[var(--h-line)] min-[440px]:bg-[var(--h-surface)] min-[440px]:p-1 min-[440px]:pr-3.5 min-[440px]:shadow-[var(--h-shadow-rest)]">

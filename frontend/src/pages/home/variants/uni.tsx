@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { academic_projects, type AcademicProject } from "@/config/personal.tsx";
+import { useDesktop } from "./utils";
 
 type Degree = "MSc" | "BSc";
 const degree = (p: AcademicProject): Degree => (p.context.startsWith("MSc") ? "MSc" : "BSc");
@@ -82,7 +83,7 @@ export function UniByYear() {
         <div className="h-container">
             <h3 className="text-[1.125rem] font-semibold">From university</h3>
             <p className="mt-1 text-[15px] text-[var(--h-muted)]">Thesis, course and team projects without a live demo, by year.</p>
-            <div className="mt-6 grid gap-8 md:grid-cols-3 md:gap-4">
+            <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 md:gap-4 [&>section]:min-w-0">
                 {years.map((y) => (
                     <section key={y} aria-label={y}>
                         <p className="flex items-center gap-3 mb-3">
@@ -92,11 +93,9 @@ export function UniByYear() {
                         <ul className="space-y-3">
                             {academic_projects.filter((p) => p.year === y).map((p) => (
                                 <li key={p.title} className="h-card rounded-[var(--h-r-card)] p-4">
-                                    <div className="flex items-center justify-between gap-2">
-                                        <DegreeBadge p={p} />
-                                        <span className="text-[12px] text-[var(--h-muted)] truncate">{detail(p)}</span>
-                                    </div>
+                                    <DegreeBadge p={p} />
                                     <p className="mt-3 text-[15px] font-semibold leading-snug">{p.title}</p>
+                                    <p className="mt-0.5 text-[12.5px] leading-snug text-[var(--h-muted)]">{detail(p)}</p>
                                     <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--h-soft)]">{p.desc}</p>
                                     <div className="mt-3"><Chips items={p.stack} /></div>
                                 </li>
@@ -162,4 +161,9 @@ export function UniMasterDetail() {
             </div>
         </div>
     );
+}
+
+// B: by year (C) on desktop, the richer rows on phones.
+export function UniResponsive() {
+    return useDesktop() ? <UniByYear /> : <UniRows />;
 }

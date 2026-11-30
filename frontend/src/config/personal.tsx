@@ -127,11 +127,39 @@ export const academic_projects: AcademicProject[] = [
         stack: ["Python", "GCP", "LLMs"],
     },
     {
-        title: "Database performance benchmarking",
-        context: "BSc thesis, HAW Hamburg",
+        title: "Work-from-home impact study",
+        context: "MSc team project, Foundation of Statistics, team of 4",
         year: "2025",
-        desc: "An automated benchmark platform: 22 sysbench test patterns run MySQL and PostgreSQL in Docker through GitHub Actions, covering indexes, partitioning, views, replication and data types. The right index made selective queries about 7 times faster.",
-        stack: ["SQL", "Lua", "GitHub Actions", "Python"],
+        desc: "A consulting case for a call centre that sent part of its staff home after building damage. We merged five tables of panel data and estimated the effect on performance, promotion and quitting with difference-in-differences models (pooled OLS, first differences, fixed effects).",
+        stack: ["R", "R Markdown", "plm"],
+    },
+    {
+        title: "Food-delivery database",
+        context: "MSc group project, Database Management",
+        year: "2026",
+        desc: "From an ER model to a relational schema with integrity constraints and SQL DDL, then a star schema loaded with INSERT-SELECT. OLAP queries with ROLLUP, CUBE and GROUPING SETS analyse sales by restaurant, location and time, menu trends and drivers.",
+        stack: ["PostgreSQL", "SQL", "draw.io"],
+    },
+    {
+        title: "Supply-chain simulation",
+        context: "BSc team project, Business Informatics III, team of 4",
+        year: "2024",
+        desc: "An Excel simulation of a bike manufacturer: demand forecast, ordering, parts production, warehouse and output, with Solver for capacity planning, KPIs such as stock coverage and lead time, and disruption scenarios like a supplier outage or a Suez Canal blockage.",
+        stack: ["Excel", "VBA", "Solver"],
+    },
+    {
+        title: "HomeFixr business plan",
+        context: "BSc team project, Entrepreneurship, team of 3",
+        year: "2024",
+        desc: "A 46-page business plan for a platform to book tradespeople and handymen, with market and competitor analysis, app mockups, and revenue and liquidity planning.",
+        stack: ["Excel", "Financial planning"],
+    },
+    {
+        title: "Data warehouse and OLAP labs",
+        context: "BSc labs, Business Informatics II and Database Design, team of 2",
+        year: "2023",
+        desc: "ETL transformations in Pentaho Kettle, a Mondrian OLAP cube queried with MDX through Saiku, Tableau dashboards, and ER and data warehouse models with SQL scripts.",
+        stack: ["Pentaho", "MDX", "SQL", "Tableau"],
     },
     {
         title: "Farm simulator",
@@ -148,6 +176,19 @@ export const academic_projects: AcademicProject[] = [
         stack: ["React", "Swift", "Java", "Spring Boot"],
     },
 ];
+
+// Bachelor thesis, shown as a small card under the MSc thesis. The PDF is in German.
+export const bachelor_thesis = {
+    title: "Performance-Optimierung von Datenbanken",
+    title_en: "Database performance optimisation",
+    context: "BSc thesis, HAW Hamburg",
+    year: "2025",
+    grade: "14/15",
+    desc: "An automated benchmark platform: 22 sysbench test patterns run MySQL and PostgreSQL in Docker through GitHub Actions, covering indexes, partitioning, views, replication and data types. The right index made selective queries about 7 times faster.",
+    stack: ["MySQL", "PostgreSQL", "sysbench", "Lua", "Docker", "GitHub Actions"],
+    pdf: "/thesis/Bachelorarbeit_Daniel_Freire_Mendes.pdf",
+    pages: 81,
+};
 
 export interface TimelineItem {
     title: string;

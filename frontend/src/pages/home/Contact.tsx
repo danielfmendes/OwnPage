@@ -27,8 +27,6 @@ export function Contact() {
 
     return (
         <div className="h-card relative isolate overflow-hidden rounded-[var(--h-r-panel)] p-6 sm:p-8 md:p-12 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 [&>*]:min-w-0">
-            {/* Same graph paper as the hero, so the page opens and closes on it */}
-            <div aria-hidden className="h-graph absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_60%_80%_at_0%_0%,#000_10%,transparent_70%)]" />
             <div>
                 <h2 className="h-h2">Let's talk</h2>
                 <p className="mt-3 max-w-[44ch] text-[17px] leading-relaxed text-[var(--h-soft)]">{contact_blurb}</p>
