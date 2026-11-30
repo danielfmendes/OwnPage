@@ -1,0 +1,62 @@
+/* TEMP (variant lab): styles only the B–D variants use. Delete with the lab. */
+.home .v-mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0; }
+
+@keyframes v-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.home .v-rise { animation: v-rise var(--h-slow) var(--h-ease) both; }
+
+/* Dark tokens on a block, whatever the page theme */
+.home .v-force-dark {
+  --h-canvas: oklch(0.17 0.008 257.5);
+  --h-surface: oklch(0.21 0.008 257.5);
+  --h-inset: oklch(0.25 0.008 257.5);
+  --h-fg: oklch(0.96 0 0); --h-soft: oklch(0.80 0 0); --h-muted: oklch(0.64 0 0);
+  --h-accent: oklch(0.70 0.15 255.9);
+  --h-accent-subtle: oklch(0.70 0.15 255.9 / .16);
+  --h-on-accent: oklch(0.16 0 0);
+  --h-positive: oklch(0.72 0.17 145.6);
+  --h-line: oklch(0.96 0 0 / 0.10);
+  --h-line-strong: oklch(0.96 0 0 / 0.2);
+  --h-grid: oklch(0.96 0 0 / 0.06);
+  --h-shadow-rest: none; --h-shadow-raise: 0 20px 40px rgb(0 0 0 / 40%);
+  color-scheme: dark;
+}
+.home .v-force-dark .h-btn-primary { color: var(--h-on-accent); }
+
+/* Marker-pen highlight behind the role */
+.home .v-highlight {
+  background: linear-gradient(transparent 58%, var(--h-accent-subtle) 58%, var(--h-accent-subtle) 92%, transparent 92%);
+  padding-inline: .1em;
+}
+
+/* Profile card tilts back on hover */
+.home .v-card-tilt { transform: rotate(-2deg); transition: transform var(--h-slow) var(--h-ease); }
+@media (hover: hover) { .home .v-card-tilt:hover { transform: rotate(0deg) translateY(-4px); } }
+
+/* Marquee */
+@keyframes v-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .home .v-marquee-track { animation: v-marquee 40s linear infinite; }
+  .home .v-marquee:hover .v-marquee-track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .v-marquee { overflow-x: auto; }
+}
+
+/* Step connector between the problem/approach/outcome cells */
+@media (min-width: 768px) {
+  .home .v-step { border-left: 1px dashed var(--h-line-strong); }
+}
+
+/* Carousel: first card lines up with the container, last one can scroll fully in */
+.home .v-carousel {
+  --pad: max(1.5rem, calc((100vw - 1080px) / 2 + 1.5rem));
+  padding-inline: var(--pad); scroll-padding-inline: var(--pad);
+  scrollbar-width: none;
+}
+.home .v-carousel::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) { .home .v-carousel { --pad: max(2rem, calc((100vw - 1080px) / 2 + 2rem)); } }
+
+/* Terminal caret */
+@keyframes v-blink { 50% { opacity: 0; } }
+.home .v-caret { display: inline-block; width: .55em; height: 1.1em; vertical-align: -0.2em; background: var(--h-fg); }
+@media (prefers-reduced-motion: no-preference) { .home .v-caret { animation: v-blink 1s steps(1) infinite; } }

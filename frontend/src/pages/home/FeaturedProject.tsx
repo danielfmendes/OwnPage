@@ -50,7 +50,7 @@ export function FeaturedProject({ project }: { project: Project }) {
 }
 
 // Neutral stand-in for the app screenshot: an abstract dashboard without figures or names.
-function DashboardPlaceholder() {
+export function DashboardPlaceholder() {
     const ref = useRef<HTMLDivElement>(null);
     const [drawn, setDrawn] = useState(false);
 
