@@ -201,6 +201,8 @@ export interface TimelineItem {
     darkImage?: string;
     // Stacked logos with small type need more height to stay readable.
     logoHeight?: "tall";
+    // Tools shown as chips; when left out, the tools named in the description are shown.
+    stack?: string[];
 }
 
 export const education: TimelineItem[] = [
@@ -250,6 +252,9 @@ export const experience: TimelineItem[] = [
             "Wrote automated frontend test suites (CRUD flows, table validation) and ran them in the CI/CD pipeline"
         ],
         period: "05/2025 - 08/2025",
+        // From the internship notes: React/Tailwind websites, test pipeline with GitHub Actions and Docker,
+        // SQL test data, Oracle to PostgreSQL migration.
+        stack: ["React", "TypeScript", "Tailwind CSS", "GitHub Actions", "Docker", "SQL", "PostgreSQL"],
         image: "/logo/experience/softais.webp",
         logoHeight: "tall",
     },

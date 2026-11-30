@@ -84,9 +84,9 @@ const PLACE: Record<string, string> = {
     "Software Development Intern": "Hamburg / Remote",
     "Working Student, Software Development & Data Science": "Hamburg",
 };
-// Tools named in the bullets, shown as chips (only what the text itself mentions).
+// Chips: the entry's own stack if it has one, else the tools its bullets name.
 const TOOLS = ["SQL", "Python", "React", "Vue 3", "Vuetify 3", "TypeScript", "Cypress", "GitHub Actions", "Go", "Random Forest", "XGBoost", "MySQL", "PostgreSQL", "AWS", "GCP", "Azure"];
-const toolsIn = (i: TimelineItem) => TOOLS.filter((t) => i.description.some((d) => d.includes(t)));
+const toolsIn = (i: TimelineItem) => i.stack ?? TOOLS.filter((t) => i.description.some((d) => d.includes(t)));
 const gradeIn = (i: TimelineItem) => i.description.join(" ").match(/GPA (\d+\.\d+\/\d+)|grade (\d+\.\d+\/\d+|\d\.\d)\b/i)?.slice(1).find(Boolean);
 
 function duration(period: string) {

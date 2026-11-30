@@ -1,6 +1,6 @@
 import { languages, skill_tiles } from "@/config/personal.tsx";
 
-const DAILY = new Set(["SQL", "Python", "TypeScript"]);
+const DAILY = new Set(["SQL", "Python", "TypeScript", "Docker"]);
 const allSkills = (i: number) => skill_tiles[i].groups.flatMap((g) => g.skills);
 
 function TileIcon({ i }: { i: number }) {
