@@ -44,7 +44,7 @@ export const demo_projects: Project[] = [
         title: "Data Warehouse System",
         icon: WarehouseIcon,
         tag: "BI & SQL",
-        note: "May 2025 · pre‑Claude Code",
+        note: "May 2025",
         desc: "A multi-tenant platform for a bicycle maker, from component stock to sales, with role-based access and financial reporting on Cloudflare D1.",
         link: "/login",
         category: "data",
@@ -65,7 +65,7 @@ export const demo_projects: Project[] = [
         icon: FlaskConicalIcon,
         tag: "University experiment",
         note: "Real user data · MSc",
-        desc: "A factorial experiment on cookie-banner design (button colour × position × environment) on my own survey platform, analysed with logistic and mixed models.",
+        desc: "Used in my Master's to learn how real users react to different designs: a cookie-banner experiment (button colour × position × environment), analysed with logistic and mixed models.",
         link: "/causality-survey",
         category: "university",
         stack: ["R", "Mixed models", "React"]
@@ -74,7 +74,7 @@ export const demo_projects: Project[] = [
         title: "Real-Time Feedback Pulse",
         icon: ActivityIcon,
         tag: "Analytics & AI",
-        note: "Jan 2026 · pre‑Claude Code",
+        note: "Jan 2026",
         desc: "A serverless pipeline that scores user feedback for sentiment and urgency with Workers AI and shows trends, a triage queue and topic clusters.",
         link: "/feedback-pulse",
         category: "data",
@@ -318,7 +318,7 @@ export const availability_detail = "available full-time right after";
 
 export const role = "Data Analyst and Analytics Engineer";
 
-export const pitch = "I take data from the raw source to a decision: SQL and Python pipelines, statistical and machine learning models, and dashboards that people trust. Top student of the Business Analytics MSc at Católica Lisbon.";
+export const pitch = "Business Analytics MSc student at Católica Lisbon, top of the programme. I build SQL and Python data pipelines, statistical and machine learning models, and the dashboards on top of them.";
 
 export const stats: { value: string; label: string; href?: string }[] = [
     { value: "18.63 / 20", label: "MSc GPA, top of programme" },
