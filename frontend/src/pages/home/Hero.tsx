@@ -1,6 +1,6 @@
 import { FileDown, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "lucide-legacy";
-import { availability, cv_url, pitch, role, social_links } from "@/config/personal.tsx";
+import { availability_detail, availability_label, cv_url, pitch, role, social_links } from "@/config/personal.tsx";
 
 const portraitSet = (ext: "avif" | "webp") =>
     `/img/portrait/portrait-400.${ext} 400w, /img/portrait/portrait-800.${ext} 800w`;
@@ -10,11 +10,17 @@ export function Hero() {
     return (
         <section id="top" className="relative isolate overflow-hidden">
             <div aria-hidden className="h-graph h-graph-fade absolute inset-0 -z-10" />
-            <div className="h-container pt-14 md:pt-24 pb-12 md:pb-16 flex flex-col gap-12 lg:grid lg:grid-cols-[1fr_auto] lg:gap-16 lg:items-center">
+            <div className="h-container pt-10 md:pt-16 pb-10 md:pb-12 flex flex-col gap-12 lg:grid lg:grid-cols-[1fr_auto] lg:gap-16 lg:items-center">
                 <div className="rise order-2 lg:order-1">
-                    <p className="inline-flex items-center gap-2 rounded-[14px] border border-[var(--h-line-strong)] bg-[var(--h-surface)] px-3 min-h-7 py-1 text-[13px] leading-snug text-[var(--h-soft)] text-balance">
-                        <span aria-hidden className="shrink-0 size-2 rounded-full bg-[var(--h-positive)] text-[var(--h-positive)] live-ring" />
-                        {availability}
+                    <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[13px] leading-5 min-[440px]:rounded-full min-[440px]:border min-[440px]:border-[var(--h-line)] min-[440px]:bg-[var(--h-surface)] min-[440px]:p-1 min-[440px]:pr-3.5 min-[440px]:shadow-[var(--h-shadow-rest)]">
+                        <span className="inline-flex items-center gap-2 h-6 px-2.5 rounded-full bg-[var(--h-positive-subtle)] text-[var(--h-positive)] font-medium">
+                            <span aria-hidden className="relative flex size-2">
+                                <span className="h-ping absolute inset-0 rounded-full bg-current" />
+                                <span className="relative size-2 rounded-full bg-current" />
+                            </span>
+                            {availability_label}
+                        </span>
+                        <span className="text-[var(--h-soft)]">{availability_detail}</span>
                     </p>
 
                     <h1 className="mt-6 text-[clamp(2.75rem,6.4vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.045em]">

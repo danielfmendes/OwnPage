@@ -1,4 +1,7 @@
-import {BrainCircuitIcon, DatabaseIcon, LayersIcon, LayoutTemplateIcon} from "lucide-react";
+import {
+    ActivityIcon, BrainCircuitIcon, DatabaseIcon, FlaskConicalIcon, GraduationCapIcon, LayersIcon, MapIcon,
+    MessagesSquareIcon, WarehouseIcon, type LucideIcon,
+} from "lucide-react";
 
 export const social_links = {
     linkedin: "https://www.linkedin.com/in/daniel-freire-mendes/",
@@ -13,6 +16,7 @@ export interface Project {
     tag: string;
     desc: string;
     link: string;
+    icon?: LucideIcon;
     reload?: boolean;
     featured?: boolean;
     category: ProjectCategory;
@@ -37,6 +41,7 @@ export const selected_projects: Project[] = [
     },
     {
         title: "Real-Time Feedback Pulse",
+        icon: ActivityIcon,
         tag: "Analytics & AI",
         desc: "A feedback analytics dashboard: a serverless pipeline (Cloudflare Workers, Workflows, D1) enriches user feedback with Workers AI sentiment and urgency scores and shows trends, a triage queue and topic clusters.",
         link: "/feedback-pulse",
@@ -46,6 +51,7 @@ export const selected_projects: Project[] = [
     },
     {
         title: "Data Warehouse System",
+        icon: WarehouseIcon,
         tag: "BI & SQL",
         desc: "A multi-tenant data platform modelling bicycle manufacturing, from component inventory (frames, forks) to final sales, with role-based access control and financial reporting on Cloudflare D1.",
         link: "/login",
@@ -54,6 +60,7 @@ export const selected_projects: Project[] = [
     },
     {
         title: "AI Streaming Chatbot",
+        icon: MessagesSquareIcon,
         tag: "AI chat",
         desc: "A conversational interface that streams responses from Llama 3.1 running on Cloudflare Workers AI at the edge.",
         link: "/chat",
@@ -65,6 +72,7 @@ export const selected_projects: Project[] = [
 export const uni_projects: Project[] = [
     {
         title: "Lisbon House Prices (Avalia)",
+        icon: MapIcon,
         tag: "University hackathon",
         desc: "Hackathon project: ETL of 2.6 GB of archived listings (about 3M rows) with pandas into Cloudflare D1, a TypeScript API and a dashboard with a parish-level map and 12-month price forecasts.",
         link: "/lisbon-house-prices",
@@ -74,6 +82,7 @@ export const uni_projects: Project[] = [
     },
     {
         title: "Causality Survey",
+        icon: FlaskConicalIcon,
         tag: "University experiment",
         desc: "A factorial experiment on cookie-banner design (button colour × position × environment) on a self-built survey platform, analysed with logistic and mixed models.",
         link: "/causality-survey",
@@ -83,6 +92,7 @@ export const uni_projects: Project[] = [
     },
     {
         title: "APA Mock Exam",
+        icon: GraduationCapIcon,
         tag: "University course",
         desc: "A practice exam for Advanced Topics in Predictive Analytics with MCQs, code questions and challenges; history is kept in the browser.",
         link: "/apa-quiz",
@@ -216,38 +226,51 @@ export const experience: TimelineItem[] = [
     },
 ];
 
-export const skill_categories = [
+export interface SkillTile {
+    label: string;
+    icon: LucideIcon;
+    note?: string;
+    groups: { label?: string; skills: string[] }[];
+}
+
+// Skills bento: Data & Analytics is the main tile, Frontend and Backend share "Engineering".
+export const skill_tiles: SkillTile[] = [
     {
         label: "Data & Analytics",
-        icon: <DatabaseIcon className="w-5 h-5"/>,
-        skills: ["SQL", "PostgreSQL", "Python", "pandas", "R", "Tableau", "Power BI", "Excel"]
+        icon: DatabaseIcon,
+        note: "Daily drivers: SQL, Python and Tableau.",
+        groups: [
+            { label: "Query and store", skills: ["SQL", "PostgreSQL", "Excel"] },
+            { label: "Analyse and model", skills: ["Python", "pandas", "R"] },
+            { label: "Visualise and report", skills: ["Tableau", "Power BI"] },
+        ],
     },
     {
         label: "Machine Learning & Statistics",
-        icon: <BrainCircuitIcon className="w-5 h-5"/>,
-        skills: ["scikit-learn", "XGBoost", "Forecasting", "A/B Testing", "Causal Inference", "Time Series"]
+        icon: BrainCircuitIcon,
+        groups: [{ skills: ["scikit-learn", "XGBoost", "Forecasting", "A/B Testing", "Causal Inference", "Time Series"] }],
     },
     {
-        label: "Frontend",
-        icon: <LayoutTemplateIcon className="w-5 h-5"/>,
-        skills: ["TypeScript", "React", "Vue", "Tailwind CSS"]
+        label: "Engineering",
+        icon: LayersIcon,
+        groups: [
+            { label: "Frontend", skills: ["TypeScript", "React", "Vue", "Tailwind CSS"] },
+            { label: "Backend & cloud", skills: ["Go", "Java", "Docker", "GitHub Actions", "Cloudflare Workers", "D1"] },
+        ],
     },
-    {
-        label: "Backend & Cloud",
-        icon: <LayersIcon className="w-5 h-5"/>,
-        skills: ["Go", "Java", "Docker", "GitHub Actions", "Cloudflare Workers", "D1"]
-    }
 ];
 
+// share: how full the level bar is (native = 1)
 export const languages = [
-    { name: "German", level: "Native" },
-    { name: "English", level: "C1" },
-    { name: "French", level: "B2" },
-    { name: "Spanish", level: "B1" },
-    { name: "Portuguese", level: "A2–B1" },
+    { name: "German", level: "Native", share: 1 },
+    { name: "English", level: "C1", share: 0.85 },
+    { name: "French", level: "B2", share: 0.68 },
+    { name: "Spanish", level: "B1", share: 0.52 },
+    { name: "Portuguese", level: "A2–B1", share: 0.4 },
 ];
 
-export const availability = "Open to full-time roles from March 2027 in Lisbon or Hamburg";
+export const availability_label = "Open to work";
+export const availability_detail = "Full-time from March 2027, Lisbon or Hamburg";
 
 export const role = "Data Analyst and Analytics Engineer";
 

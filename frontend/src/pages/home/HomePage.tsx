@@ -17,9 +17,9 @@ const others = [...selected_projects.filter((p) => p !== featured), ...uni_proje
 
 function SectionHeader({ title, sub }: { title: string; sub?: string }) {
     return (
-        <div className="mb-8 md:mb-10">
+        <div className="mb-6 md:flex md:items-end md:justify-between md:gap-8">
             <h2 className="h-h2">{title}</h2>
-            {sub && <p className="h-sub">{sub}</p>}
+            {sub && <p className="h-sub md:mt-0 md:text-right md:pb-0.5">{sub}</p>}
         </div>
     );
 }
@@ -41,14 +41,14 @@ export default function HomePage() {
             <Hero />
             <StatStrip />
 
-            <section id="work" className="h-section">
+            <section id="work" className="pt-4 md:pt-6 pb-12 md:pb-16">
                 <div className="h-container">
                     <SectionHeader title="Selected work" sub="A thesis in production, and the apps I built along the way." />
                     <FeaturedProject project={featured} />
-                    <div className="mt-12 md:mt-16">
+                    <div className="mt-10">
                         <ProjectGrid projects={others} />
                     </div>
-                    <div className="mt-14 md:mt-20">
+                    <div className="mt-12">
                         <AcademicList />
                     </div>
                 </div>
@@ -68,14 +68,14 @@ export default function HomePage() {
                 </div>
             </div>
 
-            <section id="skills" className="h-section">
+            <section id="skills" className="pt-12 md:pt-14 pb-10 md:pb-12">
                 <div className="h-container">
                     <SectionHeader title="Skills" sub="Tools I use to analyse data and build software." />
                     <Skills />
                 </div>
             </section>
 
-            <section id="contact" className="pb-14 md:pb-20">
+            <section id="contact" className="pb-12 md:pb-16">
                 <div className="h-container">
                     <Contact />
                 </div>
