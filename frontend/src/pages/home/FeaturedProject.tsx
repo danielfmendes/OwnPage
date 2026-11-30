@@ -74,8 +74,8 @@ export function FeaturedProject({ project }: { project: Project }) {
     );
 }
 
-// The Bachelor thesis: smaller than the MSc card, with one compact row per benchmarked topic, its
-// key result in bold, and the conclusion. From desktop width the PDF button sits beside the title.
+// The Bachelor thesis: smaller than the MSc card, with one compact row per benchmarked topic
+// and the conclusion. From desktop width the PDF button sits beside the title.
 function BachelorThesis() {
     const t = bachelor_thesis;
     return (
@@ -100,9 +100,9 @@ function BachelorThesis() {
             <dl className="mt-3 border-y border-[var(--h-line)] divide-y divide-[var(--h-line)]" aria-label="What the benchmarks showed">
                 {t.findings.map(({ topic, result, text }) => (
                     <div key={topic} className="grid gap-x-4 py-1.5 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:items-baseline">
-                        <dt className="text-[12.5px] text-[var(--h-muted)]">{topic}</dt>
+                        <dt className="text-[13px] font-semibold">{topic}</dt>
                         <dd className="text-[13.5px] leading-normal text-[var(--h-soft)]">
-                            <strong className="font-semibold text-[var(--h-fg)]">{result}</strong> {text}
+                            {result} {text}
                         </dd>
                     </div>
                 ))}
