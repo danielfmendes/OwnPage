@@ -17,7 +17,7 @@ export interface Project {
     desc: string;
     link: string;
     icon?: LucideIcon;
-    // Short fact shown as a chip on the carousel card.
+    // Short fact shown under the category on the carousel card.
     note?: string;
     category: ProjectCategory;
     bullets?: string[];
