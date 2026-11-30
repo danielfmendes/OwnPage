@@ -37,7 +37,7 @@ export function Hero() {
 
                     <p className="mt-6 flex items-start gap-2 text-[14px] leading-snug text-[var(--h-muted)]">
                         <CalendarCheck className="size-4 mt-px shrink-0 text-[var(--h-accent)]" aria-hidden />
-                        <span>{availability_label}. {availability_detail}.</span>
+                        <span>{availability_label}, {availability_detail}.</span>
                     </p>
                 </div>
 

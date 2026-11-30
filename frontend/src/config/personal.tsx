@@ -311,7 +311,7 @@ export const languages = [
 ];
 
 export const availability_label = "Graduating February 2027";
-export const availability_detail = "Starting full-time in March 2027";
+export const availability_detail = "available full-time right after";
 
 export const role = "Data Analyst and Analytics Engineer";
 
@@ -324,7 +324,7 @@ export const stats: { value: string; label: string; href?: string }[] = [
     { value: "7 live demos", label: "you can click through on this page", href: "#work" },
 ];
 
-export const contact_blurb = "I finish my MSc in February 2027 and start full-time in data analytics or analytics engineering in March. If your team works with data, I would like to hear from you.";
+export const contact_blurb = "I finish my MSc in February 2027 and am available full-time right after, for roles in data analytics or analytics engineering. If your team works with data, I would like to hear from you.";
 
 export const location = "Lisbon, Portugal";
 
