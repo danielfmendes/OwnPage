@@ -73,38 +73,68 @@ export function FeaturedProject({ project }: { project: Project }) {
     );
 }
 
-// The Bachelor thesis: deliberately smaller than the MSc card, with the German PDF to open.
+// The Bachelor thesis: smaller than the MSc card, with what the benchmarks showed per topic and
+// the German PDF to open. From desktop width the PDF button sits beside the title.
 function BachelorThesis() {
     const t = bachelor_thesis;
     return (
-        <article className="mt-3 h-card rounded-[var(--h-r-card)] p-5 md:p-6 grid gap-5 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center">
+        <article className="mt-3 h-card rounded-[var(--h-r-card)] p-5 md:p-6 grid gap-x-5 md:grid-cols-[auto_minmax(0,1fr)]">
             <span aria-hidden className="hidden md:grid place-items-center size-11 rounded-[var(--h-r-control)] bg-[var(--h-inset)] text-[var(--h-soft)]">
                 <FileText className="size-5" />
             </span>
             <div className="min-w-0">
-                <p className="flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--h-muted)]">
-                    <span className="inline-flex items-center h-6 px-2 rounded-[var(--h-r-tag)] bg-[var(--h-inset)] text-[var(--h-soft)] font-medium">{t.context}, {t.year}</span>
-                    <span>Grade {t.grade}</span>
-                </p>
-                <h3 className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                    <span lang="de" className="text-[17px] font-semibold leading-snug">{t.title}</span>
-                    <span className="text-[14px] text-[var(--h-muted)]">({t.title_en})</span>
-                </h3>
-                <p className="mt-1.5 max-w-[80ch] text-[14px] leading-relaxed text-[var(--h-soft)]">{t.desc}</p>
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-6">
+                    <div className="min-w-0">
+                        <p className="flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--h-muted)]">
+                            <span className="inline-flex items-center h-6 px-2 rounded-[var(--h-r-tag)] bg-[var(--h-inset)] text-[var(--h-soft)] font-medium">{t.context}, {t.year}</span>
+                            <span>Grade {t.grade}</span>
+                        </p>
+                        <h3 className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                            <span lang="de" className="text-[17px] font-semibold leading-snug">{t.title}</span>
+                            <span className="text-[14px] text-[var(--h-muted)]">({t.title_en})</span>
+                        </h3>
+                    </div>
+                    <div className="hidden lg:flex shrink-0 flex-col items-center gap-1.5">
+                        <PdfLink />
+                    </div>
+                </div>
+
+                <p className="mt-2 max-w-[80ch] text-[14px] leading-relaxed text-[var(--h-soft)]">{t.desc}</p>
+
+                <dl className="mt-3 border-y border-[var(--h-line)] divide-y divide-[var(--h-line)]">
+                    {t.findings.map((f) => (
+                        <div key={f.topic} className="grid gap-x-4 gap-y-0.5 py-2 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-baseline">
+                            <dt className="text-[13px] font-semibold">{f.topic}</dt>
+                            <dd className="text-[14px] leading-snug text-[var(--h-soft)]">{f.text}</dd>
+                        </div>
+                    ))}
+                </dl>
+                <p className="mt-3 text-[14px] font-medium leading-relaxed">{t.takeaway}</p>
+
                 <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Stack">
                     {t.stack.map((s) => <li key={s} className="h-chip-outline">{s}</li>)}
                 </ul>
-            </div>
-            <div className="flex flex-col items-start md:items-end gap-1.5">
-                {/* Opens the PDF in a new tab; the browser's viewer offers the download */}
-                <a href={t.pdf} target="_blank" rel="noopener noreferrer" aria-label="View thesis (PDF in German, opens in a new tab)" className="h-btn h-btn-secondary">
-                    <FileText className="size-4" aria-hidden />
-                    View PDF
-                    <span className="inline-flex items-center h-5 px-1.5 rounded-[5px] bg-[var(--h-inset)] text-[11px] font-semibold text-[var(--h-soft)]">DE</span>
-                </a>
-                <span className="text-[12px] text-[var(--h-muted)]">Written in German, {t.pages} pages</span>
+                {/* Phones and tablets: the PDF button closes the card */}
+                <div className="mt-5 flex flex-col items-start gap-1.5 lg:hidden">
+                    <PdfLink />
+                </div>
             </div>
         </article>
+    );
+}
+
+// Opens the PDF in a new tab; the browser's viewer offers the download.
+function PdfLink() {
+    const t = bachelor_thesis;
+    return (
+        <>
+            <a href={t.pdf} target="_blank" rel="noopener noreferrer" aria-label="View thesis (PDF in German, opens in a new tab)" className="h-btn h-btn-secondary">
+                <FileText className="size-4" aria-hidden />
+                View PDF
+                <span className="inline-flex items-center h-5 px-1.5 rounded-[5px] bg-[var(--h-inset)] text-[11px] font-semibold text-[var(--h-soft)]">DE</span>
+            </a>
+            <span className="text-[12px] text-[var(--h-muted)]">Written in German, {t.pages} pages</span>
+        </>
     );
 }
 
