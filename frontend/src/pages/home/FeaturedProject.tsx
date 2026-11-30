@@ -64,7 +64,7 @@ export function FeaturedProject({ project }: { project: Project }) {
                             Live demo
                             <ArrowUpRight className="size-4 transition-transform duration-[var(--h-dur)] ease-[var(--h-ease)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
                         </a>
-                        <span id="cafe-demo-note" className="text-[12.5px] text-[var(--h-muted)]">No sign-up · made-up data</span>
+                        <span id="cafe-demo-note" className="text-[12.5px] leading-none text-[var(--h-muted)]">No sign-up needed, all data is made up</span>
                     </div>
                 </div>
             </article>
@@ -152,7 +152,6 @@ function DashboardPlaceholder() {
                     <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="mt-2 flex-1 w-full" aria-hidden>
                         <polyline
                             className="h-draw"
-                            pathLength={1}
                             fill="none"
                             stroke="var(--h-accent)"
                             strokeWidth="1.5"
