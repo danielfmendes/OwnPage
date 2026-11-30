@@ -65,7 +65,7 @@ export const education = [
         description: [
             "GPA 18.63 / 20, top student of the programme after the first year (56.5 ECTS); Dean's List 2026",
             "Thesis: self-service BI for small cafés, with a reconciling data pipeline, a data-quality-aware dashboard and demand forecasting (Random Forest, XGBoost)",
-            "Selected grades: Introduction to Programming 20, Database Management 19, Time Series Econometrics 19, Big Data Technologies 19, Causality & Randomized Experiments 19"
+            "Selected grades: Introduction to Programming 20, Data Visualization 19, Database Management 19, Time Series Econometrics 19, Big Data Technologies 19, Causality & Randomized Experiments 19"
         ],
         period: "09/2025 - 02/2027",
         image: "/logo/education/catolica.png",
