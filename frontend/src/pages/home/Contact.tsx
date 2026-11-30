@@ -30,15 +30,16 @@ export function Contact() {
             <div>
                 <h2 className="h-h2">Let's talk</h2>
                 <p className="mt-3 max-w-[44ch] text-[17px] leading-relaxed text-[var(--h-soft)]">{contact_blurb}</p>
-                <a href={`mailto:${social_links.email}`} className="h-btn h-btn-primary mt-8">
+                <a href={`mailto:${social_links.email}`} className="h-btn h-btn-primary mt-8 w-full sm:w-auto">
                     <Mail className="size-4" aria-hidden />
                     Email me
                 </a>
             </div>
 
             <div className="lg:border-l lg:border-[var(--h-line)] lg:pl-10 flex flex-col justify-center">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <span className="[overflow-wrap:anywhere] text-[15px] font-medium text-[var(--h-fg)]">
+                {/* Address and copy button on one line; on phones the button shows only its icon */}
+                <div className="flex items-center gap-2 rounded-[var(--h-r-control)] border border-[var(--h-line)] bg-[var(--h-inset)] pl-3.5 pr-1.5 py-1.5">
+                    <span className="flex-1 min-w-0 [overflow-wrap:anywhere] text-[14px] sm:text-[15px] font-medium text-[var(--h-fg)]">
                         {/* Prefer breaking before the @ on narrow screens */}
                         {mailUser}<wbr />@{mailDomain}
                     </span>
@@ -46,10 +47,10 @@ export function Contact() {
                         type="button"
                         onClick={copy}
                         aria-label="Copy email address"
-                        className="h-btn h-btn-secondary h-btn-sm shrink-0 min-w-[5.5rem]"
+                        className="h-btn h-btn-secondary h-btn-sm shrink-0 h-copy"
                     >
                         {copied ? <Check className="size-3.5" aria-hidden /> : <Copy className="size-3.5" aria-hidden />}
-                        <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+                        <span aria-live="polite" className="max-sm:sr-only">{copied ? "Copied" : "Copy"}</span>
                     </button>
                 </div>
                 <div className="mt-4 border-t border-[var(--h-line)] pt-3 flex flex-col">

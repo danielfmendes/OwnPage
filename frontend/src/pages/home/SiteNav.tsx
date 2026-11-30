@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { FileText } from "lucide-react";
 import { ThemeToggle } from "@/app/ThemeToggle";
@@ -31,6 +31,16 @@ function SectionLink({ onHome, id, className, children, current }: {
 export function SiteNav({ variant = "home" }: { variant?: "home" | "page" }) {
     const onHome = variant === "home";
     const active = useActiveSection(onHome ? IDS : NO_IDS);
+    const rowRef = useRef<HTMLUListElement>(null);
+
+    // Phones: scroll the link row so the active link is visible.
+    useEffect(() => {
+        const row = rowRef.current;
+        const link = row?.querySelector<HTMLElement>("[aria-current='true']");
+        if (!row || !link) return;
+        const left = link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2;
+        row.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    }, [active]);
     const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
@@ -103,33 +113,30 @@ export function SiteNav({ variant = "home" }: { variant?: "home" | "page" }) {
                     </div>
                 </div>
 
+                {/* Phones: the section links sit in a row under the bar. The row scrolls sideways
+                    when it does not fit, and the active link is kept in view. */}
+                <nav aria-label="Sections" className="md:hidden border-t border-[var(--h-line)]">
+                    <ul ref={rowRef} className="h-container flex gap-0.5 py-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        {LINKS.map((link) => {
+                            const isActive = active === link.id;
+                            return (
+                                <li key={link.id} className="shrink-0">
+                                    <SectionLink
+                                        onHome={onHome}
+                                        id={link.id}
+                                        current={isActive}
+                                        className={`inline-flex items-center h-8 px-2.5 min-[380px]:px-3 rounded-full text-[13px] whitespace-nowrap transition-colors duration-[var(--h-dur)] ${
+                                            isActive ? "bg-[var(--h-fg)] text-[var(--h-canvas)]" : "text-[var(--h-soft)]"
+                                        }`}
+                                    >
+                                        {link.label}
+                                    </SectionLink>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </nav>
             </header>
-            {/* Phones: a floating dock at the bottom of the screen instead of links in the bar */}
-            <nav
-                aria-label="Sections"
-                className="h-dock md:hidden fixed z-40 bottom-3 inset-x-3 p-1 rounded-full border border-[var(--h-line)] shadow-[var(--h-shadow-raise)] backdrop-blur-md overflow-x-auto h-subnav"
-                style={{ background: "color-mix(in oklch, var(--h-surface) 82%, transparent)" }}
-            >
-                <ul className="flex w-max mx-auto">
-                    {LINKS.map((link) => {
-                        const isActive = active === link.id;
-                        return (
-                            <li key={link.id}>
-                                <SectionLink
-                                    onHome={onHome}
-                                    id={link.id}
-                                    current={isActive}
-                                    className={`inline-flex items-center h-9 px-3 rounded-full text-[13px] whitespace-nowrap transition-colors duration-[var(--h-dur)] ${
-                                        isActive ? "bg-[var(--h-fg)] text-[var(--h-canvas)]" : "text-[var(--h-soft)]"
-                                    }`}
-                                >
-                                    {link.label}
-                                </SectionLink>
-                            </li>
-                        );
-                    })}
-                </ul>
-            </nav>
         </>
     );
 }

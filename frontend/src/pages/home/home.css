@@ -52,7 +52,8 @@
   html:has(.home) { scroll-behavior: smooth; }
 }
 
-.home section[id] { scroll-margin-top: 72px; }
+.home section[id] { scroll-margin-top: 112px; }
+@media (min-width: 768px) { .home section[id] { scroll-margin-top: 72px; } }
 .home .tnum { font-variant-numeric: tabular-nums; }
 .home svg.lucide { stroke-width: 1.5; }
 .home ::selection { background: var(--h-accent-subtle); }
@@ -130,7 +131,7 @@
   background: var(--h-accent); box-shadow: 0 0 0 4px var(--h-canvas);
 }
 .home .h-orbit::before { top: 14%; left: 8%; }
-.home .h-orbit::after { bottom: 6%; right: 22%; width: 7px; height: 7px; background: var(--h-positive); }
+.home .h-orbit::after { bottom: 6%; right: 22%; width: 7px; height: 7px; background: color-mix(in oklch, var(--h-accent) 45%, var(--h-canvas)); }
 @keyframes home-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: no-preference) {
   .home .h-orbit { animation: home-spin 60s linear infinite; }
@@ -141,9 +142,6 @@
 .dark .home .h-logo-dark { display: block; }
 .dark .home .h-logo-light.has-dark { display: none; }
 
-/* Mobile section links under the nav bar */
-.home .h-subnav { scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
-.home .h-subnav::-webkit-scrollbar { display: none; }
 
 /* Line chart in the featured preview draws itself once on view */
 @media (prefers-reduced-motion: no-preference) {
@@ -183,7 +181,9 @@
 .home .h-carousel::-webkit-scrollbar { display: none; }
 @media (min-width: 768px) { .home .h-carousel { --pad: max(2rem, calc((100vw - 1080px) / 2 + 2rem)); } }
 
-/* Phones: keep the footer clear of the bottom dock */
-@media (max-width: 767px) {
-  body:has(.home .h-dock) { padding-bottom: 4.5rem; }
+/* Phones: buttons that share a row get tighter side padding */
+@media (max-width: 639px) {
+  .home .h-btn-fit { padding-inline: .75rem; min-width: 0; }
+  .home .h-copy { width: 2.75rem; padding-inline: 0; }
 }
+@media (min-width: 640px) { .home .h-copy { min-width: 5.5rem; } }

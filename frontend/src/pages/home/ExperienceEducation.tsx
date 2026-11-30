@@ -183,7 +183,7 @@ function CompactTimeline() {
             {merged.map(({ item, kind }, i) => {
                 const { end } = formatPeriod(item.period);
                 return (
-                    <li key={item.title} id={i === firstEdu ? "education" : undefined} className="relative pl-5 pb-9 last:pb-0 scroll-mt-[72px]">
+                    <li key={item.title} id={i === firstEdu ? "education" : undefined} className="relative pl-5 pb-9 last:pb-0 scroll-mt-[112px]">
                         <span
                             aria-hidden
                             className="absolute -left-[6px] top-1 size-[11px] rounded-full border-2"
