@@ -179,7 +179,7 @@ export const academic_projects: AcademicProject[] = [
         title: "Algorithms in Erlang",
         context: "BSc labs, Algorithms and Data Structures, team of 2",
         year: "2022",
-        desc: "Sorting algorithms, AVL trees, Dijkstra and Bellman-Ford in Erlang, with runtime measurements.",
+        desc: "Insertion sort, quicksort, heapsort, AVL trees, Dijkstra and Bellman-Ford, written in Erlang, with runtimes measured and charted as the inputs grew.",
         stack: ["Erlang"],
     },
     {
