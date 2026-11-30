@@ -179,14 +179,14 @@ export const academic_projects: AcademicProject[] = [
         title: "Algorithms in Erlang",
         context: "BSc labs, Algorithms and Data Structures, team of 2",
         year: "2022",
-        desc: "One of my favourite courses: sorting algorithms (heapsort was my part), AVL trees, Dijkstra and Bellman-Ford in Erlang, with runtime measurements.",
+        desc: "Sorting algorithms, AVL trees, Dijkstra and Bellman-Ford in Erlang, with runtime measurements.",
         stack: ["Erlang"],
     },
     {
         title: "Badminton scoring app",
         context: "BSc labs, Software Engineering",
         year: "2022",
-        desc: "Live scoring for badminton doubles: an Angular app tracks points, sets and serve, and sends the final result to a Spring Boot REST API with PostgreSQL.",
+        desc: "The first real application I built: live scoring for badminton doubles in Angular, with the final result sent to a Spring Boot REST API with PostgreSQL.",
         stack: ["Angular", "TypeScript", "Java", "Spring Boot", "PostgreSQL"],
     },
 ];
