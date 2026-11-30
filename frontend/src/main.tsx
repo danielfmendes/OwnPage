@@ -22,8 +22,7 @@ import OrderPage from "@/pages/dwh/orders/page";
 import PartsStoragePage from "@/pages/dwh/partsstorage/page";
 import RoleManagementPage from "@/pages/dwh/rolemanagement/page";
 import WareHousePage from "@/pages/dwh/warehouse/page";
-import PrivacyPage from "@/pages/privacy/page";
-import ImprintPage from "@/pages/imprint/page";
+import LegalPage from "@/pages/legal/page";
 import ChatPage from "@/pages/chat/ChatPage.tsx";
 import Language from "@/utils/language";
 import { GlobalLayout } from "@/components/layout/GlobalLayout.tsx";
@@ -57,8 +56,9 @@ createRoot(document.getElementById('root')!).render(
 
                         <Route element={<GlobalLayout />}>
                             <Route path="/" element={<Home />} />
-                            <Route path="/imprint" element={<ImprintPage />} />
-                            <Route path="/privacy" element={<PrivacyPage />} />
+                            <Route path="/legal" element={<LegalPage />} />
+                            <Route path="/imprint" element={<Navigate to="/legal" replace />} />
+                            <Route path="/privacy" element={<Navigate to="/legal" replace />} />
 
                             {/* One login for Chat and the DWH */}
                             <Route path="/login" element={<LoginCard />} />

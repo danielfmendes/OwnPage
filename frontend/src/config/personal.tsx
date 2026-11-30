@@ -8,79 +8,84 @@ export const social_links = {
 
 export const selected_projects = [
     {
-        title: "AI Streaming Chatbot",
-        tag: "AI / LLM",
-        desc: "A high-performance conversational interface built with Shadcn UI. Orchestrates millisecond-latency streaming via Cloudflare Workers AI and Llama 3.1 edge inference for technical and creative workflows.",
-        link: "/chat"
-    },
-    {
-        title: "Data Warehouse System",
-        tag: "Enterprise BI",
-        desc: "A multi-tenant data platform modeling complex bicycle manufacturing logic. Tracks component-level inventory (frames, forks) to final sales, featuring granular RBAC and real-time financial reporting on D1.",
-        link: "/login"
+        title: "Café BI (MSc Thesis)",
+        tag: "Thesis · Analytics",
+        desc: "Guided self-service BI for small cafés. An auditable Go/PostgreSQL pipeline reconciles point-of-sale data with every source, the dashboard only shows what the data supports, and Python models forecast demand, validated with rolling-origin backtests. Runs on a Raspberry Pi behind Cloudflare Tunnel.",
+        link: "https://cafe.danielfreiremendes.com"
     },
     {
         title: "Real-Time Feedback Pulse",
-        tag: "Analytics / UX",
-        desc: "A sophisticated dashboard monitoring customer sentiment via urgency scatter plots and signal intensity heatmaps. Features complex Recharts visualizations, dark mode support, and a high-performance triage queue.",
+        tag: "Analytics · AI",
+        desc: "A feedback analytics dashboard: a serverless pipeline (Cloudflare Workers, Workflows, D1) enriches user feedback with Workers AI sentiment and urgency scores and shows trends, a triage queue and topic clusters.",
         link: "/feedback-pulse",
         reload: true
+    },
+    {
+        title: "Data Warehouse System",
+        tag: "BI · SQL",
+        desc: "A multi-tenant data platform modelling bicycle manufacturing, from component inventory (frames, forks) to final sales, with role-based access control and financial reporting on Cloudflare D1.",
+        link: "/login"
+    },
+    {
+        title: "AI Streaming Chatbot",
+        tag: "AI · LLM",
+        desc: "A conversational interface that streams responses from Llama 3.1 running on Cloudflare Workers AI at the edge.",
+        link: "/chat"
     },
 ];
 
 export const uni_projects = [
     {
-        title: "APA Mock Exam",
-        tag: "Uni · Quiz",
-        desc: "A practice exam with MCQs, code questions and challenges, with history kept in the browser.",
-        link: "/apa-quiz",
-        reload: true
-    },
-    {
         title: "Lisbon House Prices (Avalia)",
-        tag: "Uni · Hackathon",
-        desc: "A Lisbon housing market dashboard with maps and forecasts, built on Hono and D1.",
+        tag: "Uni · Big Data",
+        desc: "Hackathon project: ETL of 2.6 GB of archived listings (about 3M rows) with pandas into Cloudflare D1, a TypeScript API and a dashboard with a parish-level map and 12-month price forecasts.",
         link: "/lisbon-house-prices",
         reload: true
     },
     {
         title: "Causality Survey",
-        tag: "Uni · Research",
-        desc: "A conjoint experiment on cookie-banner design: accept colour × position × environment.",
+        tag: "Uni · Experiment",
+        desc: "A factorial experiment on cookie-banner design (button colour × position × environment) on a self-built survey platform, analysed with logistic and mixed models.",
         link: "/causality-survey",
+        reload: true
+    },
+    {
+        title: "APA Mock Exam",
+        tag: "Uni · Quiz",
+        desc: "A practice exam for Advanced Topics in Predictive Analytics with MCQs, code questions and challenges; history is kept in the browser.",
+        link: "/apa-quiz",
         reload: true
     },
 ];
 
 export const education = [
     {
-        title: "Business Analytics Master of Science",
+        title: "Master of Science in Business Analytics",
         institution: "Católica Lisbon School of Business & Economics",
         description: [
-            "Coursework includes Foundations of Statistics, Database Management, and Predictive Analytics",
-            "Programme fully taught in English"
+            "GPA 18.63 / 20, top student of the programme after the first year (56.5 ECTS); Dean's List 2026",
+            "Thesis: self-service BI for small cafés, with a reconciling data pipeline, a data-quality-aware dashboard and demand forecasting (Random Forest, XGBoost)",
+            "Selected grades: Introduction to Programming 20, Database Management 19, Time Series Econometrics 19, Big Data Technologies 19, Causality & Randomized Experiments 19"
         ],
         period: "09/2025 - 02/2027",
         image: "/logo/education/catolica.png",
     },
     {
-        title: "Business Informatics Bachelor of Science",
-        institution: "University of Applied Sciences Hamburg",
+        title: "Bachelor of Science in Business Informatics",
+        institution: "University of Applied Sciences Hamburg (HAW)",
         description: [
-            "Final Grade: 14.13 points out of 15",
-            "The programme covered topics including Software Development, Business Systems, Databases, and Mathematics",
-            "Strong focus on practical experience with projects and teamwork, providing hands-on learning opportunities"
+            "Final grade 14.13 / 15",
+            "Core modules in software development, databases, business information systems and mathematics, with team projects in agile setups"
         ],
         period: "09/2021 - 03/2025",
         image: "/logo/education/haw.jpg",
     },
     {
-        title: "German Abitur (equivalent to High School Diploma)",
+        title: "German Abitur",
         institution: "Emil-von-Behring-Gymnasium Großhansdorf",
         description: [
-            "Graduated with final grade: 1.2",
-            "Specialization: Natural Sciences (Physics, Biology, and Informatics)",
-            "Final examinations in: Mathematics, Physics, French, and Economics"
+            "Final grade 1.2",
+            "Specialisation in natural sciences (physics, biology, computer science)"
         ],
         period: "09/2013 - 06/2021",
         image: "/logo/education/emil-von-behring.jpg",
@@ -89,22 +94,22 @@ export const education = [
 
 export const experience = [
     {
-        title: "Intern Software Development",
-        company: "softAIs GmbH - Hamburg / remote",
+        title: "Software Development Intern",
+        company: "softAIs GmbH · Hamburg / Remote",
         description: [
-            "Developed and automated frontend test suites (CRUD operations, table validations) and integrated them into CI/CD pipelines",
-            "Designed and implemented modern web applications for internal and client use with React, improving usability and visual consistency"
+            "Built web applications for internal and client use with React, improving usability and visual consistency",
+            "Wrote automated frontend test suites (CRUD flows, table validation) and integrated them into the CI/CD pipeline"
         ],
         period: "05/2025 - 08/2025",
         image: "/logo/experience/softais.jpg",
     },
     {
-        title: "Working student, Software Development & Data Science",
-        company: "Otto Group data.works GmbH - Hamburg",
+        title: "Working Student, Software Development & Data Science",
+        company: "Otto Group data.works GmbH · Hamburg",
         description: [
-            "Analyzed production databases with SQL, including views, materialized views, indexes, window functions, and triggers, identifying and resolving critical errors to improve data accuracy and reliability",
-            "Developed and implemented frontend features using Vue / TypeScript",
-            "Collaborated in Agile cycles (Dailies, Sprints, Retrospectives) and improved code quality via code reviews and pair programming"
+            "Analysed production databases with SQL (views, materialised views, indexes, window functions, triggers), finding and fixing critical errors to improve data accuracy",
+            "Developed features for a multi-cloud security platform (GitHub, AWS, GCP, Azure) in Vue 3 / TypeScript, including the migration from Vuetify 2 to 3",
+            "Built end-to-end tests that run in GitHub Actions on every push; Scrum team with code reviews and pair programming"
         ],
         period: "01/2024 - 12/2024",
         image: "/logo/experience/data_works.jpeg",
@@ -113,23 +118,33 @@ export const experience = [
 
 export const skill_categories = [
     {
-        label: "AI & Intelligence",
-        icon: <BrainCircuitIcon className="w-5 h-5"/>,
-        skills: ["Llama 3.1", "Workers AI", "Python", "RAG Systems"]
-    },
-    {
-        label: "Data Engineering",
+        label: "Data & Analytics",
         icon: <DatabaseIcon className="w-5 h-5"/>,
-        skills: ["PostgreSQL", "Cloudflare D1", "SQL Optimization", "ETL"]
+        skills: ["SQL", "PostgreSQL", "Python", "pandas", "R", "Tableau", "Power BI", "Excel"]
     },
     {
-        label: "Modern Frontend",
+        label: "Machine Learning & Statistics",
+        icon: <BrainCircuitIcon className="w-5 h-5"/>,
+        skills: ["scikit-learn", "XGBoost", "Forecasting", "A/B Testing", "Causal Inference", "Time Series"]
+    },
+    {
+        label: "Frontend",
         icon: <LayoutTemplateIcon className="w-5 h-5"/>,
-        skills: ["React", "TypeScript", "Next.js", "Tailwind CSS"]
+        skills: ["TypeScript", "React", "Vue", "Tailwind CSS"]
     },
     {
         label: "Backend & Cloud",
         icon: <LayersIcon className="w-5 h-5"/>,
-        skills: ["Node.js", "Cloudflare Workers", "Docker", "REST APIs"]
+        skills: ["Go", "Java", "Docker", "GitHub Actions", "Cloudflare Workers", "D1"]
     }
 ];
+
+export const languages = [
+    { name: "German", level: "Native" },
+    { name: "English", level: "C1" },
+    { name: "French", level: "B2" },
+    { name: "Spanish", level: "B1" },
+    { name: "Portuguese", level: "A2–B1" },
+];
+
+export const availability = "Open to full-time roles from March 2027 · Lisbon / Hamburg";

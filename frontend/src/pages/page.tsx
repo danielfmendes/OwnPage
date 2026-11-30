@@ -8,12 +8,13 @@ import {
     ArrowUpRight,
     ArrowRight,
     ExternalLink,
+    LanguagesIcon,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "lucide-legacy";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { education, experience, selected_projects, skill_categories, social_links, uni_projects } from "@/config/personal.tsx";
+import { availability, education, experience, languages, selected_projects, skill_categories, social_links, uni_projects } from "@/config/personal.tsx";
 import { useTheme } from "next-themes";
 
 export default function Home() {
@@ -38,16 +39,17 @@ export default function Home() {
                         <div className="space-y-4">
                             <Badge variant="outline"
                                 className="px-3 py-1 text-xs font-bold uppercase tracking-widest border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400">
-                                Software Engineer / Data Analyst
+                                Data Analyst · Analytics Engineer
                             </Badge>
                             <h1 className="text-5xl md:text-7xl font-black tracking-tight leading-[1.1]">
                                 Hi, I'm <span
                                     className="text-primary underline decoration-primary/30 decoration-4 underline-offset-4">Daniel</span>.
                             </h1>
                             <p className="text-xl md:text-2xl text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-lg mx-auto md:mx-0 font-medium">
-                                I build performant data warehouses and intelligent AI assistants that solve real-world
-                                problems.
+                                I turn messy operational data into trustworthy dashboards and forecasts, and build the
+                                software around them.
                             </p>
+                            <p className="text-sm text-zinc-500 dark:text-zinc-400">{availability}</p>
                         </div>
 
                         <div className="flex flex-wrap justify-center md:justify-start gap-4">
@@ -189,16 +191,20 @@ export default function Home() {
                             <div className="p-3 bg-primary/10 rounded-xl border border-primary/20">
                                 <Cpu className="h-6 w-6 text-primary" />
                             </div>
-                            <h2 className="text-3xl md:text-4xl font-black tracking-tight">Technical Arsenal</h2>
+                            <h2 className="text-3xl md:text-4xl font-black tracking-tight">Skills</h2>
                         </div>
                         <p className="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl">
-                            My preferred weapons of choice for digital construction.
+                            Tools I use to analyse data and build software.
                         </p>
                     </div>
 
                     {/* CONTENT: Modern Watermarked Bento Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                        {skill_categories.map((cat, idx) => (
+                        {[...skill_categories, {
+                            label: "Languages",
+                            icon: <LanguagesIcon className="w-5 h-5" />,
+                            skills: languages.map((l) => `${l.name} (${l.level})`),
+                        }].map((cat, idx) => (
                             <div
                                 key={idx}
                                 className="group relative overflow-hidden rounded-3xl bg-zinc-100/50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 p-8 transition-all duration-500 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-2xl hover:shadow-zinc-200/50 dark:hover:shadow-black/50"

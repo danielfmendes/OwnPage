@@ -40,19 +40,11 @@ export function Footer() {
                 <div className="flex items-center gap-4 sm:gap-6">
                     <nav className="flex items-center gap-3 sm:gap-4">
                         <NavLink
-                            to="/imprint"
+                            to="/legal"
                             state={{fromDwh: isDwhContext}}
                             className={({isActive}) => getNavLinkClass(isActive)}
                         >
-                            {t("imprint.title")}
-                        </NavLink>
-
-                        <NavLink
-                            to="/privacy"
-                            state={{fromDwh: isDwhContext}}
-                            className={({isActive}) => getNavLinkClass(isActive)}
-                        >
-                            {t("privacy.title")}
+                            Legal &amp; Privacy
                         </NavLink>
                     </nav>
 
