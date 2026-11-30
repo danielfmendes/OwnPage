@@ -1,5 +1,5 @@
 import {
-    ActivityIcon, BinaryIcon, BrainCircuitIcon, CopyIcon, ListTreeIcon, SplitIcon, TableIcon, DatabaseIcon, FlaskConicalIcon, GraduationCapIcon, LayersIcon, MapIcon,
+    ActivityIcon, BrainCircuitIcon, DatabaseIcon, FlaskConicalIcon, GraduationCapIcon, LayersIcon, MapIcon,
     MessagesSquareIcon, WarehouseIcon, type LucideIcon,
 } from "lucide-react";
 
@@ -201,11 +201,11 @@ export const bachelor_thesis = {
     desc: "How can a relational database be made faster? Five approaches, tested with automated sysbench benchmarks in Docker via GitHub Actions, mainly on MySQL 8.0.",
     // From the results and the summary chapter of the thesis.
     findings: [
-        { topic: "Data types", icon: BinaryIcon, result: "INT beat CHAR by about 20%", text: "on range queries. Small types and NOT NULL pay off." },
-        { topic: "Indexing", icon: ListTreeIcon, result: "Full-key lookups ran about 7 times faster.", text: "Hash indexes only help exact matches." },
-        { topic: "Views", icon: TableIcon, result: "About 4 times the reads", text: "from a trigger-built summary table, with 10 to 15% slower writes." },
-        { topic: "Partitioning", icon: SplitIcon, result: "It pays off when partitions can be skipped.", text: "Filtering with YEAR() prevents that." },
-        { topic: "Replication", icon: CopyIcon, result: "One server wins on a single thread,", text: "replicas once parallel reads load the CPU." },
+        { topic: "Data types", result: "INT beat CHAR by about 20%", text: "on range queries. Small types and NOT NULL pay off." },
+        { topic: "Indexing", result: "Full-key lookups ran about 7 times faster.", text: "Hash indexes only help exact matches." },
+        { topic: "Views", result: "About 4 times the reads", text: "from a trigger-built summary table, with 10 to 15% slower writes." },
+        { topic: "Partitioning", result: "It pays off when partitions can be skipped.", text: "Filtering with YEAR() prevents that." },
+        { topic: "Replication", result: "One server wins on a single thread,", text: "replicas once parallel reads load the CPU." },
     ],
     takeaway: "No single technique wins: it depends on the workload, and combining them often works best.",
     stack: ["MySQL", "PostgreSQL", "sysbench", "Lua", "Docker", "GitHub Actions"],

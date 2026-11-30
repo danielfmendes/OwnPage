@@ -61,7 +61,8 @@ export function FeaturedProject({ project }: { project: Project }) {
                             aria-describedby="cafe-demo-note"
                             className="h-btn h-btn-primary group"
                         >
-                            Live demo
+                            {/* Nudged down so the label looks centred: the font sits high in its line */}
+                            <span className="relative top-[0.75px]">Live demo</span>
                             <ArrowUpRight className="size-4 transition-transform duration-[var(--h-dur)] ease-[var(--h-ease)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
                         </a>
                         <span id="cafe-demo-note" className="text-[12.5px] leading-none text-[var(--h-muted)]">No sign-up needed, all data is made up</span>
@@ -73,54 +74,47 @@ export function FeaturedProject({ project }: { project: Project }) {
     );
 }
 
-// The Bachelor thesis: smaller than the MSc card, with one row per benchmarked topic, its key
-// result in bold, and the conclusion. From desktop width the PDF button sits beside the title.
+// The Bachelor thesis: smaller than the MSc card, with one compact row per benchmarked topic, its
+// key result in bold, and the conclusion. From desktop width the PDF button sits beside the title.
 function BachelorThesis() {
     const t = bachelor_thesis;
     return (
-        <article className="mt-3 h-card rounded-[var(--h-r-card)] p-5 md:p-6 grid gap-x-5 md:grid-cols-[auto_minmax(0,1fr)]">
-            <span aria-hidden className="hidden md:grid place-items-center size-11 rounded-[var(--h-r-control)] bg-[var(--h-accent-subtle)] text-[var(--h-accent)]">
-                <FileText className="size-5" />
-            </span>
-            <div className="min-w-0">
-                <div className="flex items-start justify-between gap-6">
-                    <div className="min-w-0">
-                        <p className="flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--h-muted)]">
-                            <span className="inline-flex items-center h-6 px-2 rounded-[var(--h-r-tag)] bg-[var(--h-accent-subtle)] text-[var(--h-accent)] font-medium">{t.context}, {t.year}</span>
-                            <span>Grade {t.grade}</span>
-                        </p>
-                        <h3 className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                            <span lang="de" className="text-[17px] font-semibold leading-snug">{t.title}</span>
-                            <span className="text-[14px] text-[var(--h-muted)]">({t.title_en})</span>
-                        </h3>
-                    </div>
-                    <div className="hidden lg:flex shrink-0 flex-col items-center gap-1.5">
-                        <PdfLink />
-                    </div>
+        <article className="mt-3 h-card rounded-[var(--h-r-card)] p-4 md:px-6 md:py-5">
+            <div className="flex items-start justify-between gap-6">
+                <div className="min-w-0">
+                    <p className="flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--h-muted)]">
+                        <span className="inline-flex items-center h-6 px-2 rounded-[var(--h-r-tag)] bg-[var(--h-inset)] text-[var(--h-soft)] font-medium">{t.context}, {t.year}</span>
+                        <span>Grade {t.grade}</span>
+                    </p>
+                    <h3 className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                        <span lang="de" className="text-[17px] font-semibold leading-snug">{t.title}</span>
+                        <span className="text-[13.5px] text-[var(--h-muted)]">({t.title_en})</span>
+                    </h3>
+                    <p className="mt-1.5 max-w-[88ch] text-[13.5px] leading-normal text-[var(--h-soft)]">{t.desc}</p>
                 </div>
-
-                <p className="mt-2 max-w-[80ch] text-[14px] leading-relaxed text-[var(--h-soft)]">{t.desc}</p>
-
-                <dl className="mt-3 border-y border-[var(--h-line)] divide-y divide-[var(--h-line)]" aria-label="What the benchmarks showed">
-                    {t.findings.map(({ topic, icon: Icon, result, text }) => (
-                        <div key={topic} className="grid grid-cols-[1rem_minmax(0,1fr)] gap-x-2.5 gap-y-1 py-2.5 sm:grid-cols-[1rem_6.5rem_minmax(0,1fr)] sm:items-baseline">
-                            <Icon className="size-4 self-center sm:self-start sm:mt-px text-[var(--h-accent)]" aria-hidden />
-                            <dt className="text-[13px] font-semibold">{topic}</dt>
-                            <dd className="col-start-2 sm:col-start-3 text-[14px] leading-snug text-[var(--h-soft)]">
-                                <strong className="font-semibold text-[var(--h-fg)]">{result}</strong> {text}
-                            </dd>
-                        </div>
-                    ))}
-                </dl>
-                <p className="mt-3 rounded-[var(--h-r-control)] bg-[var(--h-accent-subtle)] px-3.5 py-2.5 text-[14px] font-medium leading-snug">{t.takeaway}</p>
-
-                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Stack">
-                    {t.stack.map((s) => <li key={s} className="h-chip-outline">{s}</li>)}
-                </ul>
-                {/* Phones and tablets: the PDF button closes the card, full width on phones */}
-                <div className="mt-5 flex flex-col items-stretch sm:items-start gap-1.5 text-center sm:text-left lg:hidden">
+                <div className="hidden lg:flex shrink-0 flex-col items-center gap-1.5">
                     <PdfLink />
                 </div>
+            </div>
+
+            <dl className="mt-3 border-y border-[var(--h-line)] divide-y divide-[var(--h-line)]" aria-label="What the benchmarks showed">
+                {t.findings.map(({ topic, result, text }) => (
+                    <div key={topic} className="grid gap-x-4 py-1.5 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:items-baseline">
+                        <dt className="text-[12.5px] text-[var(--h-muted)]">{topic}</dt>
+                        <dd className="text-[13.5px] leading-normal text-[var(--h-soft)]">
+                            <strong className="font-semibold text-[var(--h-fg)]">{result}</strong> {text}
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+            <p className="mt-2.5 text-[13.5px] font-medium leading-normal">{t.takeaway}</p>
+
+            <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Stack">
+                {t.stack.map((s) => <li key={s} className="h-chip-outline">{s}</li>)}
+            </ul>
+            {/* Phones and tablets: the PDF button closes the card, full width on phones */}
+            <div className="mt-4 flex flex-col items-stretch sm:items-start gap-1.5 text-center sm:text-left lg:hidden">
+                <PdfLink />
             </div>
         </article>
     );

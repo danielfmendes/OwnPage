@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { academic_projects, type AcademicProject } from "@/config/personal.tsx";
-import { CarouselControls } from "./shared";
 
 type Degree = "MSc" | "BSc";
 const degree = (p: AcademicProject): Degree => (p.context.startsWith("MSc") ? "MSc" : "BSc");
@@ -54,44 +53,16 @@ function YearCard({ p }: { p: AcademicProject }) {
 // sides while its header and first column line up with the container.
 export function AcademicList() {
     const years = [...new Set(academic_projects.map((p) => p.year))].sort((a, b) => Number(b) - Number(a));
-    const track = useRef<HTMLDivElement>(null);
-    const [atStart, setAtStart] = useState(true);
-    const [atEnd, setAtEnd] = useState(false);
-
-    const update = useCallback(() => {
-        const el = track.current;
-        if (!el) return;
-        setAtStart(el.scrollLeft <= 4);
-        setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4);
-    }, []);
-    // On very wide screens every year may fit, so the buttons also follow the window size
-    useEffect(() => {
-        update();
-        window.addEventListener("resize", update);
-        return () => window.removeEventListener("resize", update);
-    }, [update]);
-    const go = (dir: 1 | -1) => {
-        const el = track.current;
-        if (!el) return;
-        const step = (el.querySelector("section")?.clientWidth ?? 300) + 16;
-        const target = el.scrollLeft + dir * step;
-        // A short rest before the end joins this step, so no click moves only a few pixels
-        const nearEnd = el.scrollWidth - el.clientWidth - target < step / 2;
-        el.scrollTo({ left: nearEnd ? el.scrollWidth : target, behavior: "smooth" });
-    };
 
     return (
         <div>
             <div className="h-container">
-                <div className="flex items-center justify-between gap-4">
-                    <h3 className="text-[1.125rem] font-semibold">
-                        From university <span className="tnum font-normal text-[var(--h-muted)]">{academic_projects.length}</span>
-                    </h3>
-                    <CarouselControls item="year" atStart={atStart} atEnd={atEnd} go={go} />
-                </div>
+                <h3 className="text-[1.125rem] font-semibold">
+                    From university <span className="tnum font-normal text-[var(--h-muted)]">{academic_projects.length}</span>
+                </h3>
                 <p className="mt-1 text-[15px] text-[var(--h-muted)]">Thesis, course and team projects without a live demo, by year.</p>
             </div>
-            <div ref={track} onScroll={update} className="h-carousel mt-4 flex items-start gap-4 overflow-x-auto snap-x snap-mandatory pt-1 pb-3">
+            <div role="group" aria-label="University projects by year, scrolls sideways" tabIndex={0} className="h-carousel mt-4 flex items-start gap-4 overflow-x-auto snap-x snap-mandatory pt-1 pb-3">
                 {years.map((y) => (
                     <section key={y} aria-label={y} className="snap-start shrink-0 w-[88%] min-[480px]:w-[320px] lg:w-[338px]">
                         <p className="flex items-center gap-3 mb-3">
