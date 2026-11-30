@@ -28,14 +28,14 @@ export const selected_projects: Project[] = [
     {
         title: "Café BI (MSc Thesis)",
         tag: "MSc thesis",
-        desc: "Guided self-service BI for small cafés. An auditable Go/PostgreSQL pipeline reconciles point-of-sale data with every source, the dashboard only shows what the data supports, and Python models forecast demand, validated with rolling-origin backtests. Runs on a Raspberry Pi behind Cloudflare Tunnel.",
+        desc: "Guided self-service BI for small cafés, built solo and running in production on a Raspberry Pi behind Cloudflare Tunnel. A Go and PostgreSQL pipeline reconciles 6+ years of point-of-sale data with every source, the dashboard only shows what the data supports, and Python forecasts cut forecast error by more than 25% against a seasonal baseline.",
         link: "https://cafe.danielfreiremendes.com",
         featured: true,
         category: "data",
         bullets: [
             "Reconciles every euro with its source (Go, PostgreSQL)",
             "Dashboard only shows what the data supports",
-            "Demand forecasts with leakage-safe backtests (Python, XGBoost)",
+            "Forecasts more than 25% more accurate than a seasonal baseline (Python, XGBoost)",
         ],
         stack: ["Go", "PostgreSQL", "Python", "XGBoost", "React"],
     },
@@ -94,7 +94,7 @@ export const uni_projects: Project[] = [
         title: "APA Mock Exam",
         icon: GraduationCapIcon,
         tag: "University course",
-        desc: "A practice exam for Advanced Topics in Predictive Analytics with MCQs, code questions and challenges; history is kept in the browser.",
+        desc: "A practice exam for Advanced Topics in Predictive Analytics with MCQs, code questions and challenges. Your history stays in the browser.",
         link: "/apa-quiz",
         reload: true,
         category: "university",
@@ -116,36 +116,36 @@ export const academic_projects: AcademicProject[] = [
         title: "Investment campaign targeting",
         context: "MSc team project, Predictive Analytics",
         year: "2026",
-        desc: "A two-stage model (chance to invest, then amount) ranks about 7,700 leads by expected profit for a budget of 1,200 sales calls, with calibrated probabilities, F2-tuned thresholds and weekly retraining with drift checks.",
+        desc: "A classifier and a regression model rank 7,700 leads by expected profit for a budget of 1,200 sales calls. In the final round we called only 876 clients and 31% of them invested, against an 11% base rate.",
         stack: ["Python", "scikit-learn", "XGBoost"],
     },
     {
         title: "Autonomous LLM research agent",
         context: "MSc, Kaggle BirdCLEF 2026, team of 4",
         year: "2026",
-        desc: "Benchmarked 6 local LLMs across 4 agent designs on GCP (about 30 hours of runs). An audit showed the agents silently reused template code, which we fixed with AST-level checks.",
+        desc: "Benchmarked 6 local LLMs across 4 agent designs on GCP (about 30 hours of runs). Our own audit showed the agents silently reused template code, which we closed with checks on the syntax tree.",
         stack: ["Python", "GCP", "LLMs"],
     },
     {
         title: "Database performance benchmarking",
         context: "BSc thesis, HAW Hamburg",
         year: "2025",
-        desc: "An automated benchmark platform: sysbench and Lua workloads test MySQL and PostgreSQL (B-tree vs hash indexes, partitioning, join types, replication, views, data types), run in GitHub Actions and plotted with Python.",
+        desc: "An automated benchmark platform: 22 sysbench test patterns run MySQL and PostgreSQL in Docker through GitHub Actions, covering indexes, partitioning, views, replication and data types. The right index made selective queries about 7 times faster.",
         stack: ["SQL", "Lua", "GitHub Actions", "Python"],
     },
     {
         title: "Farm simulator",
         context: "BSc team project, 5 people",
         year: "2023",
-        desc: "A crop-growth simulation built from Meteostat weather data and FAO crop requirements, where a reinforcement-learning agent learns what to plant and when.",
-        stack: ["Python", "Reinforcement learning"],
+        desc: "A crop-growth simulation built from Meteostat weather data and FAO crop requirements. A neural network trained on a reward signal recommends what to plant and when.",
+        stack: ["Python", "TensorFlow", "Keras"],
     },
     {
         title: "BudgetBuddy",
         context: "BSc software engineering project",
         year: "2023",
-        desc: "A budgeting app with a React web frontend, a REST backend and a SwiftUI iOS client.",
-        stack: ["React", "Swift", "REST"],
+        desc: "A budgeting app with a React web frontend, a SwiftUI iOS client and a Spring Boot REST backend with Hibernate, built in Scrum sprints.",
+        stack: ["React", "Swift", "Java", "Spring Boot"],
     },
 ];
 
@@ -167,9 +167,9 @@ export const education: TimelineItem[] = [
         title: "Master of Science in Business Analytics",
         institution: "Católica Lisbon School of Business & Economics",
         description: [
-            "GPA 18.63 / 20, top student of the programme after the first year (56.5 ECTS); Dean's List 2026",
-            "Thesis: self-service BI for small cafés, with a reconciling data pipeline, a data-quality-aware dashboard and demand forecasting (Random Forest, XGBoost)",
-            "Selected grades: Introduction to Programming 20, Data Visualization 19, Database Management 19, Time Series Econometrics 19, Big Data Technologies 19, Causality & Randomized Experiments 19"
+            "GPA 18.63/20 after the first year (56.5 ECTS), top student of the programme and Dean's List 2026",
+            "Thesis: built Café BI, a self-service BI platform for small cafés that runs in production. Its forecasts (Random Forest, XGBoost) cut forecast error by more than 25% against a seasonal baseline",
+            "Selected grades: Programming in Python 20, Data Visualization 19, Database Management 19, Time Series Econometrics 19, Big Data Technologies 19, Causality and Randomized Experiments 19"
         ],
         period: "09/2025 - 02/2027",
         image: "/logo/education/catolica.webp",
@@ -179,8 +179,8 @@ export const education: TimelineItem[] = [
         title: "Bachelor of Science in Business Informatics",
         institution: "University of Applied Sciences Hamburg (HAW)",
         description: [
-            "Final grade 14.13 / 15",
-            "Core modules in software development, databases, business information systems and mathematics, with team projects in agile setups"
+            "Final grade 14.13/15 (very good), with the top grade of 15/15 in 13 modules including Database Design and Algorithms and Data Structures",
+            "Thesis on database performance: automated MySQL and PostgreSQL benchmarks showed that the right index makes selective queries about 7 times faster"
         ],
         period: "09/2021 - 03/2025",
         image: "/logo/education/haw.webp",
@@ -205,8 +205,8 @@ export const experience: TimelineItem[] = [
         title: "Software Development Intern",
         company: "softAIs GmbH, Hamburg / Remote",
         description: [
-            "Built web applications for internal and client use with React, improving usability and visual consistency",
-            "Wrote automated frontend test suites (CRUD flows, table validation) and integrated them into the CI/CD pipeline"
+            "Built web applications for internal teams and clients in React, with a consistent and easy to use interface",
+            "Wrote automated frontend test suites (CRUD flows, table validation) and ran them in the CI/CD pipeline"
         ],
         period: "05/2025 - 08/2025",
         image: "/logo/experience/softais.webp",
@@ -216,9 +216,9 @@ export const experience: TimelineItem[] = [
         title: "Working Student, Software Development & Data Science",
         company: "Otto Group data.works GmbH, Hamburg",
         description: [
-            "Analysed production databases with SQL (views, materialised views, indexes, window functions, triggers), finding and fixing critical errors to improve data accuracy",
-            "Developed features for a multi-cloud security platform (GitHub, AWS, GCP, Azure) in Vue 3 / TypeScript, including the migration from Vuetify 2 to 3",
-            "Built end-to-end tests that run in GitHub Actions on every push; Scrum team with code reviews and pair programming"
+            "Analysed production databases with SQL (views, materialised views, indexes, window functions, triggers) and fixed critical errors to improve data accuracy",
+            "Migrated the frontend of a multi-cloud security platform (GitHub, AWS, GCP, Azure) to Vue 3 and Vuetify 3 and built new features in TypeScript",
+            "Automated Cypress end-to-end tests in GitHub Actions and implemented Go REST methods for automatic code checks in the platform's editor"
         ],
         period: "01/2024 - 12/2024",
         image: "/logo/experience/data_works.webp",
@@ -266,15 +266,15 @@ export const languages = [
     { name: "English", level: "C1", share: 0.85 },
     { name: "French", level: "B2", share: 0.68 },
     { name: "Spanish", level: "B1", share: 0.52 },
-    { name: "Portuguese", level: "A2–B1", share: 0.4 },
+    { name: "Portuguese", level: "A2/B1", share: 0.4 },
 ];
 
-export const availability_label = "Open to work";
-export const availability_detail = "Full-time from March 2027, Lisbon or Hamburg";
+export const availability_label = "Graduating February 2027";
+export const availability_detail = "Starting full-time in March 2027 in Lisbon or Hamburg";
 
 export const role = "Data Analyst and Analytics Engineer";
 
-export const pitch = "I turn messy operational data into trustworthy dashboards and forecasts, and build the software around them. MSc Business Analytics at Católica Lisbon, top of the programme.";
+export const pitch = "I take data from the raw source to a decision: SQL and Python pipelines, statistical and machine learning models, and dashboards that people trust. Top student of the Business Analytics MSc at Católica Lisbon.";
 
 export const stats: { value: string; label: string; href?: string }[] = [
     { value: "18.63 / 20", label: "MSc GPA, top of programme" },
@@ -283,7 +283,7 @@ export const stats: { value: string; label: string; href?: string }[] = [
     { value: "7 live demos", label: "you can click through on this page", href: "#work" },
 ];
 
-export const contact_blurb = "I'm looking for full-time roles in data analytics or analytics engineering from March 2027, in Lisbon or Hamburg.";
+export const contact_blurb = "I finish my MSc in February 2027 and start full-time in data analytics or analytics engineering in March, in Lisbon or Hamburg. If your team works with data, I would like to hear from you.";
 
 export const location = "Lisbon, Portugal";
 
