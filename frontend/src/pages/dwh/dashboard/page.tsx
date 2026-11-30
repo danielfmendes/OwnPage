@@ -1,12 +1,9 @@
-import { Link } from "react-router-dom";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
     Breadcrumb,
     BreadcrumbItem,
-    BreadcrumbLink,
     BreadcrumbList,
     BreadcrumbPage,
-    BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { useEffect, useRef, useState } from "react";
 import { useNotification } from "@/components/helpers/NotificationProvider";
@@ -170,12 +167,6 @@ export default function DashboardPage() {
                     <div className="hidden sm:block">
                         <Breadcrumb>
                             <BreadcrumbList>
-                                <BreadcrumbItem>
-                                    <BreadcrumbLink asChild>
-                                        <Link to="/">{t("home")}</Link>
-                                    </BreadcrumbLink>
-                                </BreadcrumbItem>
-                                <BreadcrumbSeparator />
                                 <BreadcrumbItem>
                                     <BreadcrumbPage>{t("menu.dashboard")}</BreadcrumbPage>
                                 </BreadcrumbItem>

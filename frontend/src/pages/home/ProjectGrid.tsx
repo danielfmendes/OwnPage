@@ -3,8 +3,6 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Boxes } from "lucide-react";
 import type { Project } from "@/config/personal.tsx";
 import { ProjectLink } from "./shared";
 
-const isExt = (p: Project) => p.link.startsWith("http");
-
 function Title({ n }: { n: number }) {
     return (
         <h3 className="text-[1.125rem] font-semibold">
@@ -13,12 +11,11 @@ function Title({ n }: { n: number }) {
     );
 }
 
-// Card: a 44px icon tile and a round arrow button on top, tag and title, three lines of text,
+// Card: a 44px icon tile and a round arrow button on top, tag and title, the description in full,
 // and the stack set off by a divider. On hover the card lifts, the tile and arrow fill with the
 // accent, and the title takes the accent colour. Nothing rotates.
 function CardBody({ project }: { project: Project }) {
     const Icon = project.icon ?? Boxes;
-    const Arrow = isExt(project) ? ArrowUpRight : ArrowRight;
     return (
         <>
             <div className="flex items-start justify-between gap-3">
@@ -28,18 +25,19 @@ function CardBody({ project }: { project: Project }) {
                 >
                     <Icon className="size-[22px]" />
                 </span>
+                {project.note && <span className="h-chip-outline h-card-note mt-1 mr-auto">{project.note}</span>}
                 <span
                     aria-hidden
                     className="grid place-items-center size-8 shrink-0 rounded-full border border-[var(--h-line-strong)] text-[var(--h-muted)] transition-colors duration-[var(--h-dur)] group-hover:bg-[var(--h-accent)] group-hover:border-transparent group-hover:text-[var(--h-on-accent)]"
                 >
-                    <Arrow className="size-4 transition-transform duration-[var(--h-dur)] ease-[var(--h-ease)] group-hover:translate-x-px group-hover:-translate-y-px" />
+                    <ArrowUpRight className="size-4 transition-transform duration-[var(--h-dur)] ease-[var(--h-ease)] group-hover:translate-x-px group-hover:-translate-y-px" />
                 </span>
             </div>
             <div className="mt-3">
                 <p className="text-[12.5px] font-medium text-[var(--h-muted)] truncate">{project.tag}</p>
                 <h4 className="mt-0.5 text-[17px] leading-snug font-semibold transition-colors duration-[var(--h-dur)] group-hover:text-[var(--h-accent)]">{project.title}</h4>
             </div>
-            <p title={project.desc} className="line-clamp-3 text-[14.5px] leading-relaxed text-[var(--h-soft)]">{project.desc}</p>
+            <p className="text-[14.5px] leading-relaxed text-[var(--h-soft)]">{project.desc}</p>
             <ul className="mt-auto pt-3 border-t border-[var(--h-line)] flex flex-wrap gap-1.5" aria-label="Stack">
                 {project.stack.map((s) => <li key={s} className="h-chip-outline">{s}</li>)}
             </ul>

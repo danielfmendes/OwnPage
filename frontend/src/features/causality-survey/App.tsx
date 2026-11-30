@@ -1,6 +1,5 @@
 import {useState, useMemo, useEffect} from "react";
 import {ThemeToggle} from "@/app/ThemeToggle";
-import {HomeLink} from "@/app/HomeLink";
 import {StatusBar} from "@/features/causality-survey/components/StatusBar";
 import {Introduction} from "@/features/causality-survey/components/Introduction";
 import {ChoiceTask} from "@/features/causality-survey/components/ChoiceTask";
@@ -164,7 +163,6 @@ function Survey() {
                     )}
 
                     <div className="flex shrink-0 items-center gap-1">
-                        <HomeLink/>
                         <ThemeToggle/>
                     </div>
                 </div>

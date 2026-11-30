@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useDashboard } from '@/features/house-prices/context/DashboardContext';
 import { useTheme } from "next-themes";
 import { ThemeToggle } from "@/app/ThemeToggle";
-import { HomeLink } from "@/app/HomeLink";
 import {
   BarChart3, Sparkles, GitCompareArrows, BedDouble, Wallet, History, Activity, Menu, X,
 } from 'lucide-react';
@@ -153,7 +152,6 @@ export function TopNav() {
           <NavTabs />
         </div>
         <div className="justify-self-end flex items-center gap-1">
-          <HomeLink />
           <ThemeToggle />
         </div>
       </div>
@@ -163,7 +161,6 @@ export function TopNav() {
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4">
           <Logo />
           <div className="flex items-center gap-2">
-            <HomeLink />
             <ThemeToggle />
             <button
               onClick={() => setMenuOpen(true)}
