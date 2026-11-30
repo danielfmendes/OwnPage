@@ -73,20 +73,20 @@ export function FeaturedProject({ project }: { project: Project }) {
     );
 }
 
-// The Bachelor thesis: smaller than the MSc card, with what the benchmarks showed per topic and
-// the German PDF to open. From desktop width the PDF button sits beside the title.
+// The Bachelor thesis: smaller than the MSc card, with one row per benchmarked topic, its key
+// result in bold, and the conclusion. From desktop width the PDF button sits beside the title.
 function BachelorThesis() {
     const t = bachelor_thesis;
     return (
         <article className="mt-3 h-card rounded-[var(--h-r-card)] p-5 md:p-6 grid gap-x-5 md:grid-cols-[auto_minmax(0,1fr)]">
-            <span aria-hidden className="hidden md:grid place-items-center size-11 rounded-[var(--h-r-control)] bg-[var(--h-inset)] text-[var(--h-soft)]">
+            <span aria-hidden className="hidden md:grid place-items-center size-11 rounded-[var(--h-r-control)] bg-[var(--h-accent-subtle)] text-[var(--h-accent)]">
                 <FileText className="size-5" />
             </span>
             <div className="min-w-0">
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-6">
+                <div className="flex items-start justify-between gap-6">
                     <div className="min-w-0">
                         <p className="flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--h-muted)]">
-                            <span className="inline-flex items-center h-6 px-2 rounded-[var(--h-r-tag)] bg-[var(--h-inset)] text-[var(--h-soft)] font-medium">{t.context}, {t.year}</span>
+                            <span className="inline-flex items-center h-6 px-2 rounded-[var(--h-r-tag)] bg-[var(--h-accent-subtle)] text-[var(--h-accent)] font-medium">{t.context}, {t.year}</span>
                             <span>Grade {t.grade}</span>
                         </p>
                         <h3 className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -101,21 +101,24 @@ function BachelorThesis() {
 
                 <p className="mt-2 max-w-[80ch] text-[14px] leading-relaxed text-[var(--h-soft)]">{t.desc}</p>
 
-                <dl className="mt-3 border-y border-[var(--h-line)] divide-y divide-[var(--h-line)]">
-                    {t.findings.map((f) => (
-                        <div key={f.topic} className="grid gap-x-4 gap-y-0.5 py-2 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-baseline">
-                            <dt className="text-[13px] font-semibold">{f.topic}</dt>
-                            <dd className="text-[14px] leading-snug text-[var(--h-soft)]">{f.text}</dd>
+                <dl className="mt-3 border-y border-[var(--h-line)] divide-y divide-[var(--h-line)]" aria-label="What the benchmarks showed">
+                    {t.findings.map(({ topic, icon: Icon, result, text }) => (
+                        <div key={topic} className="grid grid-cols-[1rem_minmax(0,1fr)] gap-x-2.5 gap-y-1 py-2.5 sm:grid-cols-[1rem_6.5rem_minmax(0,1fr)] sm:items-baseline">
+                            <Icon className="size-4 self-center sm:self-start sm:mt-px text-[var(--h-accent)]" aria-hidden />
+                            <dt className="text-[13px] font-semibold">{topic}</dt>
+                            <dd className="col-start-2 sm:col-start-3 text-[14px] leading-snug text-[var(--h-soft)]">
+                                <strong className="font-semibold text-[var(--h-fg)]">{result}</strong> {text}
+                            </dd>
                         </div>
                     ))}
                 </dl>
-                <p className="mt-3 text-[14px] font-medium leading-relaxed">{t.takeaway}</p>
+                <p className="mt-3 rounded-[var(--h-r-control)] bg-[var(--h-accent-subtle)] px-3.5 py-2.5 text-[14px] font-medium leading-snug">{t.takeaway}</p>
 
                 <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Stack">
                     {t.stack.map((s) => <li key={s} className="h-chip-outline">{s}</li>)}
                 </ul>
-                {/* Phones and tablets: the PDF button closes the card */}
-                <div className="mt-5 flex flex-col items-start gap-1.5 lg:hidden">
+                {/* Phones and tablets: the PDF button closes the card, full width on phones */}
+                <div className="mt-5 flex flex-col items-stretch sm:items-start gap-1.5 text-center sm:text-left lg:hidden">
                     <PdfLink />
                 </div>
             </div>
