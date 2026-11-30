@@ -18,7 +18,7 @@ export function Footer() {
     return (
         <footer className="border-t bg-background">
             <div
-                className="max-w-7xl mx-auto px-6 py-4 md:py-0 md:h-14 flex flex-col md:flex-row items-center justify-between text-[10px] sm:text-xs text-muted-foreground gap-4 md:gap-0">
+                className={`${isHomePage ? "max-w-[1080px] md:px-8" : "max-w-7xl"} mx-auto px-6 py-4 md:py-0 md:h-14 flex flex-col md:flex-row items-center justify-between text-xs text-muted-foreground gap-4 md:gap-0`}>
 
                 <div className="flex items-center gap-2">
                     {isHomePage ? (
@@ -40,31 +40,23 @@ export function Footer() {
                 <div className="flex items-center gap-4 sm:gap-6">
                     <nav className="flex items-center gap-3 sm:gap-4">
                         <NavLink
-                            to="/imprint"
+                            to="/legal"
                             state={{fromDwh: isDwhContext}}
-                            className={({isActive}) => getNavLinkClass(isActive)}
+                            className={({isActive}) => `pointer-coarse:py-3.5 pointer-coarse:-my-3.5 ${getNavLinkClass(isActive)}`}
                         >
-                            {t("imprint.title")}
-                        </NavLink>
-
-                        <NavLink
-                            to="/privacy"
-                            state={{fromDwh: isDwhContext}}
-                            className={({isActive}) => getNavLinkClass(isActive)}
-                        >
-                            {t("privacy.title")}
+                            Legal &amp; Privacy
                         </NavLink>
                     </nav>
 
                     <div className="w-px h-4 bg-border"/>
 
-                    <div className="flex items-center gap-3">
-                        <a href={social_links.github} target="_blank" rel="noopener noreferrer"
-                           className="hover:text-foreground transition-colors">
+                    <div className="flex items-center gap-3 pointer-coarse:gap-7">
+                        <a href={social_links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"
+                           className="pointer-coarse:p-3.5 pointer-coarse:-m-3.5 hover:text-foreground transition-colors">
                             <GithubIcon size={16}/>
                         </a>
-                        <a href={social_links.linkedin} target="_blank" rel="noopener noreferrer"
-                           className="hover:text-foreground transition-colors">
+                        <a href={social_links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"
+                           className="pointer-coarse:p-3.5 pointer-coarse:-m-3.5 hover:text-foreground transition-colors">
                             <LinkedinIcon size={16}/>
                         </a>
                     </div>

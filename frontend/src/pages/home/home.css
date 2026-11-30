@@ -1,0 +1,187 @@
+@import "@fontsource-variable/geist";
+
+/* Landing-page tokens, scoped to .home so feature apps keep the global shadcn tokens.
+   Values taken from coffee-challenge/Coding/frontend/src/index.css + src/design/arc-tokens.css */
+.home {
+  --h-canvas: oklch(0.978 0 0);
+  --h-surface: oklch(1 0 0);
+  --h-inset: oklch(0.962 0 0);
+  --h-fg: oklch(0.19 0 0);
+  --h-soft: oklch(0.36 0 0);
+  --h-muted: oklch(0.47 0 0);
+  --h-accent: oklch(0.540 0.191 257.481);
+  --h-accent-hover: oklch(0.49 0.191 257.481);
+  --h-accent-subtle: oklch(0.955 0.02 257.5);
+  --h-seg: var(--h-surface);
+  --h-on-accent: #fff;
+  --h-positive: oklch(0.524 0.140 148.039);
+  --h-positive-subtle: oklch(0.524 0.140 148.039 / .1);
+  --h-line: oklch(0.19 0 0 / 0.08);
+  --h-line-strong: oklch(0.19 0 0 / 0.16);
+  --h-shadow-rest: 0 1px 2px oklch(0% 0 0 / .035);
+  --h-shadow-raise: 0 6px 18px oklch(0% 0 0 / .065), 0 1px 3px oklch(0% 0 0 / .035);
+  --h-band: oklch(0.962 0.004 257.5);
+  --h-grid: oklch(0.19 0 0 / 0.07);
+  --h-r-tag: 6px; --h-r-control: 10px; --h-r-card: 16px; --h-r-panel: 20px;
+  --h-ease: cubic-bezier(.22,1,.36,1); --h-fast: 120ms; --h-dur: 160ms; --h-slow: 240ms;
+  font-family: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  background: var(--h-canvas);
+  color: var(--h-fg);
+  -webkit-font-smoothing: antialiased;
+}
+.dark .home {
+  --h-canvas: oklch(0.16 0 0);
+  --h-surface: oklch(0.19 0 0);
+  --h-inset: oklch(0.232 0 0);
+  --h-seg: oklch(0.32 0 0);
+  --h-on-accent: oklch(0.16 0 0);
+  --h-fg: oklch(0.96 0 0); --h-soft: oklch(0.80 0 0); --h-muted: oklch(0.66 0 0);
+  --h-accent: oklch(0.663 0.169 255.917);
+  --h-accent-hover: oklch(0.72 0.15 255.917);
+  --h-accent-subtle: oklch(0.663 0.169 255.917 / .14);
+  --h-positive: oklch(0.695 0.181 145.621);
+  --h-positive-subtle: oklch(0.695 0.181 145.621 / .14);
+  --h-line: oklch(0.96 0 0 / 0.09);
+  --h-line-strong: oklch(0.96 0 0 / 0.18);
+  --h-shadow-rest: none; --h-shadow-raise: 0 16px 32px rgb(0 0 0 / 45%);
+  --h-band: oklch(0.185 0.004 257.5);
+  --h-grid: oklch(0.96 0 0 / 0.06);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.home) { scroll-behavior: smooth; }
+}
+
+.home section[id] { scroll-margin-top: 112px; }
+@media (min-width: 768px) { .home section[id] { scroll-margin-top: 72px; } }
+.home .tnum { font-variant-numeric: tabular-nums; }
+.home svg.lucide { stroke-width: 1.5; }
+.home ::selection { background: var(--h-accent-subtle); }
+.dark .home ::selection { background: oklch(0.663 0.169 255.917 / .3); }
+
+/* Semantic helpers */
+.home .h-container { max-width: 1080px; margin-inline: auto; padding-inline: 1.5rem; }
+@media (min-width: 768px) { .home .h-container { padding-inline: 2rem; } }
+
+.home .h-section { padding-block: 3rem; }
+@media (min-width: 768px) { .home .h-section { padding-block: 4rem; } }
+/* Sections that sit on the tinted band */
+.home .h-band { background: var(--h-band); border-block: 1px solid var(--h-line); }
+
+.home .h-h2 { font-size: 1.75rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
+.home .h-sub { margin-top: .5rem; font-size: 1rem; color: var(--h-soft); max-width: 60ch; }
+
+.home .h-card {
+  background: var(--h-surface);
+  border: 1px solid var(--h-line);
+  box-shadow: var(--h-shadow-rest);
+}
+
+.home .h-chip {
+  display: inline-flex; align-items: center; height: 1.75rem; padding-inline: .625rem;
+  border-radius: var(--h-r-tag); background: var(--h-inset);
+  font-size: 13px; color: var(--h-soft); white-space: nowrap;
+}
+
+.home .h-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  height: 2.75rem; padding-inline: 1.25rem; border-radius: var(--h-r-control);
+  font-size: .9375rem; font-weight: 500; white-space: nowrap;
+  transition: background-color var(--h-dur) var(--h-ease), border-color var(--h-dur) var(--h-ease), color var(--h-dur) var(--h-ease);
+}
+.home .h-btn-primary { background: var(--h-accent); color: #fff; }
+.home .h-btn-primary:hover { background: var(--h-accent-hover); }
+.dark .home .h-btn-primary { color: oklch(0.16 0 0); }
+.home .h-btn-secondary { background: var(--h-surface); border: 1px solid var(--h-line-strong); color: var(--h-fg); box-shadow: var(--h-shadow-rest); }
+.home .h-btn-secondary:hover { background: var(--h-inset); }
+.home .h-icon-btn { width: 2.75rem; padding-inline: 0; }
+.home .h-btn-sm { height: 2rem; padding-inline: .75rem; font-size: .8125rem; }
+
+/* 44px touch targets on touch screens; mouse layouts stay compact */
+@media (pointer: coarse) {
+  .home .h-btn-sm { height: 2.75rem; }
+  .home .h-tap { min-height: 2.75rem; min-width: 2.75rem; display: inline-flex; align-items: center; }
+  .home header .h-theme { width: 2.75rem; height: 2.75rem; }
+}
+
+/* Narrow phones: keeps the nav on one line */
+@media (max-width: 359px) {
+  .home .h-container { padding-inline: 1rem; }
+}
+
+.home :is(a, button):focus-visible {
+  outline: 2px solid var(--h-accent);
+  outline-offset: 2px;
+}
+
+@keyframes home-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.home .rise { animation: home-rise var(--h-slow) var(--h-ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .home *, .home *::before, .home *::after { animation: none !important; transition: none !important; }
+}
+
+/* Portrait: round photo on a thick ring, with a dashed orbit carrying two data points */
+.home .h-orbit {
+  position: absolute; inset: -18px; border-radius: 9999px;
+  border: 1px dashed color-mix(in oklch, var(--h-accent) 45%, transparent);
+}
+.home .h-orbit::before, .home .h-orbit::after {
+  content: ""; position: absolute; width: 10px; height: 10px; border-radius: 9999px;
+  background: var(--h-accent); box-shadow: 0 0 0 4px var(--h-canvas);
+}
+.home .h-orbit::before { top: 14%; left: 8%; }
+.home .h-orbit::after { bottom: 6%; right: 22%; width: 7px; height: 7px; background: color-mix(in oklch, var(--h-accent) 45%, var(--h-canvas)); }
+@keyframes home-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .home .h-orbit { animation: home-spin 60s linear infinite; }
+}
+
+/* Logos: light and dark variants swap with the theme */
+.home .h-logo-dark { display: none; }
+.dark .home .h-logo-dark { display: block; }
+.dark .home .h-logo-light.has-dark { display: none; }
+
+
+/* Line chart in the featured preview draws itself once on view */
+@media (prefers-reduced-motion: no-preference) {
+  .home .h-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--h-ease); }
+  .home .h-drawn .h-draw { stroke-dashoffset: 0; }
+}
+
+.home .h-tilt { transition: transform var(--h-slow) var(--h-ease), box-shadow var(--h-slow) var(--h-ease), border-color var(--h-dur) var(--h-ease); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home .h-tilt:hover { transform: translateY(-3px); }
+}
+
+.home .h-chip-outline {
+  display: inline-flex; align-items: center; height: 1.5rem; padding-inline: .5rem;
+  border-radius: var(--h-r-tag); border: 1px solid var(--h-line-strong);
+  font-size: 12px; color: var(--h-muted); white-space: nowrap;
+}
+.home .h-summary::-webkit-details-marker { display: none; }
+.home summary:focus-visible { outline: 2px solid var(--h-accent); outline-offset: -2px; }
+
+.home .h-mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0; }
+
+/* Stats: boxed from tablet up */
+@media (min-width: 768px) {
+  .home .h-stats {
+    background: var(--h-surface); border: 1px solid var(--h-line); box-shadow: var(--h-shadow-rest);
+    border-radius: var(--h-r-card); overflow: hidden;
+  }
+}
+
+/* Demo carousel: first card lines up with the container, the last one can scroll fully in */
+.home .h-carousel {
+  --pad: max(1.5rem, calc((100vw - 1080px) / 2 + 1.5rem));
+  padding-inline: var(--pad); scroll-padding-inline: var(--pad);
+  scrollbar-width: none;
+}
+.home .h-carousel::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) { .home .h-carousel { --pad: max(2rem, calc((100vw - 1080px) / 2 + 2rem)); } }
+
+/* Phones: buttons that share a row get tighter side padding */
+@media (max-width: 639px) {
+  .home .h-btn-fit { padding-inline: .75rem; min-width: 0; }
+}

@@ -11,23 +11,14 @@ OpenAPI.BASE = apiUrl;
 OpenAPI.CREDENTIALS = "include";
 import { ThemeProvider } from "next-themes";
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { SessionProvider } from "@/context/SessionProvider";
-import Home from "@/pages/page";
-import LoginCard from "@/pages/dwh/login/page";
-import DWHLayout from "@/pages/dwh/layout";
-import RegisterCard from "@/pages/dwh/register/page";
-import CustomerPage from "@/pages/dwh/customer/page";
-import DashboardPage from "@/pages/dwh/dashboard/page";
-import OrderPage from "@/pages/dwh/orders/page";
-import PartsStoragePage from "@/pages/dwh/partsstorage/page";
-import RoleManagementPage from "@/pages/dwh/rolemanagement/page";
-import WareHousePage from "@/pages/dwh/warehouse/page";
-import PrivacyPage from "@/pages/privacy/page";
-import ImprintPage from "@/pages/imprint/page";
-import ChatPage from "@/pages/chat/ChatPage.tsx";
+import Home from "@/pages/home/HomePage";
 import Language from "@/utils/language";
 import { GlobalLayout } from "@/components/layout/GlobalLayout.tsx";
 import { Suspense } from "react";
+import {
+    ChatPage, CustomerPage, DashboardPage, DWHLayout, LegalPage, LoginCard, OrderPage,
+    PartsStoragePage, RegisterCard, RoleManagementPage, SessionProvider, WareHousePage,
+} from "@/pages/lazy";
 import { CausalitySurvey, FeedbackPulse, HousePrices, MockExams } from "@/features";
 import { FeatureLayout } from "@/app/FeatureLayout";
 
@@ -44,6 +35,9 @@ createRoot(document.getElementById('root')!).render(
                 defaultTheme="system"
                 enableSystem
                 disableTransitionOnChange
+                // index.html already applies the theme before first paint. A non-JS type stops
+                // React 19 from warning about the script tag next-themes renders on the client.
+                scriptProps={{ type: "application/json" }}
             >
                 <BrowserRouter>
                     <Suspense fallback={null}>
@@ -57,8 +51,9 @@ createRoot(document.getElementById('root')!).render(
 
                         <Route element={<GlobalLayout />}>
                             <Route path="/" element={<Home />} />
-                            <Route path="/imprint" element={<ImprintPage />} />
-                            <Route path="/privacy" element={<PrivacyPage />} />
+                            <Route path="/legal" element={<LegalPage />} />
+                            <Route path="/imprint" element={<Navigate to="/legal" replace />} />
+                            <Route path="/privacy" element={<Navigate to="/legal" replace />} />
 
                             {/* One login for Chat and the DWH */}
                             <Route path="/login" element={<LoginCard />} />

@@ -1,4 +1,7 @@
-import {BrainCircuitIcon, DatabaseIcon, LayersIcon, LayoutTemplateIcon} from "lucide-react";
+import {
+    ActivityIcon, BrainCircuitIcon, DatabaseIcon, FlaskConicalIcon, GraduationCapIcon, LayersIcon, MapIcon,
+    MessagesSquareIcon, WarehouseIcon, type LucideIcon,
+} from "lucide-react";
 
 export const social_links = {
     linkedin: "https://www.linkedin.com/in/daniel-freire-mendes/",
@@ -6,130 +9,328 @@ export const social_links = {
     email: "freiremendesdaniel2002@gmail.com"
 };
 
-export const selected_projects = [
+export type ProjectCategory = "data" | "engineering" | "university";
+
+export interface Project {
+    title: string;
+    tag: string;
+    desc: string;
+    link: string;
+    icon?: LucideIcon;
+    reload?: boolean;
+    featured?: boolean;
+    category: ProjectCategory;
+    bullets?: string[];
+    stack: string[];
+}
+
+export const selected_projects: Project[] = [
     {
-        title: "AI Streaming Chatbot",
-        tag: "AI / LLM",
-        desc: "A high-performance conversational interface built with Shadcn UI. Orchestrates millisecond-latency streaming via Cloudflare Workers AI and Llama 3.1 edge inference for technical and creative workflows.",
-        link: "/chat"
-    },
-    {
-        title: "Data Warehouse System",
-        tag: "Enterprise BI",
-        desc: "A multi-tenant data platform modeling complex bicycle manufacturing logic. Tracks component-level inventory (frames, forks) to final sales, featuring granular RBAC and real-time financial reporting on D1.",
-        link: "/login"
+        title: "Café BI (MSc Thesis)",
+        tag: "MSc thesis",
+        desc: "Guided self-service BI for small cafés, built solo and running in production on a Raspberry Pi behind Cloudflare Tunnel. A Go and PostgreSQL pipeline reconciles 6+ years of point-of-sale data with every source, the dashboard only shows what the data supports, and Python forecasts cut forecast error by more than 25% against a seasonal baseline.",
+        link: "https://cafe.danielfreiremendes.com",
+        featured: true,
+        category: "data",
+        bullets: [
+            "Reconciles every euro with its source (Go, PostgreSQL)",
+            "Dashboard only shows what the data supports",
+            "Forecasts more than 25% more accurate than a seasonal baseline (Python, XGBoost)",
+        ],
+        stack: ["Go", "PostgreSQL", "Python", "XGBoost", "React"],
     },
     {
         title: "Real-Time Feedback Pulse",
-        tag: "Analytics / UX",
-        desc: "A sophisticated dashboard monitoring customer sentiment via urgency scatter plots and signal intensity heatmaps. Features complex Recharts visualizations, dark mode support, and a high-performance triage queue.",
+        icon: ActivityIcon,
+        tag: "Analytics & AI",
+        desc: "A feedback analytics dashboard: a serverless pipeline (Cloudflare Workers, Workflows, D1) enriches user feedback with Workers AI sentiment and urgency scores and shows trends, a triage queue and topic clusters.",
         link: "/feedback-pulse",
-        reload: true
+        reload: true,
+        category: "data",
+        stack: ["Cloudflare Workers", "D1", "Workers AI"]
+    },
+    {
+        title: "Data Warehouse System",
+        icon: WarehouseIcon,
+        tag: "BI & SQL",
+        desc: "A multi-tenant data platform modelling bicycle manufacturing, from component inventory (frames, forks) to final sales, with role-based access control and financial reporting on Cloudflare D1.",
+        link: "/login",
+        category: "data",
+        stack: ["SQL", "D1", "React"],
+    },
+    {
+        title: "AI Streaming Chatbot",
+        icon: MessagesSquareIcon,
+        tag: "AI chat",
+        desc: "A conversational interface that streams responses from Llama 3.1 running on Cloudflare Workers AI at the edge.",
+        link: "/chat",
+        category: "engineering",
+        stack: ["TypeScript", "Workers AI", "Streaming"],
     },
 ];
 
-export const uni_projects = [
-    {
-        title: "APA Mock Exam",
-        tag: "Uni · Quiz",
-        desc: "A practice exam with MCQs, code questions and challenges, with history kept in the browser.",
-        link: "/apa-quiz",
-        reload: true
-    },
+export const uni_projects: Project[] = [
     {
         title: "Lisbon House Prices (Avalia)",
-        tag: "Uni · Hackathon",
-        desc: "A Lisbon housing market dashboard with maps and forecasts, built on Hono and D1.",
+        icon: MapIcon,
+        tag: "University hackathon",
+        desc: "Hackathon project: ETL of 2.6 GB of archived listings (about 3M rows) with pandas into Cloudflare D1, a TypeScript API and a dashboard with a parish-level map and 12-month price forecasts.",
         link: "/lisbon-house-prices",
-        reload: true
+        reload: true,
+        category: "university",
+        stack: ["pandas", "D1", "TypeScript"]
     },
     {
         title: "Causality Survey",
-        tag: "Uni · Research",
-        desc: "A conjoint experiment on cookie-banner design: accept colour × position × environment.",
+        icon: FlaskConicalIcon,
+        tag: "University experiment",
+        desc: "A factorial experiment on cookie-banner design (button colour × position × environment) on a self-built survey platform, analysed with logistic and mixed models.",
         link: "/causality-survey",
-        reload: true
+        reload: true,
+        category: "university",
+        stack: ["R", "Mixed models", "React"]
+    },
+    {
+        title: "APA Mock Exam",
+        icon: GraduationCapIcon,
+        tag: "University course",
+        desc: "A practice exam for Advanced Topics in Predictive Analytics with MCQs, code questions and challenges. Your history stays in the browser.",
+        link: "/apa-quiz",
+        reload: true,
+        category: "university",
+        stack: ["TypeScript", "React", "Vitest"]
     },
 ];
 
-export const education = [
+export interface AcademicProject {
+    title: string;
+    context: string;
+    year: string;
+    desc: string;
+    stack: string[];
+}
+
+// Course, thesis and team projects without a live demo.
+export const academic_projects: AcademicProject[] = [
     {
-        title: "Business Analytics Master of Science",
+        title: "Investment campaign targeting",
+        context: "MSc team project, Predictive Analytics",
+        year: "2026",
+        desc: "A classifier and a regression model rank 7,700 leads by expected profit for a budget of 1,200 sales calls. In the final round we called only 876 clients and 31% of them invested, against an 11% base rate.",
+        stack: ["Python", "scikit-learn", "XGBoost"],
+    },
+    {
+        title: "Autonomous LLM research agent",
+        context: "MSc, Kaggle BirdCLEF 2026, team of 4",
+        year: "2026",
+        desc: "Benchmarked 6 local LLMs across 4 agent designs on GCP (about 30 hours of runs). Our own audit showed the agents silently reused template code, which we closed with checks on the syntax tree.",
+        stack: ["Python", "GCP", "LLMs"],
+    },
+    {
+        title: "Work-from-home impact study",
+        context: "MSc team project, Foundation of Statistics, team of 4",
+        year: "2025",
+        desc: "A consulting case for a call centre that sent part of its staff home after building damage. We merged five tables of panel data and estimated the effect on performance, promotion and quitting with difference-in-differences models (pooled OLS, first differences, fixed effects).",
+        stack: ["R", "R Markdown", "plm"],
+    },
+    {
+        title: "Food-delivery database",
+        context: "MSc group project, Database Management",
+        year: "2026",
+        desc: "From an ER model to a relational schema with integrity constraints and SQL DDL, then a star schema loaded with INSERT-SELECT. OLAP queries with ROLLUP, CUBE and GROUPING SETS analyse sales by restaurant, location and time, menu trends and drivers.",
+        stack: ["PostgreSQL", "SQL", "draw.io"],
+    },
+    {
+        title: "Supply-chain simulation",
+        context: "BSc team project, Business Informatics III, team of 4",
+        year: "2024",
+        desc: "An Excel simulation of a bike manufacturer: demand forecast, ordering, parts production, warehouse and output, with Solver for capacity planning, KPIs such as stock coverage and lead time, and disruption scenarios like a supplier outage or a Suez Canal blockage.",
+        stack: ["Excel", "VBA", "Solver"],
+    },
+    {
+        title: "HomeFixr business plan",
+        context: "BSc team project, Entrepreneurship, team of 3",
+        year: "2024",
+        desc: "A 46-page business plan for a platform to book tradespeople and handymen, with market and competitor analysis, app mockups, and revenue and liquidity planning.",
+        stack: ["Excel", "Financial planning"],
+    },
+    {
+        title: "Data warehouse and OLAP labs",
+        context: "BSc labs, Business Informatics II and Database Design, team of 2",
+        year: "2023",
+        desc: "ETL transformations in Pentaho Kettle, a Mondrian OLAP cube queried with MDX through Saiku, Tableau dashboards, and ER and data warehouse models with SQL scripts.",
+        stack: ["Pentaho", "MDX", "SQL", "Tableau"],
+    },
+    {
+        title: "Farm simulator",
+        context: "BSc team project, 5 people",
+        year: "2023",
+        desc: "A crop-growth simulation built from Meteostat weather data and FAO crop requirements. A neural network trained on a reward signal recommends what to plant and when.",
+        stack: ["Python", "TensorFlow", "Keras"],
+    },
+    {
+        title: "BudgetBuddy",
+        context: "BSc software engineering project",
+        year: "2023",
+        desc: "A budgeting app with a React web frontend, a SwiftUI iOS client and a Spring Boot REST backend with Hibernate, built in Scrum sprints.",
+        stack: ["React", "Swift", "Java", "Spring Boot"],
+    },
+];
+
+// Bachelor thesis, shown as a small card under the MSc thesis. The PDF is in German.
+export const bachelor_thesis = {
+    title: "Performance-Optimierung von Datenbanken",
+    title_en: "Database performance optimisation",
+    context: "BSc thesis, HAW Hamburg",
+    year: "2025",
+    grade: "14/15",
+    desc: "An automated benchmark platform: 22 sysbench test patterns run MySQL and PostgreSQL in Docker through GitHub Actions, covering indexes, partitioning, views, replication and data types. The right index made selective queries about 7 times faster.",
+    stack: ["MySQL", "PostgreSQL", "sysbench", "Lua", "Docker", "GitHub Actions"],
+    pdf: "/thesis/Bachelorarbeit_Daniel_Freire_Mendes.pdf",
+    pages: 81,
+};
+
+export interface TimelineItem {
+    title: string;
+    institution?: string;
+    company?: string;
+    description: string[];
+    period: string;
+    image: string;
+    // Wordmarks get a light-on-dark variant (`<name>-dark.webp`); colour marks keep one file.
+    darkImage?: string;
+    // Stacked logos with small type need more height to stay readable.
+    logoHeight?: "tall";
+    // Tools shown as chips; when left out, the tools named in the description are shown.
+    stack?: string[];
+}
+
+export const education: TimelineItem[] = [
+    {
+        title: "Master of Science in Business Analytics",
         institution: "Católica Lisbon School of Business & Economics",
         description: [
-            "Coursework includes Foundations of Statistics, Database Management, and Predictive Analytics",
-            "Programme fully taught in English"
+            "GPA 18.63/20 after the first year (56.5 ECTS), top student of the programme and Dean's List 2026",
+            "Thesis: built Café BI, a self-service BI platform for small cafés that runs in production. Its forecasts (Random Forest, XGBoost) cut forecast error by more than 25% against a seasonal baseline",
+            "Selected grades: Programming in Python 20, Data Visualization 19, Database Management 19, Time Series Econometrics 19, Big Data Technologies 19, Causality and Randomized Experiments 19"
         ],
         period: "09/2025 - 02/2027",
-        image: "/logo/education/catolica.png",
+        image: "/logo/education/catolica.webp",
+        darkImage: "/logo/education/catolica-dark.webp",
     },
     {
-        title: "Business Informatics Bachelor of Science",
-        institution: "University of Applied Sciences Hamburg",
+        title: "Bachelor of Science in Business Informatics",
+        institution: "University of Applied Sciences Hamburg (HAW)",
         description: [
-            "Final Grade: 14.13 points out of 15",
-            "The programme covered topics including Software Development, Business Systems, Databases, and Mathematics",
-            "Strong focus on practical experience with projects and teamwork, providing hands-on learning opportunities"
+            "Final grade 14.13/15 (very good), with the top grade of 15/15 in 13 modules including Database Design and Algorithms and Data Structures",
+            "Thesis on database performance: automated MySQL and PostgreSQL benchmarks showed that the right index makes selective queries about 7 times faster"
         ],
         period: "09/2021 - 03/2025",
-        image: "/logo/education/haw.jpg",
+        image: "/logo/education/haw.webp",
+        darkImage: "/logo/education/haw-dark.webp",
     },
     {
-        title: "German Abitur (equivalent to High School Diploma)",
+        title: "German Abitur",
         institution: "Emil-von-Behring-Gymnasium Großhansdorf",
         description: [
-            "Graduated with final grade: 1.2",
-            "Specialization: Natural Sciences (Physics, Biology, and Informatics)",
-            "Final examinations in: Mathematics, Physics, French, and Economics"
+            "Final grade 1.2",
+            "Specialisation in natural sciences (physics, biology, computer science)"
         ],
         period: "09/2013 - 06/2021",
-        image: "/logo/education/emil-von-behring.jpg",
+        image: "/logo/education/emil-von-behring.webp",
+        darkImage: "/logo/education/emil-von-behring-dark.webp",
+        logoHeight: "tall",
     },
 ];
 
-export const experience = [
+export const experience: TimelineItem[] = [
     {
-        title: "Intern Software Development",
-        company: "softAIs GmbH - Hamburg / remote",
+        title: "Software Development Intern",
+        company: "softAIs GmbH, Hamburg / Remote",
         description: [
-            "Developed and automated frontend test suites (CRUD operations, table validations) and integrated them into CI/CD pipelines",
-            "Designed and implemented modern web applications for internal and client use with React, improving usability and visual consistency"
+            "Built web applications for internal teams and clients in React, with a consistent and easy to use interface",
+            "Wrote automated frontend test suites (CRUD flows, table validation) and ran them in the CI/CD pipeline"
         ],
         period: "05/2025 - 08/2025",
-        image: "/logo/experience/softais.jpg",
+        // From the internship notes: React/Tailwind websites, test pipeline with GitHub Actions and Docker,
+        // SQL test data, Oracle to PostgreSQL migration.
+        stack: ["React", "TypeScript", "Tailwind CSS", "GitHub Actions", "Docker", "SQL", "PostgreSQL"],
+        image: "/logo/experience/softais.webp",
+        logoHeight: "tall",
     },
     {
-        title: "Working student, Software Development & Data Science",
-        company: "Otto Group data.works GmbH - Hamburg",
+        title: "Working Student, Software Development & Data Science",
+        company: "Otto Group data.works GmbH, Hamburg",
         description: [
-            "Analyzed production databases with SQL, including views, materialized views, indexes, window functions, and triggers, identifying and resolving critical errors to improve data accuracy and reliability",
-            "Developed and implemented frontend features using Vue / TypeScript",
-            "Collaborated in Agile cycles (Dailies, Sprints, Retrospectives) and improved code quality via code reviews and pair programming"
+            "Analysed production databases with SQL (views, materialised views, indexes, window functions, triggers) and fixed critical errors to improve data accuracy",
+            "Migrated the frontend of a multi-cloud security platform (GitHub, AWS, GCP, Azure) to Vue 3 and Vuetify 3 and built new features in TypeScript",
+            "Automated Cypress end-to-end tests in GitHub Actions and implemented Go REST methods for automatic code checks in the platform's editor"
         ],
         period: "01/2024 - 12/2024",
-        image: "/logo/experience/data_works.jpeg",
+        image: "/logo/experience/data_works.webp",
+        darkImage: "/logo/experience/data_works-dark.webp",
     },
 ];
 
-export const skill_categories = [
+export interface SkillTile {
+    label: string;
+    icon: LucideIcon;
+    note?: string;
+    groups: { label?: string; skills: string[] }[];
+}
+
+// Skills bento: Data & Analytics is the main tile, Frontend and Backend share "Engineering".
+export const skill_tiles: SkillTile[] = [
     {
-        label: "AI & Intelligence",
-        icon: <BrainCircuitIcon className="w-5 h-5"/>,
-        skills: ["Llama 3.1", "Workers AI", "Python", "RAG Systems"]
+        label: "Data & Analytics",
+        icon: DatabaseIcon,
+        note: "Daily drivers: SQL, Python and Tableau.",
+        groups: [
+            { label: "Query and store", skills: ["SQL", "PostgreSQL", "Excel"] },
+            { label: "Analyse and model", skills: ["Python", "pandas", "R"] },
+            { label: "Visualise and report", skills: ["Tableau", "Power BI"] },
+        ],
     },
     {
-        label: "Data Engineering",
-        icon: <DatabaseIcon className="w-5 h-5"/>,
-        skills: ["PostgreSQL", "Cloudflare D1", "SQL Optimization", "ETL"]
+        label: "Machine Learning & Statistics",
+        icon: BrainCircuitIcon,
+        groups: [{ skills: ["scikit-learn", "XGBoost", "Forecasting", "A/B Testing", "Causal Inference", "Time Series"] }],
     },
     {
-        label: "Modern Frontend",
-        icon: <LayoutTemplateIcon className="w-5 h-5"/>,
-        skills: ["React", "TypeScript", "Next.js", "Tailwind CSS"]
+        label: "Engineering",
+        icon: LayersIcon,
+        groups: [
+            { label: "Frontend", skills: ["TypeScript", "React", "Vue", "Tailwind CSS"] },
+            { label: "Backend & cloud", skills: ["Go", "Java", "Docker", "GitHub Actions", "Cloudflare Workers", "D1"] },
+        ],
     },
-    {
-        label: "Backend & Cloud",
-        icon: <LayersIcon className="w-5 h-5"/>,
-        skills: ["Node.js", "Cloudflare Workers", "Docker", "REST APIs"]
-    }
 ];
+
+// share: how full the level bar is (native = 1)
+export const languages = [
+    { name: "German", level: "Native", share: 1 },
+    { name: "English", level: "C1", share: 0.85 },
+    { name: "French", level: "B2", share: 0.68 },
+    { name: "Spanish", level: "B1", share: 0.52 },
+    { name: "Portuguese", level: "A2/B1", share: 0.4 },
+];
+
+export const availability_label = "Graduating February 2027";
+export const availability_detail = "available full-time right after";
+
+export const role = "Data Analyst and Analytics Engineer";
+
+export const pitch = "I take data from the raw source to a decision: SQL and Python pipelines, statistical and machine learning models, and dashboards that people trust. Top student of the Business Analytics MSc at Católica Lisbon.";
+
+export const stats: { value: string; label: string; href?: string }[] = [
+    { value: "18.63 / 20", label: "MSc GPA, top of programme" },
+    { value: "Dean's List", label: "Católica Lisbon, 2026" },
+    { value: "12 projects", label: "built across BSc, MSc and work" },
+    { value: "7 live demos", label: "you can click through on this page", href: "#work" },
+];
+
+export const contact_blurb = "I finish my MSc in February 2027 and am available full-time right after, for roles in data analytics or analytics engineering. If your team works with data, I would like to hear from you.";
+
+export const location = "Lisbon, Portugal";
+
+export const cv_url = "/cv/Daniel_Freire_Mendes_CV.pdf";
