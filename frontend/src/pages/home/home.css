@@ -184,6 +184,4 @@
 /* Phones: buttons that share a row get tighter side padding */
 @media (max-width: 639px) {
   .home .h-btn-fit { padding-inline: .75rem; min-width: 0; }
-  .home .h-copy { width: 2.75rem; padding-inline: 0; }
 }
-@media (min-width: 640px) { .home .h-copy { min-width: 5.5rem; } }

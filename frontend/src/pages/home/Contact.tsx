@@ -37,9 +37,10 @@ export function Contact() {
             </div>
 
             <div className="lg:border-l lg:border-[var(--h-line)] lg:pl-10 flex flex-col justify-center">
-                {/* Address and copy button on one line; on phones the button shows only its icon */}
-                <div className="flex items-center gap-2 rounded-[var(--h-r-control)] border border-[var(--h-line)] bg-[var(--h-inset)] pl-3.5 pr-1.5 py-1.5">
-                    <span className="flex-1 min-w-0 [overflow-wrap:anywhere] text-[14px] sm:text-[15px] font-medium text-[var(--h-fg)]">
+                {/* Tablet and up: the address and a copy button on one line.
+                    Phones get a "Copy email address" row in the list below instead. */}
+                <div className="hidden sm:flex items-center gap-2 rounded-[var(--h-r-control)] border border-[var(--h-line)] bg-[var(--h-inset)] pl-3.5 pr-1.5 py-1.5">
+                    <span className="flex-1 min-w-0 [overflow-wrap:anywhere] text-[15px] font-medium text-[var(--h-fg)]">
                         {/* Prefer breaking before the @ on narrow screens */}
                         {mailUser}<wbr />@{mailDomain}
                     </span>
@@ -47,13 +48,17 @@ export function Contact() {
                         type="button"
                         onClick={copy}
                         aria-label="Copy email address"
-                        className="h-btn h-btn-secondary h-btn-sm shrink-0 h-copy"
+                        className="h-btn h-btn-secondary h-btn-sm shrink-0 min-w-[5.5rem]"
                     >
                         {copied ? <Check className="size-3.5" aria-hidden /> : <Copy className="size-3.5" aria-hidden />}
-                        <span aria-live="polite" className="max-sm:sr-only">{copied ? "Copied" : "Copy"}</span>
+                        <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
                     </button>
                 </div>
-                <div className="mt-4 border-t border-[var(--h-line)] pt-3 flex flex-col">
+                <div className="sm:mt-4 sm:border-t border-[var(--h-line)] sm:pt-3 flex flex-col">
+                    <button type="button" onClick={copy} className={`sm:hidden text-left ${link}`}>
+                        {copied ? <Check className="size-4 text-[var(--h-accent)]" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+                        <span aria-live="polite">{copied ? "Email address copied" : "Copy email address"}</span>
+                    </button>
                     <a href={social_links.linkedin} target="_blank" rel="noopener noreferrer" className={link}>
                         <LinkedinIcon className="size-4" aria-hidden /> LinkedIn
                     </a>
