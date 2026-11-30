@@ -32,7 +32,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
                     <li key={item.title} className="relative pl-8">
                         <span aria-hidden className="h-dot" data-current={current ? "" : undefined} />
                         <p className="tnum text-[13px] leading-5 text-[var(--h-muted)]">
-                            {start}&nbsp;–&nbsp;{end}
+                            {start}&nbsp;-&nbsp;{end}
                         </p>
                         <div className="mt-3">
                             <Logo item={item} />
