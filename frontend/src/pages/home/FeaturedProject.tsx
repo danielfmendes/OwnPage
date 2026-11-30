@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, FileDown, FileText } from "lucide-react";
+import { ArrowUpRight, Check, FileText } from "lucide-react";
 import { bachelor_thesis, type Project } from "@/config/personal.tsx";
 
 // Research questions of the MSc thesis, shortened from its introduction.
@@ -70,7 +70,7 @@ export function FeaturedProject({ project }: { project: Project }) {
     );
 }
 
-// The Bachelor thesis: deliberately smaller than the MSc card, with the German PDF to download.
+// The Bachelor thesis: deliberately smaller than the MSc card, with the German PDF to open.
 function BachelorThesis() {
     const t = bachelor_thesis;
     return (
@@ -93,9 +93,10 @@ function BachelorThesis() {
                 </ul>
             </div>
             <div className="flex flex-col items-start md:items-end gap-1.5">
-                <a href={t.pdf} download className="h-btn h-btn-secondary">
-                    <FileDown className="size-4" aria-hidden />
-                    Download PDF
+                {/* Opens the PDF in a new tab; the browser's viewer offers the download */}
+                <a href={t.pdf} target="_blank" rel="noopener noreferrer" aria-label="View thesis (PDF in German, opens in a new tab)" className="h-btn h-btn-secondary">
+                    <FileText className="size-4" aria-hidden />
+                    View PDF
                     <span className="inline-flex items-center h-5 px-1.5 rounded-[5px] bg-[var(--h-inset)] text-[11px] font-semibold text-[var(--h-soft)]">DE</span>
                 </a>
                 <span className="text-[12px] text-[var(--h-muted)]">Written in German, {t.pages} pages</span>
