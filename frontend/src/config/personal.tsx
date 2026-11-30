@@ -184,7 +184,16 @@ export const bachelor_thesis = {
     context: "BSc thesis, HAW Hamburg",
     year: "2025",
     grade: "14/15",
-    desc: "An automated benchmark platform: 22 sysbench test patterns run MySQL and PostgreSQL in Docker through GitHub Actions, covering indexes, partitioning, views, replication and data types. The right index made selective queries about 7 times faster.",
+    desc: "How can a relational database be made faster? Five approaches, tested with automated sysbench benchmarks in Docker via GitHub Actions, mainly on MySQL 8.0.",
+    // From the results and the summary chapter of the thesis.
+    findings: [
+        { topic: "Data types", text: "Small types and NOT NULL pay off. INT beat CHAR by about 20% on range queries." },
+        { topic: "Indexing", text: "A full-key lookup ran about 7 times faster. Hash indexes only help exact matches." },
+        { topic: "Views", text: "A trigger-built summary table gave about 4 times the reads, with 10 to 15% slower writes." },
+        { topic: "Partitioning", text: "It pays off when partitions can be skipped. Filtering with YEAR() prevents that." },
+        { topic: "Replication", text: "One server wins on a single thread, replicas once parallel reads load the CPU." },
+    ],
+    takeaway: "No single technique wins: it depends on the workload, and combining them often works best.",
     stack: ["MySQL", "PostgreSQL", "sysbench", "Lua", "Docker", "GitHub Actions"],
     pdf: "/thesis/Bachelorarbeit_Daniel_Freire_Mendes.pdf",
     pages: 81,
