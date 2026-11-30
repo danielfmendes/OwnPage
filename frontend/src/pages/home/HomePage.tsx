@@ -12,7 +12,6 @@ import { ExperienceEducation } from "./ExperienceEducation";
 import { Skills } from "./Skills";
 import { Contact } from "./Contact";
 import { SectionHeader } from "./shared";
-import { LogoPicker } from "./LogoPicker"; // TEMP (logo pick)
 
 const featured = selected_projects.find((p) => p.featured) ?? selected_projects[0];
 const others = [...selected_projects.filter((p) => p !== featured), ...uni_projects];
@@ -34,7 +33,7 @@ export default function HomePage() {
             <Hero />
             <StatStrip />
 
-            <section id="work" className="pt-4 md:pt-6 pb-12 md:pb-16">
+            <section id="work" className="pt-4 md:pt-6 pb-14 md:pb-20">
                 <div className="h-container">
                     <SectionHeader title="Selected work" sub="A thesis in production, and the apps I built along the way." />
                     <FeaturedProject project={featured} />
@@ -44,22 +43,23 @@ export default function HomePage() {
                 <div className="h-container mt-12"><AcademicList /></div>
             </section>
 
+            {/* Sections alternate: Work plain, Experience tinted, Skills plain, Contact tinted */}
             <ExperienceEducation />
 
-            <section id="skills" className="pt-12 md:pt-14 pb-10 md:pb-12">
+            <section id="skills" className="h-section">
                 <div className="h-container">
                     <SectionHeader title="Skills" sub="Tools I use to analyse data and build software." />
                     <Skills />
                 </div>
             </section>
 
-            <section id="contact" className="pb-12 md:pb-16">
+            {/* Contact gets its own tinted band, so it reads as a separate closing section after Skills */}
+            <section id="contact" className="h-band h-section">
                 <div className="h-container">
                     <Contact />
                 </div>
             </section>
 
-            <LogoPicker />
         </div>
     );
 }

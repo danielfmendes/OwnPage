@@ -15,7 +15,7 @@ function Title({ n }: { n: number }) {
 
 // Card: a 44px icon tile and a round arrow button on top, tag and title, three lines of text,
 // and the stack set off by a divider. On hover the card lifts, the tile and arrow fill with the
-// accent, and the title takes the accent colour.
+// accent, and the title takes the accent colour. Nothing rotates.
 function CardBody({ project }: { project: Project }) {
     const Icon = project.icon ?? Boxes;
     const Arrow = isExt(project) ? ArrowUpRight : ArrowRight;
@@ -24,7 +24,7 @@ function CardBody({ project }: { project: Project }) {
             <div className="flex items-start justify-between gap-3">
                 <span
                     aria-hidden
-                    className="grid place-items-center size-11 shrink-0 rounded-[12px] bg-[var(--h-accent-subtle)] text-[var(--h-accent)] ring-1 ring-inset ring-[color-mix(in_oklch,var(--h-accent)_18%,transparent)] transition-[background-color,color,transform] duration-[var(--h-slow)] ease-[var(--h-ease)] group-hover:bg-[var(--h-accent)] group-hover:text-[var(--h-on-accent)] group-hover:-rotate-6"
+                    className="grid place-items-center size-11 shrink-0 rounded-[12px] bg-[var(--h-accent-subtle)] text-[var(--h-accent)] ring-1 ring-inset ring-[color-mix(in_oklch,var(--h-accent)_18%,transparent)] transition-colors duration-[var(--h-dur)] group-hover:bg-[var(--h-accent)] group-hover:text-[var(--h-on-accent)]"
                 >
                     <Icon className="size-[22px]" />
                 </span>
