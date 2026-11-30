@@ -2,6 +2,10 @@ import { FileDown, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "lucide-legacy";
 import { availability, cv_url, pitch, role, social_links } from "@/config/personal.tsx";
 
+const portraitSet = (ext: "avif" | "webp") =>
+    `/img/portrait/portrait-400.${ext} 400w, /img/portrait/portrait-800.${ext} 800w`;
+const portraitSizes = "(min-width: 768px) 280px, 200px";
+
 export function Hero() {
     return (
         <section id="top" className="h-container pt-12 md:pt-24 pb-14 md:pb-20">
@@ -50,16 +54,19 @@ export function Hero() {
                 </div>
 
                 <div className="order-1 lg:order-2">
-                    {/* Replaced by an AVIF/WebP <picture> in §4 of the redesign plan */}
-                    <img
-                        src="/logo/fotos/portrait.png"
-                        width={800}
-                        height={1000}
-                        alt="Portrait of Daniel Freire Mendes"
-                        fetchPriority="high"
-                        decoding="async"
-                        className="w-[200px] md:w-[280px] h-auto aspect-[4/5] object-cover object-[50%_20%] rounded-[var(--h-r-panel)] bg-[var(--h-inset)] ring-1 ring-[var(--h-line)]"
-                    />
+                    <picture>
+                        <source type="image/avif" srcSet={portraitSet("avif")} sizes={portraitSizes} />
+                        <source type="image/webp" srcSet={portraitSet("webp")} sizes={portraitSizes} />
+                        <img
+                            src="/img/portrait/portrait-800.jpg"
+                            width={800}
+                            height={1000}
+                            alt="Portrait of Daniel Freire Mendes"
+                            fetchPriority="high"
+                            decoding="async"
+                            className="w-[200px] md:w-[280px] h-auto aspect-[4/5] object-cover rounded-[var(--h-r-panel)] bg-[var(--h-inset)] ring-1 ring-[var(--h-line)]"
+                        />
+                    </picture>
                 </div>
             </div>
         </section>

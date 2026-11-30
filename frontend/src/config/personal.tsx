@@ -102,7 +102,7 @@ export const education = [
             "Selected grades: Introduction to Programming 20, Data Visualization 19, Database Management 19, Time Series Econometrics 19, Big Data Technologies 19, Causality & Randomized Experiments 19"
         ],
         period: "09/2025 - 02/2027",
-        image: "/logo/education/catolica.png",
+        image: "/logo/education/catolica.webp",
     },
     {
         title: "Bachelor of Science in Business Informatics",
@@ -112,7 +112,7 @@ export const education = [
             "Core modules in software development, databases, business information systems and mathematics, with team projects in agile setups"
         ],
         period: "09/2021 - 03/2025",
-        image: "/logo/education/haw.jpg",
+        image: "/logo/education/haw.webp",
     },
     {
         title: "German Abitur",
@@ -122,7 +122,7 @@ export const education = [
             "Specialisation in natural sciences (physics, biology, computer science)"
         ],
         period: "09/2013 - 06/2021",
-        image: "/logo/education/emil-von-behring.jpg",
+        image: "/logo/education/emil-von-behring.webp",
     },
 ];
 
@@ -135,7 +135,7 @@ export const experience = [
             "Wrote automated frontend test suites (CRUD flows, table validation) and integrated them into the CI/CD pipeline"
         ],
         period: "05/2025 - 08/2025",
-        image: "/logo/experience/softais.jpg",
+        image: "/logo/experience/softais.webp",
     },
     {
         title: "Working Student, Software Development & Data Science",
@@ -146,7 +146,7 @@ export const experience = [
             "Built end-to-end tests that run in GitHub Actions on every push; Scrum team with code reviews and pair programming"
         ],
         period: "01/2024 - 12/2024",
-        image: "/logo/experience/data_works.jpeg",
+        image: "/logo/experience/data_works.webp",
     },
 ];
 
