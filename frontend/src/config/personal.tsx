@@ -65,7 +65,7 @@ export const demo_projects: Project[] = [
         icon: FlaskConicalIcon,
         tag: "University experiment",
         note: "Real user data",
-        desc: "Used in my Master's to learn how real users react to different designs: a cookie-banner experiment (button colour × position × environment), analysed with logistic and mixed models.",
+        desc: "Used in my Master's to study how real users react to design: a cookie-banner experiment (button colour × position × environment).",
         link: "/causality-survey",
         category: "university",
         stack: ["R", "Mixed models", "React"]
@@ -75,7 +75,7 @@ export const demo_projects: Project[] = [
         icon: ActivityIcon,
         tag: "Analytics & AI",
         note: "Jan 2026",
-        desc: "A serverless pipeline that scores user feedback for sentiment and urgency with Workers AI and shows trends, a triage queue and topic clusters.",
+        desc: "Scores user feedback for sentiment and urgency with Workers AI and shows trends, a triage queue and topic clusters.",
         link: "/feedback-pulse",
         category: "data",
         stack: ["Cloudflare Workers", "D1", "Workers AI"]
@@ -84,6 +84,7 @@ export const demo_projects: Project[] = [
         title: "AI Streaming Chatbot",
         icon: MessagesSquareIcon,
         tag: "AI chat",
+        note: "Dec 2025",
         desc: "A conversational interface that streams responses from Llama 3.1 running on Cloudflare Workers AI at the edge.",
         link: "/chat",
         category: "engineering",
@@ -93,7 +94,8 @@ export const demo_projects: Project[] = [
         title: "APA Mock Exam",
         icon: GraduationCapIcon,
         tag: "University course",
-        desc: "A practice exam for Advanced Topics in Predictive Analytics with MCQs, code questions and challenges. Your history stays in the browser.",
+        note: "May 2026",
+        desc: "Practice for my Advanced Topics in Predictive Analytics exam, modelled on its multiple-choice Moodle part, plus code questions and challenges.",
         link: "/apa-quiz",
         category: "university",
         stack: ["TypeScript", "React", "Vitest"]
