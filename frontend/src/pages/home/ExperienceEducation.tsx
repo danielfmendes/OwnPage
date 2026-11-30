@@ -1,9 +1,9 @@
-// TEMP (variant lab): experience + education variants B–D. A is the two Timelines side by side.
+// Experience and education in one band: logo tabs with a detail panel on desktop,
+// a compact timeline on phones.
 import { useState } from "react";
 import { Briefcase, GraduationCap } from "lucide-react";
 import { education, experience, type TimelineItem } from "@/config/personal.tsx";
-import { Logo } from "../Timeline";
-import { formatPeriod, isCurrent } from "../period";
+import { formatPeriod, isCurrent } from "./period";
 import { SectionHeader } from "./shared";
 import { toYear, useDesktop } from "./utils";
 
@@ -50,7 +50,26 @@ function KindTag({ kind }: { kind: Kind }) {
     );
 }
 
-// ---------- B desktop: logo tabs with a richer detail panel ----------
+// Wordmarks swap to a light-on-dark file in dark mode; colour marks keep one file.
+function Logo({ item }: { item: TimelineItem }) {
+    const base = `${item.logoHeight === "tall" ? "h-12" : "h-10"} w-auto max-w-[170px] object-contain object-left`;
+    return (
+        <div className="min-h-10 flex items-center">
+            <img
+                src={item.image}
+                alt=""
+                height={40}
+                loading="lazy"
+                className={`h-logo-light ${item.darkImage ? "has-dark" : ""} ${base}`}
+            />
+            {item.darkImage && (
+                <img src={item.darkImage} alt="" height={40} loading="lazy" className={`h-logo-dark ${base}`} />
+            )}
+        </div>
+    );
+}
+
+// ---------- Desktop: logo tabs with a detail panel ----------
 
 const KIND_OF: Record<string, string> = {
     "Master of Science in Business Analytics": "Master's degree",
@@ -127,7 +146,7 @@ function RichTabs() {
                     </div>
                 ))}
             </div>
-            <article id="education" key={sel} role="tabpanel" className="v-rise mt-6 h-card rounded-[var(--h-r-panel)] p-10 grid gap-10 grid-cols-[minmax(0,1fr)_240px] scroll-mt-[72px]">
+            <article id="education" key={sel} role="tabpanel" className="rise mt-6 h-card rounded-[var(--h-r-panel)] p-10 grid gap-10 grid-cols-[minmax(0,1fr)_240px] scroll-mt-[72px]">
                 <div>
                     <KindTag kind={cur.kind} />
                     <h3 className="mt-2 text-[1.625rem] leading-snug font-semibold tracking-[-0.02em]">{cur.item.title}</h3>
@@ -165,7 +184,7 @@ function CompactTimeline() {
             {merged.map(({ item, kind }, i) => {
                 const { end } = formatPeriod(item.period);
                 return (
-                    <li key={item.title} id={i === firstEdu ? "education" : undefined} className="relative pl-5 pb-9 last:pb-0 scroll-mt-[112px]">
+                    <li key={item.title} id={i === firstEdu ? "education" : undefined} className="relative pl-5 pb-9 last:pb-0 scroll-mt-[72px]">
                         <span
                             aria-hidden
                             className="absolute -left-[6px] top-1 size-[11px] rounded-full border-2"
@@ -186,116 +205,13 @@ function CompactTimeline() {
     );
 }
 
-export function TimelineResponsive() {
+export function ExperienceEducation() {
     const desktop = useDesktop();
     return (
         <div className="h-band">
             <section id="experience" className="h-container h-section">
                 <SectionHeader title="Experience & education" sub={desktop ? "Pick a logo to see the details." : "Newest first."} />
                 {desktop ? <RichTabs /> : <CompactTimeline />}
-            </section>
-        </div>
-    );
-}
-
-// ---------- C: centre spine, education left and work right ----------
-
-export function TimelineSpine() {
-    const firstEdu = merged.findIndex((e) => e.kind === "edu");
-    return (
-        <div className="h-band">
-            <section id="experience" className="h-container h-section">
-                <SectionHeader title="Experience & education" />
-                <div className="hidden lg:grid grid-cols-[1fr_48px_1fr] mb-4 text-center">
-                    <KindTag kind="edu" /><span /><KindTag kind="work" />
-                </div>
-                <ol className="relative lg:grid lg:grid-cols-[1fr_48px_1fr] border-l lg:border-l-0 border-[var(--h-line-strong)] ml-[5px] lg:ml-0">
-                    <span aria-hidden className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-[var(--h-line-strong)]" />
-                    {merged.map(({ item, kind }, i) => {
-                        const left = kind === "edu";
-                        const { start, end } = formatPeriod(item.period);
-                        return (
-                            <li
-                                key={item.title}
-                                id={i === firstEdu ? "education" : undefined}
-                                className={`relative pl-5 lg:pl-0 pb-6 scroll-mt-[112px] lg:row-span-1 ${left ? "lg:col-start-1 lg:text-right" : "lg:col-start-3"}`}
-                                style={{ gridRow: i + 1 }}
-                            >
-                                <span
-                                    aria-hidden
-                                    className={`absolute top-6 size-3 rounded-full ring-4 ring-[var(--h-band)] -left-[6.5px] ${left ? "lg:left-auto lg:-right-[30px]" : "lg:-left-[30px]"}`}
-                                    style={{ background: kindColor(kind) }}
-                                />
-                                <article className="h-card rounded-[var(--h-r-card)] p-5 text-left">
-                                    <div className={`flex items-center justify-between gap-3 ${left ? "lg:flex-row-reverse" : ""}`}>
-                                        <Logo item={item} />
-                                        <span className="tnum shrink-0 text-[12px] text-[var(--h-muted)]">{start} - {end}</span>
-                                    </div>
-                                    <h3 className="mt-3 text-[16.5px] leading-snug font-semibold">{item.title}</h3>
-                                    <p className="mt-0.5 text-[14px] text-[var(--h-muted)]">{org(item)}</p>
-                                    <Bullets items={item.description} />
-                                </article>
-                            </li>
-                        );
-                    })}
-                </ol>
-            </section>
-        </div>
-    );
-}
-
-// ---------- D: logo tabs ----------
-
-export function TimelineTabs() {
-    const groups: [string, Entry[]][] = [["Education", edu], ["Work", work]];
-    const [sel, setSel] = useState(edu[0].item.title);
-    const cur = [...edu, ...work].find((e) => e.item.title === sel)!;
-    const { start, end } = formatPeriod(cur.item.period);
-
-    return (
-        <div className="h-band">
-            <section id="experience" className="h-container h-section">
-                <SectionHeader title="Experience & education" />
-                <div id="education" className="flex gap-6 overflow-x-auto h-subnav pb-1 scroll-mt-[112px]" role="tablist" aria-label="Experience and education">
-                    {groups.map(([label, entries]) => (
-                        <div key={label} className="shrink-0">
-                            <p className="mb-2 text-[12px] font-medium text-[var(--h-muted)]">{label}</p>
-                            <div className="flex gap-2">
-                                {entries.map(({ item }) => {
-                                    const on = item.title === sel;
-                                    return (
-                                        <button
-                                            key={item.title}
-                                            type="button"
-                                            role="tab"
-                                            aria-selected={on}
-                                            aria-label={SHORT[item.title]?.[0] ?? org(item)}
-                                            onClick={() => setSel(item.title)}
-                                            className={`relative grid place-items-center h-[72px] w-[150px] px-4 rounded-[var(--h-r-card)] border transition-colors [&_img]:max-h-9 [&_img]:max-w-full ${
-                                                on ? "bg-[var(--h-surface)] border-[var(--h-line-strong)] shadow-[var(--h-shadow-raise)]" : "border-transparent hover:bg-[var(--h-surface)] opacity-70 hover:opacity-100"
-                                            }`}
-                                        >
-                                            <Logo item={item} />
-                                            <span aria-hidden className={`absolute -bottom-px left-6 right-6 h-0.5 rounded-full transition-opacity ${on ? "opacity-100" : "opacity-0"}`} style={{ background: kindColor(edu.some((e) => e.item === item) ? "edu" : "work") }} />
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                    ))}
-                </div>
-                <article key={sel} role="tabpanel" className="v-rise mt-6 h-card rounded-[var(--h-r-panel)] p-6 md:p-10 grid gap-6 md:grid-cols-[minmax(0,1fr)_200px]">
-                    <div>
-                        <KindTag kind={cur.kind} />
-                        <h3 className="mt-2 text-[clamp(1.25rem,2.4vw,1.625rem)] leading-snug font-semibold tracking-[-0.02em]">{cur.item.title}</h3>
-                        <p className="mt-1 text-[15px] text-[var(--h-soft)]">{org(cur.item)}</p>
-                        <Bullets items={cur.item.description} />
-                    </div>
-                    <dl className="md:border-l md:border-[var(--h-line)] md:pl-6 grid grid-cols-2 md:grid-cols-1 gap-4 content-start">
-                        <div><dt className="text-[12px] text-[var(--h-muted)]">From</dt><dd className="tnum text-[18px] font-semibold">{start}</dd></div>
-                        <div><dt className="text-[12px] text-[var(--h-muted)]">{isCurrent(end) ? "Until (expected)" : "Until"}</dt><dd className="tnum text-[18px] font-semibold">{end}</dd></div>
-                    </dl>
-                </article>
             </section>
         </div>
     );

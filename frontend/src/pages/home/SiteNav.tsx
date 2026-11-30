@@ -43,68 +43,74 @@ export function SiteNav({ variant = "home" }: { variant?: "home" | "page" }) {
     const brandClass = "h-tap whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em] rounded-[var(--h-r-tag)]";
 
     return (
-        <header
-            className={`sticky top-0 z-40 backdrop-blur-md border-b transition-colors duration-[var(--h-dur)] ${
-                scrolled || !onHome ? "border-[var(--h-line)]" : "border-transparent"
-            }`}
-            style={{ background: "color-mix(in oklch, var(--h-canvas) 82%, transparent)" }}
-        >
-            <div className="h-container h-14 flex items-center justify-between gap-3 md:gap-6">
-                {onHome ? (
-                    // At the top of the page the name carries the active underline.
-                    <a href="#top" aria-current={active === TOP ? "true" : undefined} className={`relative ${brandClass}`}>
-                        Daniel Freire Mendes
-                        <span
-                            aria-hidden
-                            className={`absolute left-0 right-0 -bottom-[11px] h-0.5 rounded-full bg-[var(--h-accent)] origin-left transition-transform duration-[var(--h-slow)] ease-[var(--h-ease)] ${
-                                active === TOP ? "scale-x-100" : "scale-x-0"
-                            }`}
-                        />
-                    </a>
-                ) : (
-                    <Link to="/" className={brandClass}>Daniel Freire Mendes</Link>
-                )}
+        <>
+            <header
+                className={`sticky top-0 z-40 backdrop-blur-md border-b transition-colors duration-[var(--h-dur)] ${
+                    scrolled || !onHome ? "border-[var(--h-line)]" : "border-transparent"
+                }`}
+                style={{ background: "color-mix(in oklch, var(--h-canvas) 82%, transparent)" }}
+            >
+                <div className="h-container h-14 flex items-center justify-between gap-3 md:gap-6">
+                    {onHome ? (
+                        // At the top of the page the name carries the active underline.
+                        <a href="#top" aria-current={active === TOP ? "true" : undefined} className={`relative ${brandClass}`}>
+                            Daniel Freire Mendes
+                            <span
+                                aria-hidden
+                                className={`absolute left-0 right-0 -bottom-[11px] h-0.5 rounded-full bg-[var(--h-accent)] origin-left transition-transform duration-[var(--h-slow)] ease-[var(--h-ease)] ${
+                                    active === TOP ? "scale-x-100" : "scale-x-0"
+                                }`}
+                            />
+                        </a>
+                    ) : (
+                        <Link to="/" className={brandClass}>Daniel Freire Mendes</Link>
+                    )}
 
-                <nav aria-label="Sections" className="hidden md:block">
-                    <ul className="flex items-center gap-1">
-                        {LINKS.map((link) => {
-                            const isActive = active === link.id;
-                            return (
-                                <li key={link.id}>
-                                    <SectionLink
-                                        onHome={onHome}
-                                        id={link.id}
-                                        current={isActive}
-                                        className={`relative inline-flex h-9 items-center px-3 text-[14px] rounded-[var(--h-r-tag)] transition-colors duration-[var(--h-dur)] hover:text-[var(--h-fg)] ${
-                                            isActive ? "text-[var(--h-fg)]" : "text-[var(--h-muted)]"
-                                        }`}
-                                    >
-                                        {link.label}
-                                        <span
-                                            aria-hidden
-                                            className={`absolute left-3 right-3 -bottom-[11px] h-0.5 rounded-full bg-[var(--h-accent)] origin-center transition-transform duration-[var(--h-slow)] ease-[var(--h-ease)] ${
-                                                isActive ? "scale-x-100" : "scale-x-0"
+                    <nav aria-label="Sections" className="hidden md:block">
+                        <ul className="flex items-center gap-1">
+                            {LINKS.map((link) => {
+                                const isActive = active === link.id;
+                                return (
+                                    <li key={link.id}>
+                                        <SectionLink
+                                            onHome={onHome}
+                                            id={link.id}
+                                            current={isActive}
+                                            className={`relative inline-flex h-9 items-center px-3 text-[14px] rounded-[var(--h-r-tag)] transition-colors duration-[var(--h-dur)] hover:text-[var(--h-fg)] ${
+                                                isActive ? "text-[var(--h-fg)]" : "text-[var(--h-muted)]"
                                             }`}
-                                        />
-                                    </SectionLink>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </nav>
+                                        >
+                                            {link.label}
+                                            <span
+                                                aria-hidden
+                                                className={`absolute left-3 right-3 -bottom-[11px] h-0.5 rounded-full bg-[var(--h-accent)] origin-center transition-transform duration-[var(--h-slow)] ease-[var(--h-ease)] ${
+                                                    isActive ? "scale-x-100" : "scale-x-0"
+                                                }`}
+                                            />
+                                        </SectionLink>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </nav>
 
-                <div className="flex items-center gap-1.5">
-                    <a href={cv_url} download className="h-btn h-btn-secondary h-btn-sm">
-                        <FileDown className="size-4" aria-hidden />
-                        CV
-                    </a>
-                    <ThemeToggle className="h-theme size-10 text-[var(--h-soft)] hover:text-[var(--h-fg)] hover:bg-[var(--h-inset)] rounded-[var(--h-r-control)]" />
+                    <div className="flex items-center gap-1.5">
+                        <a href={cv_url} download className="h-btn h-btn-secondary h-btn-sm">
+                            <FileDown className="size-4" aria-hidden />
+                            CV
+                        </a>
+                        <ThemeToggle className="h-theme size-10 text-[var(--h-soft)] hover:text-[var(--h-fg)] hover:bg-[var(--h-inset)] rounded-[var(--h-r-control)]" />
+                    </div>
                 </div>
-            </div>
 
-            {/* Phones: the section links scroll sideways under the bar */}
-            <nav aria-label="Sections" className="md:hidden h-subnav overflow-x-auto">
-                <ul className="h-container flex gap-1 pb-2 w-max">
+            </header>
+            {/* Phones: a floating dock at the bottom of the screen instead of links in the bar */}
+            <nav
+                aria-label="Sections"
+                className="h-dock md:hidden fixed z-40 bottom-3 inset-x-3 p-1 rounded-full border border-[var(--h-line)] shadow-[var(--h-shadow-raise)] backdrop-blur-md overflow-x-auto h-subnav"
+                style={{ background: "color-mix(in oklch, var(--h-surface) 82%, transparent)" }}
+            >
+                <ul className="flex w-max mx-auto">
                     {LINKS.map((link) => {
                         const isActive = active === link.id;
                         return (
@@ -113,10 +119,8 @@ export function SiteNav({ variant = "home" }: { variant?: "home" | "page" }) {
                                     onHome={onHome}
                                     id={link.id}
                                     current={isActive}
-                                    className={`inline-flex items-center h-9 px-3.5 rounded-full text-[13px] transition-colors duration-[var(--h-dur)] ${
-                                        isActive
-                                            ? "bg-[var(--h-fg)] text-[var(--h-canvas)]"
-                                            : "text-[var(--h-soft)] bg-[var(--h-inset)]"
+                                    className={`inline-flex items-center h-9 px-3 rounded-full text-[13px] whitespace-nowrap transition-colors duration-[var(--h-dur)] ${
+                                        isActive ? "bg-[var(--h-fg)] text-[var(--h-canvas)]" : "text-[var(--h-soft)]"
                                     }`}
                                 >
                                     {link.label}
@@ -126,6 +130,6 @@ export function SiteNav({ variant = "home" }: { variant?: "home" | "page" }) {
                     })}
                 </ul>
             </nav>
-        </header>
+        </>
     );
 }

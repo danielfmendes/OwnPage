@@ -52,11 +52,8 @@
   html:has(.home) { scroll-behavior: smooth; }
 }
 
-.home section[id] { scroll-margin-top: 112px; }
-@media (min-width: 768px) { .home section[id] { scroll-margin-top: 72px; } }
+.home section[id] { scroll-margin-top: 72px; }
 .home .tnum { font-variant-numeric: tabular-nums; }
-@keyframes home-ping { 0% { transform: scale(1); opacity: .6; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
-@media (prefers-reduced-motion: no-preference) { .home .h-ping { animation: home-ping 2.4s var(--h-ease) infinite; } }
 .home svg.lucide { stroke-width: 1.5; }
 .home ::selection { background: var(--h-accent-subtle); }
 .dark .home ::selection { background: oklch(0.663 0.169 255.917 / .3); }
@@ -69,9 +66,6 @@
 @media (min-width: 768px) { .home .h-section { padding-block: 4rem; } }
 /* Sections that sit on the tinted band */
 .home .h-band { background: var(--h-band); border-block: 1px solid var(--h-line); }
-
-/* Shared two-column rows, so Experience, Education and Skills line up on one grid */
-@media (min-width: 768px) { .home .h-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 1.5rem; } }
 
 .home .h-h2 { font-size: 1.75rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
 .home .h-sub { margin-top: .5rem; font-size: 1rem; color: var(--h-soft); max-width: 60ch; }
@@ -104,7 +98,7 @@
 
 /* 44px touch targets on touch screens; mouse layouts stay compact */
 @media (pointer: coarse) {
-  .home .h-btn-sm, .home .h-seg { height: 2.75rem; }
+  .home .h-btn-sm { height: 2.75rem; }
   .home .h-tap { min-height: 2.75rem; min-width: 2.75rem; display: inline-flex; align-items: center; }
   .home header .h-theme { width: 2.75rem; height: 2.75rem; }
 }
@@ -142,18 +136,6 @@
   .home .h-orbit { animation: home-spin 60s linear infinite; }
 }
 
-/* Timeline rail */
-.home .h-rail { position: relative; }
-.home .h-rail::before {
-  content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 1px; background: var(--h-line-strong);
-}
-.home .h-dot {
-  position: absolute; left: 0; top: 7px; width: 11px; height: 11px; border-radius: 9999px;
-  background: var(--h-canvas); border: 2px solid var(--h-line-strong);
-}
-.home .h-dot[data-current] { border-color: var(--h-accent); background: var(--h-accent); box-shadow: 0 0 0 4px var(--h-accent-subtle); }
-.home .h-band .h-dot:not([data-current]) { background: var(--h-band); }
-
 /* Logos: light and dark variants swap with the theme */
 .home .h-logo-dark { display: none; }
 .dark .home .h-logo-dark { display: block; }
@@ -174,7 +156,6 @@
   .home .h-tilt:hover { transform: translateY(-2px); }
 }
 
-.home .h-chip-lg { height: 2rem; padding-inline: .75rem; font-size: 14px; color: var(--h-fg); }
 .home .h-chip-outline {
   display: inline-flex; align-items: center; height: 1.5rem; padding-inline: .5rem;
   border-radius: var(--h-r-tag); border: 1px solid var(--h-line-strong);
@@ -182,3 +163,27 @@
 }
 .home .h-summary::-webkit-details-marker { display: none; }
 .home summary:focus-visible { outline: 2px solid var(--h-accent); outline-offset: -2px; }
+
+.home .h-mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0; }
+
+/* Stats: boxed from tablet up */
+@media (min-width: 768px) {
+  .home .h-stats {
+    background: var(--h-surface); border: 1px solid var(--h-line); box-shadow: var(--h-shadow-rest);
+    border-radius: var(--h-r-card); overflow: hidden;
+  }
+}
+
+/* Demo carousel: first card lines up with the container, the last one can scroll fully in */
+.home .h-carousel {
+  --pad: max(1.5rem, calc((100vw - 1080px) / 2 + 1.5rem));
+  padding-inline: var(--pad); scroll-padding-inline: var(--pad);
+  scrollbar-width: none;
+}
+.home .h-carousel::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) { .home .h-carousel { --pad: max(2rem, calc((100vw - 1080px) / 2 + 2rem)); } }
+
+/* Phones: keep the footer clear of the bottom dock */
+@media (max-width: 767px) {
+  body:has(.home .h-dock) { padding-bottom: 4.5rem; }
+}

@@ -42,6 +42,12 @@ export function useActiveSection(ids: readonly string[]): string | null {
                     current = el.id;
                 }
             }
+            // Right after a jump, the clicked section wins while its top is still near the top of the
+            // screen, even if another anchor sits just below it (on phones the newest timeline entry
+            // carries #education right under the Experience heading).
+            const target = hash ? elements.find((el) => el.id === hash) : undefined;
+            const targetTop = target?.getBoundingClientRect().top;
+            if (targetTop !== undefined && targetTop >= -4 && targetTop <= line) current = hash;
             setActive(current);
         };
         const schedule = () => {

@@ -1,8 +1,8 @@
-// TEMP (variant lab): small pieces several variants share.
+// Small pieces several landing sections share.
 import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
-import type { Project, ProjectCategory } from "@/config/personal.tsx";
-import { FILTERS, portraitSet } from "./utils";
+import type { Project } from "@/config/personal.tsx";
+import { portraitSet } from "./utils";
 
 export function SectionHeader({ title, sub }: { title: string; sub?: string }) {
     return (
@@ -23,34 +23,6 @@ export function ProjectLink({ project, className, children, ...rest }: {
     return project.reload
         ? <a href={project.link} className={className} {...rest}>{children}</a>
         : <Link to={project.link} className={className} {...rest}>{children}</Link>;
-}
-
-export function FilterBar({ value, onChange, controls }: {
-    value: ProjectCategory | "all"; onChange: (v: ProjectCategory | "all") => void; controls: string;
-}) {
-    return (
-        <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-1.5">
-            {FILTERS.map((f) => {
-                const selected = value === f.value;
-                return (
-                    <button
-                        key={f.value}
-                        type="button"
-                        aria-pressed={selected}
-                        aria-controls={controls}
-                        onClick={() => onChange(f.value)}
-                        className={`h-seg h-8 px-3.5 rounded-full text-[13px] font-medium border transition-colors duration-[var(--h-dur)] ${
-                            selected
-                                ? "bg-[var(--h-fg)] text-[var(--h-canvas)] border-transparent"
-                                : "border-[var(--h-line-strong)] text-[var(--h-soft)] hover:text-[var(--h-fg)]"
-                        }`}
-                    >
-                        {f.label}
-                    </button>
-                );
-            })}
-        </div>
-    );
 }
 
 export function Portrait({ className, sizes }: { className: string; sizes: string }) {
