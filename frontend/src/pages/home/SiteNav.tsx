@@ -4,7 +4,6 @@ import { FileDown } from "lucide-react";
 import { ThemeToggle } from "@/app/ThemeToggle";
 import { cv_url } from "@/config/personal.tsx";
 import { TOP, useActiveSection } from "./useActiveSection";
-import { logoLabEnabled, logoSrc, useLogo } from "./logoChoice";
 
 const LINKS = [
     { id: "work", label: "Work" },
@@ -27,18 +26,6 @@ function SectionLink({ onHome, id, className, children, current }: {
     );
 }
 
-// TEMP (logo pick): the previewed logo before the name.
-function BrandMark() {
-    const id = useLogo();
-    if (!logoLabEnabled()) return null;
-    return (
-        <>
-            <img src={logoSrc(id, "dark")} alt="" className="h-logo-light has-dark size-7 mr-2 rounded-[7px]" />
-            <img src={logoSrc(id, "light")} alt="" className="h-logo-dark size-7 mr-2 rounded-[7px]" />
-        </>
-    );
-}
-
 // "home": in-page anchors with the active section underlined. "page": the same bar on other
 // pages (e.g. /legal), where every link goes back to a section of the home page.
 export function SiteNav({ variant = "home" }: { variant?: "home" | "page" }) {
@@ -53,7 +40,7 @@ export function SiteNav({ variant = "home" }: { variant?: "home" | "page" }) {
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
-    const brandClass = "h-tap inline-flex items-center whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em] rounded-[var(--h-r-tag)]";
+    const brandClass = "h-tap whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em] rounded-[var(--h-r-tag)]";
 
     return (
         <>
@@ -67,7 +54,6 @@ export function SiteNav({ variant = "home" }: { variant?: "home" | "page" }) {
                     {onHome ? (
                         // At the top of the page the name carries the active underline.
                         <a href="#top" aria-current={active === TOP ? "true" : undefined} className={`relative ${brandClass}`}>
-                            <BrandMark />
                             Daniel Freire Mendes
                             <span
                                 aria-hidden
@@ -77,7 +63,7 @@ export function SiteNav({ variant = "home" }: { variant?: "home" | "page" }) {
                             />
                         </a>
                     ) : (
-                        <Link to="/" className={brandClass}><BrandMark />Daniel Freire Mendes</Link>
+                        <Link to="/" className={brandClass}>Daniel Freire Mendes</Link>
                     )}
 
                     <nav aria-label="Sections" className="hidden md:block">

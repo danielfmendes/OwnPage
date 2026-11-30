@@ -34,10 +34,10 @@ export function LogoPicker() {
                                     onClick={() => setLogo(l.id)}
                                     className={`w-full flex items-center gap-3 p-2 rounded-[12px] text-left transition-colors ${on ? "bg-[var(--h-accent-subtle)] ring-1 ring-[var(--h-accent)]" : "hover:bg-[var(--h-inset)]"}`}
                                 >
-                                    <img src={logoSrc(l.id, "dark")} alt="" className="size-14" />
-                                    <img src={logoSrc(l.id, "light")} alt="" className="size-14" />
+                                    <img src={logoSrc(l.id, "dark")} alt="" className="size-12" />
+                                    <img src={logoSrc(l.id, "light")} alt="" className="size-12" />
                                     <span className="flex flex-col items-center gap-1" aria-hidden>
-                                        <img src={logoSrc(l.id, "dark")} alt="" className="size-8" />
+                                        <img src={logoSrc(l.id, "dark")} alt="" className="size-7" />
                                         <img src={logoSrc(l.id, "dark")} alt="" className="size-4" />
                                     </span>
                                     <span className="flex-1 text-[13px] font-medium">{l.id}. {l.name}</span>

@@ -2,9 +2,11 @@
 import { useSyncExternalStore } from "react";
 
 export const LOGOS = [
-    { id: "1", name: "Ring monogram" },
-    { id: "2", name: "On a line" },
-    { id: "3", name: "Data D" },
+    { id: "1", name: "Stack: D with F over M" },
+    { id: "2", name: "Triangle" },
+    { id: "3", name: "Nested: FM inside the D" },
+    { id: "4", name: "Column" },
+    { id: "5", name: "Steps" },
 ] as const;
 
 const listeners = new Set<() => void>();
