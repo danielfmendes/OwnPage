@@ -1,33 +1,62 @@
 import { useEffect, useState } from "react";
 
-// Returns the id of the section currently crossing the upper-middle band of the viewport.
+// Returned while the page is scrolled above the first section (the hero).
+export const TOP = "top";
+
+// Returns the id of the section the reader is in: the last one whose top has passed 35% of the
+// viewport. At the very bottom it is always the last section, even when that section is too short
+// to reach the line (Contact), and above the first section it is TOP.
 export function useActiveSection(ids: readonly string[]): string | null {
-    const [active, setActive] = useState<string | null>(null);
+    const [active, setActive] = useState<string | null>(ids.length ? TOP : null);
 
     useEffect(() => {
-        const elements = ids
-            .map((id) => document.getElementById(id))
-            .filter((el): el is HTMLElement => el !== null);
-        if (elements.length === 0) return;
+        if (ids.length === 0) return;
+        let frame = 0;
 
-        const observer = new IntersectionObserver(
-            (entries) => {
-                const visible = entries.filter((e) => e.isIntersecting);
-                if (visible.length > 0) setActive(visible[0].target.id);
-            },
-            { rootMargin: "-40% 0px -55% 0px" },
-        );
-        elements.forEach((el) => observer.observe(el));
+        const update = () => {
+            frame = 0;
+            const elements = ids
+                .map((id) => document.getElementById(id))
+                .filter((el): el is HTMLElement => el !== null);
+            if (elements.length === 0) return;
 
-        // Clear the highlight when scrolled back to the hero.
-        const onScroll = () => {
-            if (window.scrollY < elements[0].offsetTop - window.innerHeight * 0.4) setActive(null);
+            const doc = document.documentElement;
+            const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 4;
+            if (atBottom) {
+                setActive(elements[elements.length - 1].id);
+                return;
+            }
+            // The passed section that starts lowest wins. Sections side by side (Experience and
+            // Education on desktop) start at the same height; then the one in the URL hash wins,
+            // i.e. the one just clicked.
+            const line = window.innerHeight * 0.35;
+            const hash = decodeURIComponent(window.location.hash.slice(1));
+            let current: string = TOP;
+            let best = -Infinity;
+            for (const el of elements) {
+                const top = el.getBoundingClientRect().top;
+                if (top > line) continue;
+                const tie = Math.abs(top - best) < 2;
+                if ((!tie && top > best) || (tie && el.id === hash)) {
+                    best = top;
+                    current = el.id;
+                }
+            }
+            setActive(current);
         };
-        window.addEventListener("scroll", onScroll, { passive: true });
+        const schedule = () => {
+            if (!frame) frame = window.requestAnimationFrame(update);
+        };
 
+        update();
+        window.addEventListener("scroll", schedule, { passive: true });
+        window.addEventListener("resize", schedule);
+        window.addEventListener("hashchange", schedule);
         return () => {
-            observer.disconnect();
-            window.removeEventListener("scroll", onScroll);
+            window.cancelAnimationFrame(frame);
+            window.removeEventListener("scroll", schedule);
+            window.removeEventListener("resize", schedule);
+            window.removeEventListener("hashchange", schedule);
         };
     }, [ids]);
 

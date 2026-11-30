@@ -1,203 +1,225 @@
 // TEMP (variant lab): navigation variants B–D. A is SiteNav.
-import { useEffect, useState } from "react";
-import { ArrowUpRight, FileDown, Menu, X } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Briefcase, ChevronDown, FileDown, GraduationCap, LayoutGrid, Mail, Wrench } from "lucide-react";
 import { ThemeToggle } from "@/app/ThemeToggle";
 import { cv_url } from "@/config/personal.tsx";
-import { useActiveSection } from "../useActiveSection";
+import { SiteNav } from "../SiteNav";
+import { TOP, useActiveSection } from "../useActiveSection";
 
 const LINKS = [
-    { id: "work", label: "Work" },
-    { id: "experience", label: "Experience" },
-    { id: "education", label: "Education" },
-    { id: "skills", label: "Skills" },
-    { id: "contact", label: "Contact" },
+    { id: "work", label: "Work", Icon: LayoutGrid },
+    { id: "experience", label: "Experience", Icon: Briefcase },
+    { id: "education", label: "Education", Icon: GraduationCap },
+    { id: "skills", label: "Skills", Icon: Wrench },
+    { id: "contact", label: "Contact", Icon: Mail },
 ] as const;
 const IDS = LINKS.map((l) => l.id);
 const themeBtn = "h-theme size-9 text-[var(--h-soft)] hover:text-[var(--h-fg)] hover:bg-[var(--h-inset)] rounded-full";
+const glass = { background: "color-mix(in oklch, var(--h-surface) 82%, transparent)" };
 
-// B: floating pill dock, centred at the top on desktop and pinned to the bottom on phones.
-export function NavDock() {
+// B: desktop keeps A's sticky bar; phones get a floating dock at the bottom instead of the chip row.
+export function NavBarDock() {
     const active = useActiveSection(IDS);
-    const items = LINKS.map((l) => (
-        <li key={l.id}>
-            <a
-                href={`#${l.id}`}
-                aria-current={active === l.id ? "true" : undefined}
-                className={`inline-flex items-center h-9 px-3 md:px-3.5 rounded-full text-[13px] md:text-[14px] whitespace-nowrap transition-colors duration-[var(--h-dur)] ${
-                    active === l.id ? "bg-[var(--h-fg)] text-[var(--h-canvas)]" : "text-[var(--h-soft)] hover:text-[var(--h-fg)]"
-                }`}
-            >
-                {l.label}
-            </a>
-        </li>
-    ));
-    const shell = "rounded-full border border-[var(--h-line)] shadow-[var(--h-shadow-raise)] backdrop-blur-md";
-    const glass = { background: "color-mix(in oklch, var(--h-surface) 80%, transparent)" };
-
     return (
         <>
-            <header className="h-container pt-4 flex items-center justify-between md:justify-center">
-                <nav aria-label="Sections" className={`hidden md:flex fixed z-40 top-4 left-1/2 -translate-x-1/2 items-center gap-1 p-1 ${shell}`} style={glass}>
-                    <a href="#top" aria-label="Back to top" className="grid place-items-center size-9 rounded-full bg-[var(--h-accent)] text-[var(--h-on-accent)] text-[12px] font-semibold tracking-tight">
-                        DFM
-                    </a>
-                    <ul className="flex items-center">{items}</ul>
-                    <span aria-hidden className="mx-1 h-5 w-px bg-[var(--h-line-strong)]" />
-                    <a href={cv_url} download className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-[14px] text-[var(--h-soft)] hover:text-[var(--h-fg)]">
-                        <FileDown className="size-4" aria-hidden /> CV
-                    </a>
-                    <ThemeToggle className={themeBtn} />
-                </nav>
-                <a href="#top" className="md:hidden text-[15px] font-semibold tracking-[-0.01em]">Daniel Freire Mendes</a>
-                <div className="md:hidden flex items-center gap-1">
-                    <a href={cv_url} download className="h-btn h-btn-secondary h-btn-sm"><FileDown className="size-4" aria-hidden />CV</a>
-                    <ThemeToggle className={themeBtn} />
-                </div>
-                <div className="hidden md:block h-14" />
-            </header>
-            <nav aria-label="Sections" className={`md:hidden fixed z-40 bottom-3 inset-x-3 p-1 overflow-x-auto h-subnav ${shell}`} style={glass}>
-                <ul className="flex w-max mx-auto">{items}</ul>
+            <div className="v-nav-b contents"><SiteNav /></div>
+            <nav
+                aria-label="Sections"
+                className="md:hidden fixed z-40 bottom-3 inset-x-3 p-1 rounded-full border border-[var(--h-line)] shadow-[var(--h-shadow-raise)] backdrop-blur-md overflow-x-auto h-subnav"
+                style={glass}
+            >
+                <ul className="flex w-max mx-auto">
+                    <li>
+                        <a
+                            href="#top"
+                            aria-label="Back to top"
+                            aria-current={active === TOP ? "true" : undefined}
+                            className={`grid place-items-center size-9 rounded-full text-[12px] font-semibold transition-colors ${
+                                active === TOP ? "bg-[var(--h-fg)] text-[var(--h-canvas)]" : "text-[var(--h-soft)]"
+                            }`}
+                        >
+                            DFM
+                        </a>
+                    </li>
+                    {LINKS.map((l) => (
+                        <li key={l.id}>
+                            <a
+                                href={`#${l.id}`}
+                                aria-current={active === l.id ? "true" : undefined}
+                                className={`inline-flex items-center h-9 px-3 rounded-full text-[13px] whitespace-nowrap transition-colors ${
+                                    active === l.id ? "bg-[var(--h-fg)] text-[var(--h-canvas)]" : "text-[var(--h-soft)]"
+                                }`}
+                            >
+                                {l.label}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
             </nav>
         </>
     );
 }
 
-// C: editorial index. Numbered links on desktop, a full-screen numbered menu on phones.
-export function NavIndex() {
+// C: a dot rail on the right edge (desktop) and a "current section" menu in the bar (phones).
+export function NavRail() {
     const active = useActiveSection(IDS);
     const [open, setOpen] = useState(false);
+    const menuRef = useRef<HTMLDivElement>(null);
+    const current = LINKS.find((l) => l.id === active);
 
     useEffect(() => {
         if (!open) return;
-        const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-        document.addEventListener("keydown", onKey);
-        document.documentElement.style.overflow = "hidden";
+        const close = (e: Event) => {
+            if (e instanceof KeyboardEvent ? e.key === "Escape" : !menuRef.current?.contains(e.target as Node)) setOpen(false);
+        };
+        document.addEventListener("pointerdown", close);
+        document.addEventListener("keydown", close);
         return () => {
-            document.removeEventListener("keydown", onKey);
-            document.documentElement.style.overflow = "";
+            document.removeEventListener("pointerdown", close);
+            document.removeEventListener("keydown", close);
         };
     }, [open]);
 
     return (
-        <header className="sticky top-0 z-40 border-b border-[var(--h-line)] backdrop-blur-md" style={{ background: "color-mix(in oklch, var(--h-canvas) 85%, transparent)" }}>
-            <div className="h-container h-14 flex items-center justify-between gap-4">
-                <a href="#top" className="flex items-baseline gap-2 whitespace-nowrap min-w-0 truncate">
-                    <span className="text-[14px] min-[360px]:text-[15px] font-semibold tracking-[-0.01em] truncate">Daniel Freire Mendes</span>
-                    <span className="hidden lg:inline text-[13px] text-[var(--h-muted)]">/ data &amp; analytics</span>
-                </a>
-                <nav aria-label="Sections" className="hidden md:block">
-                    <ol className="flex items-center gap-5">
-                        {LINKS.map((l, i) => (
-                            <li key={l.id}>
-                                <a
-                                    href={`#${l.id}`}
-                                    aria-current={active === l.id ? "true" : undefined}
-                                    className={`group inline-flex items-baseline gap-1.5 h-9 leading-9 text-[14px] transition-colors ${
-                                        active === l.id ? "text-[var(--h-fg)]" : "text-[var(--h-muted)] hover:text-[var(--h-fg)]"
-                                    }`}
-                                >
-                                    <span className={`v-mono tnum text-[11px] ${active === l.id ? "text-[var(--h-accent)]" : ""}`}>0{i + 1}</span>
-                                    {l.label}
-                                </a>
-                            </li>
-                        ))}
-                    </ol>
-                </nav>
-                <div className="flex items-center gap-1">
-                    <a href={cv_url} download className="hidden sm:inline-flex h-btn h-btn-secondary h-btn-sm"><FileDown className="size-4" aria-hidden />CV</a>
-                    <ThemeToggle className={themeBtn} />
-                    <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="md:hidden grid place-items-center size-10 rounded-full hover:bg-[var(--h-inset)]">
-                        <Menu className="size-5" aria-hidden />
-                    </button>
+        <>
+            <header className="sticky top-0 z-40 border-b border-[var(--h-line)] backdrop-blur-md" style={{ background: "color-mix(in oklch, var(--h-canvas) 85%, transparent)" }}>
+                <div className="h-container h-14 flex items-center justify-between gap-3">
+                    <a href="#top" className={`min-w-0 truncate text-[15px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors ${active === TOP ? "text-[var(--h-accent)]" : ""}`}>
+                        Daniel Freire Mendes
+                    </a>
+                    <div className="flex shrink-0 items-center gap-1">
+                        <div ref={menuRef} className="relative lg:hidden">
+                            <button
+                                type="button"
+                                onClick={() => setOpen((o) => !o)}
+                                aria-expanded={open}
+                                aria-haspopup="true"
+                                className="inline-flex items-center gap-1 h-9 pl-3 pr-2 rounded-full bg-[var(--h-inset)] text-[13px] font-medium"
+                            >
+                                {current?.label ?? "Sections"}
+                                <ChevronDown className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
+                            </button>
+                            {open && (
+                                <ul className="v-rise absolute right-0 top-11 w-48 p-1.5 rounded-[14px] bg-[var(--h-surface)] border border-[var(--h-line)] shadow-[var(--h-shadow-raise)]">
+                                    {LINKS.map(({ id, label, Icon }) => (
+                                        <li key={id}>
+                                            <a
+                                                href={`#${id}`}
+                                                onClick={() => setOpen(false)}
+                                                className={`flex items-center gap-2.5 h-10 px-2.5 rounded-[10px] text-[14px] ${
+                                                    active === id ? "bg-[var(--h-inset)] font-medium" : "text-[var(--h-soft)] hover:bg-[var(--h-inset)]"
+                                                }`}
+                                            >
+                                                <Icon className="size-4" aria-hidden />{label}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                        <a href={cv_url} download className="hidden sm:inline-flex h-btn h-btn-secondary h-btn-sm"><FileDown className="size-4" aria-hidden />CV</a>
+                        <ThemeToggle className={themeBtn} />
+                    </div>
                 </div>
-            </div>
+            </header>
 
-            {open && (
-                <div role="dialog" aria-modal="true" aria-label="Menu" className="md:hidden fixed inset-0 z-50 bg-[var(--h-canvas)] flex flex-col">
-                    <div className="h-container h-14 flex items-center justify-between">
-                        <span className="text-[15px] font-semibold">Menu</span>
-                        <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid place-items-center size-10 rounded-full hover:bg-[var(--h-inset)]">
-                            <X className="size-5" aria-hidden />
-                        </button>
-                    </div>
-                    <ol className="h-container flex-1 flex flex-col justify-center gap-2">
-                        {LINKS.map((l, i) => (
-                            <li key={l.id} className="v-rise" style={{ animationDelay: `${i * 40}ms` }}>
-                                <a href={`#${l.id}`} onClick={() => setOpen(false)} className="flex items-baseline gap-4 py-2 border-b border-[var(--h-line)]">
-                                    <span className="v-mono tnum text-[13px] text-[var(--h-accent)]">0{i + 1}</span>
-                                    <span className="text-[2.5rem] leading-none font-semibold tracking-[-0.04em]">{l.label}</span>
+            <nav aria-label="Sections" className="hidden lg:block fixed z-40 right-5 top-1/2 -translate-y-1/2">
+                <ul className="flex flex-col items-end gap-3">
+                    {LINKS.map((l) => {
+                        const on = active === l.id;
+                        return (
+                            <li key={l.id}>
+                                <a href={`#${l.id}`} aria-current={on ? "true" : undefined} className="group flex items-center gap-3 h-6">
+                                    <span className={`text-[12px] font-medium px-2 py-0.5 rounded-full bg-[var(--h-surface)] shadow-[var(--h-shadow-rest)] border border-[var(--h-line)] transition-[opacity,transform] duration-[var(--h-dur)] ${
+                                        on ? "opacity-100" : "opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100"
+                                    }`}>
+                                        {l.label}
+                                    </span>
+                                    <span className={`rounded-full transition-all duration-[var(--h-slow)] ${on ? "w-2.5 h-6 bg-[var(--h-accent)]" : "size-2.5 bg-[var(--h-line-strong)] group-hover:bg-[var(--h-muted)]"}`} />
                                 </a>
                             </li>
-                        ))}
-                    </ol>
-                    <div className="h-container pb-8">
-                        <a href={cv_url} download className="h-btn h-btn-primary w-full"><FileDown className="size-4" aria-hidden />Download CV</a>
-                    </div>
-                </div>
-            )}
-        </header>
+                        );
+                    })}
+                </ul>
+            </nav>
+        </>
     );
 }
 
-// D: plain bar with a reading-progress hairline and the current section named next to the brand.
-export function NavProgress() {
+// D: segmented control with a pill that slides to the active link (desktop);
+// an app-style tab bar with icons at the bottom (phones).
+export function NavSlider() {
     const active = useActiveSection(IDS);
-    const [progress, setProgress] = useState(0);
+    const listRef = useRef<HTMLUListElement>(null);
+    const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
 
-    useEffect(() => {
-        const onScroll = () => {
-            const max = document.documentElement.scrollHeight - window.innerHeight;
-            setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    useLayoutEffect(() => {
+        const measure = () => {
+            const el = listRef.current?.querySelector<HTMLElement>(`[data-id="${active}"]`);
+            setPill(el ? { left: el.offsetLeft, width: el.offsetWidth } : null);
         };
-        onScroll();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll);
-        return () => {
-            window.removeEventListener("scroll", onScroll);
-            window.removeEventListener("resize", onScroll);
-        };
-    }, []);
-
-    const current = LINKS.find((l) => l.id === active);
+        measure();
+        window.addEventListener("resize", measure);
+        return () => window.removeEventListener("resize", measure);
+    }, [active]);
 
     return (
-        <header className="sticky top-0 z-40 backdrop-blur-md" style={{ background: "color-mix(in oklch, var(--h-canvas) 85%, transparent)" }}>
-            <div className="h-container h-14 flex items-center justify-between gap-4">
-                <a href="#top" className="flex items-center gap-2 min-w-0 whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em]">
-                    <span className="size-2 rounded-full bg-[var(--h-accent)]" aria-hidden />
-                    <span className="hidden sm:inline">Daniel Freire Mendes</span>
-                    <span className="sm:hidden">Daniel F. Mendes</span>
-                    {current && (
-                        <span key={current.id} className="v-rise md:hidden font-normal text-[var(--h-muted)] truncate">/ {current.label}</span>
-                    )}
-                </a>
-                <nav aria-label="Sections" className="hidden md:block">
-                    <ul className="flex items-center gap-1">
-                        {LINKS.map((l) => (
-                            <li key={l.id}>
+        <>
+            <header className="sticky top-0 z-40 backdrop-blur-md" style={{ background: "color-mix(in oklch, var(--h-canvas) 85%, transparent)" }}>
+                <div className="h-container h-16 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+                    <a href="#top" className="inline-flex items-center gap-2 text-[15px] font-semibold tracking-[-0.01em] whitespace-nowrap">
+                        <span aria-hidden className={`size-2 rounded-full transition-colors ${active === TOP ? "bg-[var(--h-accent)]" : "bg-[var(--h-line-strong)]"}`} />
+                        <span className={active === TOP ? "text-[var(--h-accent)]" : ""}>Daniel Freire Mendes</span>
+                    </a>
+                    <nav aria-label="Sections" className="hidden md:block">
+                        <ul ref={listRef} className="relative flex p-1 rounded-full bg-[var(--h-inset)] ring-1 ring-[var(--h-line)]">
+                            <span
+                                aria-hidden
+                                className="absolute top-1 bottom-1 rounded-full bg-[var(--h-seg)] shadow-[var(--h-shadow-rest)] ring-1 ring-[var(--h-line)] transition-[left,width,opacity] duration-[var(--h-slow)] ease-[var(--h-ease)]"
+                                style={{ left: pill?.left ?? 0, width: pill?.width ?? 0, opacity: pill ? 1 : 0 }}
+                            />
+                            {LINKS.map((l) => (
+                                <li key={l.id} data-id={l.id} className="relative">
+                                    <a
+                                        href={`#${l.id}`}
+                                        aria-current={active === l.id ? "true" : undefined}
+                                        className={`inline-flex items-center h-8 px-3.5 rounded-full text-[13px] font-medium transition-colors ${
+                                            active === l.id ? "text-[var(--h-fg)]" : "text-[var(--h-muted)] hover:text-[var(--h-fg)]"
+                                        }`}
+                                    >
+                                        {l.label}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                    <div className="flex items-center justify-end gap-1 col-start-3">
+                        <a href={cv_url} download className="h-btn h-btn-secondary h-btn-sm"><FileDown className="size-4" aria-hidden />CV</a>
+                        <ThemeToggle className={themeBtn} />
+                    </div>
+                </div>
+            </header>
+            <nav aria-label="Sections" className="v-tabbar md:hidden fixed z-40 bottom-0 inset-x-0 border-t border-[var(--h-line)] backdrop-blur-md pb-[env(safe-area-inset-bottom)]" style={glass}>
+                <ul className="grid grid-cols-5">
+                    {LINKS.map(({ id, label, Icon }) => {
+                        const on = active === id;
+                        return (
+                            <li key={id}>
                                 <a
-                                    href={`#${l.id}`}
-                                    aria-current={active === l.id ? "true" : undefined}
-                                    className={`inline-flex items-center gap-2 h-9 px-3 rounded-full text-[14px] transition-colors ${
-                                        active === l.id ? "text-[var(--h-fg)] bg-[var(--h-inset)]" : "text-[var(--h-muted)] hover:text-[var(--h-fg)]"
-                                    }`}
+                                    href={`#${id}`}
+                                    aria-current={on ? "true" : undefined}
+                                    className={`flex flex-col items-center justify-center gap-1 h-14 text-[10.5px] transition-colors ${on ? "text-[var(--h-accent)]" : "text-[var(--h-muted)]"}`}
                                 >
-                                    {l.label}
+                                    <span className={`grid place-items-center h-7 w-12 rounded-full transition-colors ${on ? "bg-[var(--h-accent-subtle)]" : ""}`}>
+                                        <Icon className="size-[18px]" aria-hidden />
+                                    </span>
+                                    {label}
                                 </a>
                             </li>
-                        ))}
-                    </ul>
-                </nav>
-                <div className="flex items-center gap-1">
-                    <a href={cv_url} download className="h-btn h-btn-primary h-btn-sm">
-                        CV <ArrowUpRight className="size-3.5" aria-hidden />
-                    </a>
-                    <ThemeToggle className={themeBtn} />
-                </div>
-            </div>
-            <div aria-hidden className="h-px bg-[var(--h-line)]">
-                <div className="h-[2px] -mt-px bg-[var(--h-accent)] origin-left" style={{ transform: `scaleX(${progress})` }} />
-            </div>
-        </header>
+                        );
+                    })}
+                </ul>
+            </nav>
+        </>
     );
 }

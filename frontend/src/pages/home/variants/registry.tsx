@@ -1,4 +1,5 @@
-// TEMP (variant lab): every section's variants. A is always the current design.
+// TEMP (variant lab): every section's variants.
+// A = current design, B = the preferred version with review notes applied, C/D = new ideas.
 import type { ComponentType } from "react";
 import { selected_projects, uni_projects, education, experience } from "@/config/personal.tsx";
 import { SiteNav } from "../SiteNav";
@@ -11,15 +12,15 @@ import { Timeline } from "../Timeline";
 import { Skills } from "../Skills";
 import { Contact } from "../Contact";
 import { SectionHeader } from "./shared";
-import { NavDock, NavIndex, NavProgress } from "./nav";
-import { HeroCard, HeroEditorial, HeroQuery } from "./hero";
-import { StatsBare, StatsMarquee, StatsTiles } from "./stats";
-import { FeaturedBrowser, FeaturedCase, FeaturedSteps } from "./featured";
-import { ProjectsBento, ProjectsCarousel, ProjectsIndex } from "./projects";
-import { UniCards, UniColumns, UniTable } from "./uni";
-import { TimelineCards, TimelineGantt, TimelineMerged } from "./timeline";
-import { SkillsClassic, SkillsClusters, SkillsPeriodic } from "./skills";
-import { ContactBig, ContactSplit, ContactTerminal } from "./contact";
+import { NavBarDock, NavRail, NavSlider } from "./nav";
+import { HeroArch, HeroBento, HeroProfile } from "./hero";
+import { StatsBoxed, StatsChips, StatsLedger } from "./stats";
+import { FeaturedBeforeAfter, FeaturedStory } from "./featured";
+import { ProjectsCarousel, ProjectsDeck, ProjectsPanels } from "./projects";
+import { UniByYear, UniMasterDetail, UniRows } from "./uni";
+import { TimelineResponsive, TimelineSpine, TimelineTabs } from "./timeline";
+import { SkillsClustersDots, SkillsTabs, SkillsTiers } from "./skills";
+import { ContactCalendar, ContactPostcard } from "./contact";
 
 const featured = selected_projects.find((p) => p.featured) ?? selected_projects[0];
 const others = [...selected_projects.filter((p) => p !== featured), ...uni_projects];
@@ -31,43 +32,43 @@ const v = (id: string, name: string, C: ComponentType): Variant => ({ id, name, 
 
 export const SECTIONS: LabSection[] = [
     { key: "nav", label: "Nav", anchor: "top", variants: [
-        v("a", "Current: sticky bar", () => <SiteNav />),
-        v("b", "Floating pill dock", NavDock),
-        v("c", "Numbered index + full-screen menu", NavIndex),
-        v("d", "Bar with reading progress", NavProgress),
+        v("a", "Old: sticky bar + chip row", () => <SiteNav />),
+        v("b", "Pick: bar on desktop, dock on phones", NavBarDock),
+        v("c", "New: dot rail + section menu", NavRail),
+        v("d", "New: sliding pill + tab bar", NavSlider),
     ] },
     { key: "hero", label: "Hero", anchor: "top", variants: [
-        v("a", "Current: round portrait + orbit", Hero),
-        v("b", "Editorial: full-width name", HeroEditorial),
-        v("c", "Profile card", HeroCard),
-        v("d", "SQL query", HeroQuery),
+        v("a", "Old: round portrait + orbit", Hero),
+        v("b", "Pick: refined profile card", HeroProfile),
+        v("c", "New: bento tiles", HeroBento),
+        v("d", "New: arch portrait + chips", HeroArch),
     ] },
     { key: "stats", label: "Stats", anchor: "top", variants: [
-        v("a", "Current: boxed strip", StatStrip),
-        v("b", "Bare oversized numbers", StatsBare),
-        v("c", "KPI tiles with visuals", StatsTiles),
-        v("d", "Marquee band", StatsMarquee),
+        v("a", "Old: boxed strip", StatStrip),
+        v("b", "Pick: box + big type, bare on phones", StatsBoxed),
+        v("c", "New: ledger with leaders", StatsLedger),
+        v("d", "New: chip row", StatsChips),
     ] },
     { key: "featured", label: "Featured", anchor: "work", variants: [
-        v("a", "Current: split card", () => <div className="h-container"><FeaturedProject project={featured} /></div>),
-        v("b", "Dark case-study band", () => <FeaturedCase project={featured} />),
-        v("c", "Browser frame + callouts", () => <FeaturedBrowser project={featured} />),
-        v("d", "Problem, approach, outcome", () => <FeaturedSteps project={featured} />),
+        v("a", "Old: split card", () => <div className="h-container"><FeaturedProject project={featured} /></div>),
+        v("b", "Pick: same as A", () => <div className="h-container"><FeaturedProject project={featured} /></div>),
+        v("c", "New: before / after", () => <FeaturedBeforeAfter project={featured} />),
+        v("d", "New: pinned scroll story", () => <FeaturedStory project={featured} />),
     ] },
     { key: "projects", label: "Demos", anchor: "work", variants: [
-        v("a", "Current: filterable cards", () => <div className="h-container"><ProjectGrid projects={others} /></div>),
-        v("b", "Index list + preview pane", () => <ProjectsIndex projects={others} />),
-        v("c", "Bento with covers", () => <ProjectsBento projects={others} />),
-        v("d", "Snap carousel", () => <ProjectsCarousel projects={others} />),
+        v("a", "Old: filterable cards", () => <div className="h-container"><ProjectGrid projects={others} /></div>),
+        v("b", "Pick: carousel with A's cards", () => <ProjectsCarousel projects={others} />),
+        v("c", "New: expanding panels", () => <ProjectsPanels projects={others} />),
+        v("d", "New: card deck", () => <ProjectsDeck projects={others} />),
     ] },
     { key: "uni", label: "University", anchor: "work", variants: [
-        v("a", "Current: expandable rows", () => <div className="h-container"><AcademicList /></div>),
-        v("b", "Table", UniTable),
-        v("c", "Cards with degree badges", UniCards),
-        v("d", "MSc / BSc columns", UniColumns),
+        v("a", "Old: expandable rows", () => <div className="h-container"><AcademicList /></div>),
+        v("b", "Pick: richer rows with preview", UniRows),
+        v("c", "New: by year", UniByYear),
+        v("d", "New: list + detail", UniMasterDetail),
     ] },
     { key: "timeline", label: "Exp + Edu", anchor: "experience", variants: [
-        v("a", "Current: two rails", () => (
+        v("a", "Old: two rails", () => (
             <div className="h-band">
                 <div className="h-container h-section grid gap-14 lg:grid-cols-2 lg:gap-16">
                     <section id="experience"><SectionHeader title="Experience" /><Timeline items={experience} /></section>
@@ -75,20 +76,20 @@ export const SECTIONS: LabSection[] = [
                 </div>
             </div>
         )),
-        v("b", "One merged timeline", TimelineMerged),
-        v("c", "Gantt chart + detail", TimelineGantt),
-        v("d", "Logo cards", TimelineCards),
+        v("b", "Pick: chart on desktop, timeline on phones", TimelineResponsive),
+        v("c", "New: centre spine", TimelineSpine),
+        v("d", "New: logo tabs", TimelineTabs),
     ] },
     { key: "skills", label: "Skills", anchor: "skills", variants: [
-        v("a", "Current: bento, language bars", Skills),
-        v("b", "Round 2: cards + CEFR dots", SkillsClassic),
-        v("c", "Clusters + language codes", SkillsClusters),
-        v("d", "Periodic table + CEFR scale", SkillsPeriodic),
+        v("a", "Old: bento, language bars", Skills),
+        v("b", "Pick: clusters + language dots", SkillsClustersDots),
+        v("c", "New: tiers + CEFR ruler", SkillsTiers),
+        v("d", "New: tabs + ring gauges", SkillsTabs),
     ] },
     { key: "contact", label: "Contact", anchor: "contact", variants: [
-        v("a", "Current: card + links", Contact),
-        v("b", "Big type", ContactBig),
-        v("c", "Terminal", ContactTerminal),
-        v("d", "Accent split", ContactSplit),
+        v("a", "Old: card + links", Contact),
+        v("b", "Pick: same as A", Contact),
+        v("c", "New: postcard", ContactPostcard),
+        v("d", "New: March 2027 calendar", ContactCalendar),
     ] },
 ];

@@ -43,7 +43,8 @@ function Row({ s, focused, onFocus }: { s: LabSection; focused: boolean; onFocus
 }
 
 export function VariantPicker() {
-    const [open, setOpen] = useState(true);
+    // Collapsed on phones so it does not cover the page or the bottom dock.
+    const [open, setOpen] = useState(() => window.matchMedia("(min-width: 768px)").matches);
     const [focus, setFocus] = useState(0);
     const [copied, setCopied] = useState(false);
 
@@ -79,7 +80,7 @@ export function VariantPicker() {
     return (
         <aside
             aria-label="Design variants"
-            className="fixed z-[60] right-3 bottom-20 md:bottom-4 w-[300px] max-w-[calc(100vw-1.5rem)] rounded-[16px] border border-[var(--h-line-strong)] shadow-[var(--h-shadow-raise)] backdrop-blur-md text-[var(--h-fg)]"
+            className="fixed z-[60] right-3 bottom-24 md:bottom-4 w-[300px] max-w-[calc(100vw-1.5rem)] rounded-[16px] border border-[var(--h-line-strong)] shadow-[var(--h-shadow-raise)] backdrop-blur-md text-[var(--h-fg)]"
             style={{ background: "color-mix(in oklch, var(--h-surface) 92%, transparent)" }}
         >
             <div className="flex items-center gap-2 px-3 h-11">

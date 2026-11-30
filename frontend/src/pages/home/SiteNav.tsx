@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { FileDown } from "lucide-react";
 import { ThemeToggle } from "@/app/ThemeToggle";
 import { cv_url } from "@/config/personal.tsx";
-import { useActiveSection } from "./useActiveSection";
+import { TOP, useActiveSection } from "./useActiveSection";
 
 const LINKS = [
     { id: "work", label: "Work" },
@@ -51,7 +51,16 @@ export function SiteNav({ variant = "home" }: { variant?: "home" | "page" }) {
         >
             <div className="h-container h-14 flex items-center justify-between gap-3 md:gap-6">
                 {onHome ? (
-                    <a href="#top" className={brandClass}>Daniel Freire Mendes</a>
+                    // At the top of the page the name carries the active underline.
+                    <a href="#top" aria-current={active === TOP ? "true" : undefined} className={`relative ${brandClass}`}>
+                        Daniel Freire Mendes
+                        <span
+                            aria-hidden
+                            className={`absolute left-0 right-0 -bottom-[11px] h-0.5 rounded-full bg-[var(--h-accent)] origin-left transition-transform duration-[var(--h-slow)] ease-[var(--h-ease)] ${
+                                active === TOP ? "scale-x-100" : "scale-x-0"
+                            }`}
+                        />
+                    </a>
                 ) : (
                     <Link to="/" className={brandClass}>Daniel Freire Mendes</Link>
                 )}

@@ -1,142 +1,139 @@
-// TEMP (variant lab): featured-project variants B–D. A is FeaturedProject.
-import { ArrowUpRight, Lock } from "lucide-react";
+// TEMP (variant lab): featured-project variants C–D. A (and B, your pick) is FeaturedProject.
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import type { Project } from "@/config/personal.tsx";
 import { DashboardPlaceholder } from "../FeaturedProject";
 
 const shortDesc = "Guided self-service BI for small cafés, from point-of-sale data to forecasts.";
 
-function DemoLink({ project, light }: { project: Project; light?: boolean }) {
+function DemoLink({ project }: { project: Project }) {
     return (
-        <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`h-btn ${light ? "h-btn-primary" : "h-btn-secondary"} group`}
-        >
-            Open live demo
-            <ArrowUpRight className="size-4 transition-transform duration-[var(--h-dur)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+        <a href={project.link} target="_blank" rel="noopener noreferrer" className="h-tap group inline-flex items-center gap-1 text-[15px] font-medium text-[var(--h-accent)] hover:underline underline-offset-4">
+            Live demo
+            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
         </a>
     );
 }
 
-// B: full-bleed dark case-study band (dark in both themes), with numbered outcomes.
-export function FeaturedCase({ project }: { project: Project }) {
+function Tag({ project }: { project: Project }) {
     return (
-        <div className="v-force-dark text-[var(--h-fg)] bg-[var(--h-canvas)] border-y border-[var(--h-line)] relative isolate overflow-hidden">
-            <div aria-hidden className="h-graph absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_80%_at_100%_50%,#000_10%,transparent_70%)]" />
-            <div className="h-container py-12 md:py-16 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14 items-center">
-                <div>
-                    <p className="v-mono text-[12px] text-[var(--h-accent)]">CASE STUDY / MSC THESIS</p>
-                    <h3 className="mt-3 text-[clamp(2.25rem,5vw,3.5rem)] leading-[0.95] font-semibold tracking-[-0.045em]">Café BI</h3>
-                    <p className="mt-4 max-w-[44ch] text-[17px] leading-relaxed text-[var(--h-soft)]">{shortDesc}</p>
-                    <ol className="mt-8 space-y-4">
-                        {project.bullets?.map((b, i) => (
-                            <li key={b} className="grid grid-cols-[2.5rem_1fr] items-baseline border-t border-[var(--h-line)] pt-3">
-                                <span className="v-mono tnum text-[13px] text-[var(--h-muted)]">0{i + 1}</span>
-                                <span className="text-[15px] leading-snug">{b}</span>
-                            </li>
-                        ))}
-                    </ol>
-                    <div className="mt-8 flex flex-wrap items-center gap-4">
-                        <DemoLink project={project} light />
-                        <span className="text-[13px] text-[var(--h-muted)]">{project.stack.join(" / ")}</span>
-                    </div>
-                </div>
-                <div className="rounded-[18px] p-2 bg-[var(--h-surface)] border border-[var(--h-line)] shadow-[var(--h-shadow-raise)] lg:rotate-[1.5deg]">
-                    <DashboardPlaceholder />
-                </div>
+        <span className="inline-flex items-center h-6 px-2 rounded-[var(--h-r-tag)] bg-[var(--h-accent-subtle)] text-[var(--h-accent)] text-[13px] font-medium">{project.tag}</span>
+    );
+}
+
+// An abstract "raw export": rows of grey bars, a few flagged as not matching their source.
+function RawExport() {
+    const flagged = new Set([2, 5, 9]);
+    return (
+        <div role="img" aria-label="Raw point-of-sale export with mismatched rows" className="w-full aspect-[16/10] rounded-[12px] bg-[var(--h-canvas)] ring-1 ring-[var(--h-line)] p-3 md:p-4 flex flex-col gap-1.5 overflow-hidden">
+            <div className="grid grid-cols-[1fr_2fr_1fr_1fr] gap-2 pb-1.5 border-b border-[var(--h-line)]">
+                {[0, 1, 2, 3].map((i) => <div key={i} className="h-1.5 rounded-full bg-[var(--h-line-strong)]" />)}
             </div>
+            {Array.from({ length: 11 }, (_, r) => (
+                <div key={r} className={`grid grid-cols-[1fr_2fr_1fr_1fr] gap-2 items-center rounded-[4px] px-1 -mx-1 py-[3px] ${flagged.has(r) ? "bg-[oklch(0.65_0.2_25/0.12)]" : ""}`}>
+                    {[0, 1, 2, 3].map((c) => (
+                        <div
+                            key={c}
+                            className={`h-1.5 rounded-full ${flagged.has(r) && c === 3 ? "bg-[oklch(0.62_0.2_25)]" : "bg-[var(--h-line)]"}`}
+                            style={{ width: `${55 + ((r * 7 + c * 13) % 45)}%` }}
+                        />
+                    ))}
+                </div>
+            ))}
         </div>
     );
 }
 
-// C: product shot. A browser frame with numbered callouts around it.
-export function FeaturedBrowser({ project }: { project: Project }) {
-    const host = new URL(project.link).host;
-    const spots = ["left-[22%] top-[38%]", "right-[18%] top-[18%]", "right-[30%] bottom-[26%]"];
+// C: before and after. The raw export on the left, the dashboard it becomes on the right.
+export function FeaturedBeforeAfter({ project }: { project: Project }) {
     return (
         <div className="h-container">
-            <div className="text-center max-w-[60ch] mx-auto">
-                <span className="inline-flex items-center h-6 px-2 rounded-[var(--h-r-tag)] bg-[var(--h-accent-subtle)] text-[var(--h-accent)] text-[13px] font-medium">{project.tag}</span>
-                <h3 className="mt-3 text-[2rem] leading-tight font-semibold tracking-[-0.03em]">Café BI</h3>
-                <p className="mt-2 text-[16px] leading-relaxed text-[var(--h-soft)]">{shortDesc}</p>
-            </div>
-
-            <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_minmax(0,620px)_1fr] items-center">
-                <ul className="order-2 lg:order-1 space-y-4 lg:text-right">
-                    {project.bullets?.slice(0, 2).map((b, i) => <Callout key={b} n={i + 1} text={b} />)}
-                </ul>
-                <div className="order-1 lg:order-2 rounded-[14px] bg-[var(--h-surface)] border border-[var(--h-line-strong)] shadow-[var(--h-shadow-raise)] overflow-hidden">
-                    <div className="flex items-center gap-3 px-3 h-9 border-b border-[var(--h-line)] bg-[var(--h-inset)]">
-                        <span aria-hidden className="flex gap-1.5">{[0, 1, 2].map((i) => <span key={i} className="size-2.5 rounded-full bg-[var(--h-line-strong)]" />)}</span>
-                        <span className="flex-1 inline-flex items-center justify-center gap-1.5 h-6 rounded-full bg-[var(--h-surface)] text-[12px] text-[var(--h-muted)] truncate">
-                            <Lock className="size-3" aria-hidden />{host}
-                        </span>
-                        <span className="w-[42px]" />
-                    </div>
-                    <div className="relative p-3">
-                        <DashboardPlaceholder />
-                        {spots.map((pos, i) => (
-                            <span key={pos} aria-hidden className={`absolute ${pos} grid place-items-center size-6 rounded-full bg-[var(--h-accent)] text-[var(--h-on-accent)] text-[12px] font-semibold ring-4 ring-[var(--h-accent-subtle)]`}>{i + 1}</span>
-                        ))}
-                    </div>
-                </div>
-                <ul className="order-3 space-y-4">
-                    {project.bullets?.slice(2).map((b, i) => <Callout key={b} n={i + 3} text={b} />)}
-                    <li><DemoLink project={project} /></li>
-                </ul>
-            </div>
-        </div>
-    );
-}
-
-function Callout({ n, text }: { n: number; text: string }) {
-    return (
-        <li className="text-[15px] leading-snug">
-            <span className="v-mono text-[12px] text-[var(--h-accent)]">0{n}</span>
-            <p className="mt-1">{text}</p>
-        </li>
-    );
-}
-
-// D: problem, approach, impact as three linked steps.
-export function FeaturedSteps({ project }: { project: Project }) {
-    const steps = [
-        { k: "Problem", t: "Small cafés collect point-of-sale data every day, but nobody checks it and nobody has time to analyse it." },
-        { k: "Approach", t: "A Go/PostgreSQL pipeline reconciles every euro with its source. The dashboard only shows what the data supports." },
-        { k: "Outcome", t: "Demand forecasts with XGBoost, validated with leakage-safe rolling-origin backtests. Runs on a Raspberry Pi." },
-    ];
-    return (
-        <div className="h-container">
-            <article className="h-card rounded-[var(--h-r-panel)] p-6 md:p-10">
-                <div className="flex flex-wrap items-end justify-between gap-6">
+            <article className="h-card rounded-[var(--h-r-panel)] overflow-hidden">
+                <div className="p-6 md:p-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
                     <div>
-                        <span className="inline-flex items-center h-6 px-2 rounded-[var(--h-r-tag)] bg-[var(--h-accent-subtle)] text-[var(--h-accent)] text-[13px] font-medium">{project.tag}</span>
-                        <h3 className="mt-3 text-[1.75rem] leading-tight font-semibold tracking-[-0.03em]">Café BI</h3>
-                        <p className="mt-1.5 text-[15px] text-[var(--h-soft)]">{shortDesc}</p>
+                        <Tag project={project} />
+                        <h3 className="mt-4 text-[1.75rem] leading-tight font-semibold tracking-[-0.03em]">Café BI</h3>
+                        <p className="mt-2 max-w-[56ch] text-[15px] leading-relaxed text-[var(--h-soft)]">{shortDesc}</p>
                     </div>
                     <DemoLink project={project} />
                 </div>
-                <ol className="mt-8 grid gap-3 md:grid-cols-3 md:gap-0">
-                    {steps.map((s, i) => (
-                        <li key={s.k} className={`relative rounded-[var(--h-r-card)] md:rounded-none p-5 bg-[var(--h-inset)] ${i === 0 ? "md:rounded-l-[var(--h-r-card)]" : ""} ${i === 2 ? "md:rounded-r-[var(--h-r-card)] bg-[var(--h-accent-subtle)]" : ""} ${i > 0 ? "v-step" : ""}`}>
-                            <p className="flex items-center gap-2 text-[13px] font-medium">
-                                <span className="grid place-items-center size-6 rounded-full bg-[var(--h-surface)] text-[12px] tnum ring-1 ring-[var(--h-line)]">{i + 1}</span>
-                                <span className={i === 2 ? "text-[var(--h-accent)]" : "text-[var(--h-muted)]"}>{s.k}</span>
-                            </p>
-                            <p className="mt-3 text-[15px] leading-relaxed">{s.t}</p>
+                <div className="grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 px-5 md:px-10 pb-6 md:pb-10">
+                    <figure>
+                        <figcaption className="mb-2 text-[12px] font-medium text-[var(--h-muted)]">Before: raw till export</figcaption>
+                        <RawExport />
+                    </figure>
+                    <span aria-hidden className="grid place-items-center size-10 mx-auto rounded-full bg-[var(--h-accent)] text-[var(--h-on-accent)] rotate-90 lg:rotate-0 lg:mt-6">
+                        <ArrowRight className="size-5" />
+                    </span>
+                    <figure>
+                        <figcaption className="mb-2 text-[12px] font-medium text-[var(--h-muted)]">After: reconciled dashboard</figcaption>
+                        <DashboardPlaceholder />
+                    </figure>
+                </div>
+                <ul className="grid md:grid-cols-3 border-t border-[var(--h-line)] bg-[var(--h-inset)]">
+                    {project.bullets?.map((b, i) => (
+                        <li key={b} className={`flex gap-2.5 p-5 md:p-6 text-[14.5px] leading-snug border-[var(--h-line)] ${i > 0 ? "border-t md:border-t-0 md:border-l" : ""}`}>
+                            <Check className="size-4 mt-0.5 shrink-0 text-[var(--h-accent)]" aria-hidden />{b}
                         </li>
                     ))}
-                </ol>
-                <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] items-center">
+                </ul>
+            </article>
+        </div>
+    );
+}
+
+// D: scroll story. The preview stays pinned while the three points scroll past and light up.
+export function FeaturedStory({ project }: { project: Project }) {
+    const [step, setStep] = useState(0);
+    const refs = useRef<(HTMLLIElement | null)[]>([]);
+
+    useEffect(() => {
+        const io = new IntersectionObserver(
+            (entries) => entries.forEach((e) => e.isIntersecting && setStep(Number((e.target as HTMLElement).dataset.i))),
+            { rootMargin: "-45% 0px -45% 0px" },
+        );
+        refs.current.forEach((el) => el && io.observe(el));
+        return () => io.disconnect();
+    }, []);
+
+    return (
+        <div className="h-container">
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
+                <div className="lg:sticky lg:top-24 self-start">
+                    <div className="h-card rounded-[var(--h-r-panel)] p-3 md:p-4">
+                        <DashboardPlaceholder />
+                        <div className="flex items-center justify-between gap-4 px-2 pt-4 pb-1">
+                            <span className="flex gap-1.5" aria-hidden>
+                                {[0, 1, 2].map((i) => (
+                                    <span key={i} className={`h-1.5 rounded-full transition-all duration-[var(--h-slow)] ${i === step ? "w-6 bg-[var(--h-accent)]" : "w-1.5 bg-[var(--h-line-strong)]"}`} />
+                                ))}
+                            </span>
+                            <DemoLink project={project} />
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <Tag project={project} />
+                    <h3 className="mt-4 text-[2rem] leading-tight font-semibold tracking-[-0.03em]">Café BI</h3>
+                    <p className="mt-2 text-[16px] leading-relaxed text-[var(--h-soft)]">{shortDesc}</p>
+                    <ol className="mt-6">
+                        {project.bullets?.map((b, i) => (
+                            <li
+                                key={b}
+                                data-i={i}
+                                ref={(el) => { refs.current[i] = el; }}
+                                className={`py-6 lg:py-10 border-t border-[var(--h-line)] transition-opacity duration-[var(--h-slow)] ${i === step ? "opacity-100" : "lg:opacity-40"}`}
+                            >
+                                <span className="v-mono tnum text-[13px] text-[var(--h-accent)]">0{i + 1}</span>
+                                <p className="mt-2 text-[clamp(1.125rem,2vw,1.375rem)] leading-snug font-medium tracking-[-0.01em]">{b}</p>
+                            </li>
+                        ))}
+                    </ol>
                     <ul className="flex flex-wrap gap-2" aria-label="Stack">
                         {project.stack.map((s) => <li key={s} className="h-chip">{s}</li>)}
                     </ul>
-                    <div className="h-[140px] overflow-hidden rounded-[12px] [mask-image:linear-gradient(#000_60%,transparent)]">
-                        <DashboardPlaceholder />
-                    </div>
                 </div>
-            </article>
+            </div>
         </div>
     );
 }

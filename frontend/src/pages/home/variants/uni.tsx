@@ -1,113 +1,164 @@
 // TEMP (variant lab): "From university" variants B–D. A is AcademicList.
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { academic_projects, type AcademicProject } from "@/config/personal.tsx";
 
-const degree = (p: AcademicProject) => (p.context.startsWith("MSc") ? "MSc" : "BSc");
-const detail = (p: AcademicProject) => p.context.replace(/^(MSc|BSc)( team project| thesis| software engineering project)?,?\s*/, "");
+type Degree = "MSc" | "BSc";
+const degree = (p: AcademicProject): Degree => (p.context.startsWith("MSc") ? "MSc" : "BSc");
+// "MSc team project, Predictive Analytics" -> "Team project, Predictive Analytics"
+const detail = (p: AcademicProject) => {
+    const rest = p.context.replace(/^(MSc|BSc),?\s*/, "");
+    return rest.charAt(0).toUpperCase() + rest.slice(1);
+};
 
-function Intro() {
+function DegreeBadge({ p }: { p: AcademicProject }) {
+    const msc = degree(p) === "MSc";
     return (
-        <div className="mb-5">
-            <h3 className="text-[1.125rem] font-semibold">From university</h3>
-            <p className="mt-1 text-[15px] text-[var(--h-muted)]">Thesis, course and team projects without a live demo.</p>
-        </div>
+        <span className={`shrink-0 inline-flex items-center justify-center h-6 w-11 rounded-full text-[11.5px] font-semibold ${
+            msc ? "bg-[var(--h-accent-subtle)] text-[var(--h-accent)]" : "bg-[var(--h-inset)] text-[var(--h-soft)] ring-1 ring-[var(--h-line)]"
+        }`}>
+            {degree(p)}
+        </span>
     );
 }
 
-// B: a plain table. Year, project and stack; the description sits under the title.
-export function UniTable() {
+function Chips({ items }: { items: string[] }) {
+    return <ul className="flex flex-wrap gap-1.5" aria-label="Stack">{items.map((s) => <li key={s} className="h-chip-outline">{s}</li>)}</ul>;
+}
+
+// B: A, improved. Each closed row already says what the project is: degree badge, year, title,
+// context and a one-line preview. Opening it shows the full text and the whole stack.
+export function UniRows() {
+    const counts = (["MSc", "BSc"] as const).map((d) => [d, academic_projects.filter((p) => degree(p) === d).length] as const);
     return (
-        <div className="h-container">
-            <Intro />
-            <div className="h-card rounded-[var(--h-r-card)] overflow-hidden">
-                <table className="w-full text-left border-collapse">
-                    <thead className="hidden md:table-header-group">
-                        <tr className="text-[12px] text-[var(--h-muted)] border-b border-[var(--h-line)] bg-[var(--h-inset)]">
-                            <th className="font-medium px-5 py-2.5 w-20">Year</th>
-                            <th className="font-medium px-3 py-2.5">Project</th>
-                            <th className="font-medium px-3 py-2.5 w-44">Degree</th>
-                            <th className="font-medium px-5 py-2.5 w-[200px]">Stack</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {academic_projects.map((p) => (
-                            <tr key={p.title} className="block md:table-row border-b last:border-b-0 border-[var(--h-line)] align-top hover:bg-[var(--h-inset)] transition-colors px-5 py-4 md:p-0">
-                                <td className="v-mono tnum inline md:table-cell text-[13px] text-[var(--h-muted)] md:px-5 md:py-4">{p.year}</td>
-                                <td className="block md:table-cell md:px-3 md:py-4">
-                                    <p className="text-[15px] font-semibold leading-snug">{p.title}</p>
-                                    <p className="mt-1 text-[14px] leading-relaxed text-[var(--h-soft)] max-w-[70ch]">{p.desc}</p>
-                                </td>
-                                <td className="hidden md:table-cell px-3 py-4">
-                                    <span className="text-[13px] font-medium">{degree(p)}</span>
-                                    <span className="block text-[12px] text-[var(--h-muted)] leading-snug mt-0.5">{detail(p)}</span>
-                                </td>
-                                <td className="block md:table-cell mt-2 md:mt-0 md:px-5 md:py-4">
-                                    <ul className="flex flex-wrap gap-1.5">{p.stack.map((s) => <li key={s} className="h-chip-outline">{s}</li>)}</ul>
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
+        <div className="h-container grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-10">
+            <div className="lg:pt-1">
+                <h3 className="text-[1.125rem] font-semibold">From university</h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-[var(--h-muted)] max-w-[44ch]">Thesis, course and team projects without a live demo.</p>
+                <dl className="mt-5 flex gap-6 lg:flex-col lg:gap-3">
+                    {counts.map(([d, n]) => (
+                        <div key={d} className="flex items-baseline gap-2">
+                            <dd className="tnum text-[24px] leading-none font-semibold tracking-[-0.02em]">{n}</dd>
+                            <dt className="text-[13px] text-[var(--h-muted)]">{d === "MSc" ? "Master's projects" : "Bachelor's projects"}</dt>
+                        </div>
+                    ))}
+                </dl>
             </div>
-        </div>
-    );
-}
 
-// C: cards with a degree badge; MSc in accent, BSc neutral.
-export function UniCards() {
-    return (
-        <div className="h-container">
-            <Intro />
-            <ul className="grid gap-3 md:gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {academic_projects.map((p, i) => {
-                    const msc = degree(p) === "MSc";
-                    return (
-                        <li key={p.title} className={`h-card rounded-[var(--h-r-card)] p-5 flex flex-col ${i === 0 ? "lg:row-span-2 lg:bg-[var(--h-accent-subtle)] lg:border-transparent" : ""}`}>
-                            <div className="flex items-center justify-between gap-3">
-                                <span className={`inline-flex items-center h-6 px-2 rounded-full text-[12px] font-semibold ${msc ? "bg-[var(--h-accent)] text-[var(--h-on-accent)]" : "bg-[var(--h-inset)] text-[var(--h-soft)]"}`}>
-                                    {degree(p)}
+            <ul className="h-card rounded-[var(--h-r-card)] divide-y divide-[var(--h-line)] overflow-hidden">
+                {academic_projects.map((p) => (
+                    <li key={p.title}>
+                        <details className="group">
+                            <summary className="h-summary grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 md:gap-x-4 px-4 md:px-5 py-4 cursor-pointer list-none hover:bg-[var(--h-inset)] transition-colors">
+                                <span className="flex flex-col items-center gap-1.5 pt-0.5">
+                                    <DegreeBadge p={p} />
+                                    <span className="v-mono tnum text-[11.5px] text-[var(--h-muted)]">{p.year}</span>
                                 </span>
-                                <span className="v-mono tnum text-[12px] text-[var(--h-muted)]">{p.year}</span>
+                                <span className="min-w-0">
+                                    <span className="block text-[15.5px] font-semibold leading-snug">{p.title}</span>
+                                    <span className="block mt-0.5 text-[13px] text-[var(--h-muted)]">{detail(p)}</span>
+                                    <span className="block mt-1.5 text-[14px] leading-relaxed text-[var(--h-soft)] truncate group-open:hidden">{p.desc}</span>
+                                </span>
+                                <span className="grid place-items-center size-8 rounded-full bg-[var(--h-inset)] group-hover:bg-[var(--h-surface)] transition-colors">
+                                    <ChevronDown aria-hidden className="size-4 text-[var(--h-muted)] transition-transform duration-[var(--h-dur)] group-open:rotate-180" />
+                                </span>
+                            </summary>
+                            <div className="px-4 md:px-5 pb-5 pl-[4.25rem] md:pl-[4.75rem]">
+                                <p className="max-w-[68ch] text-[14.5px] leading-relaxed text-[var(--h-soft)]">{p.desc}</p>
+                                <div className="mt-3"><Chips items={p.stack} /></div>
                             </div>
-                            <h4 className={`mt-4 font-semibold leading-snug tracking-[-0.01em] ${i === 0 ? "text-[20px] lg:text-[24px]" : "text-[16px]"}`}>{p.title}</h4>
-                            <p className="mt-1 text-[13px] text-[var(--h-muted)]">{detail(p)}</p>
-                            <p className={`mt-3 text-[14px] leading-relaxed text-[var(--h-soft)] ${i === 0 ? "" : "line-clamp-4"}`} title={p.desc}>{p.desc}</p>
-                            <ul className="mt-auto pt-4 flex flex-wrap gap-1.5">{p.stack.map((s) => <li key={s} className="h-chip-outline">{s}</li>)}</ul>
-                        </li>
-                    );
-                })}
+                        </details>
+                    </li>
+                ))}
             </ul>
         </div>
     );
 }
 
-// D: two columns, MSc and BSc, every description open. No expanders.
-export function UniColumns() {
-    const cols = (["MSc", "BSc"] as const).map((d) => ({ d, items: academic_projects.filter((p) => degree(p) === d) }));
+// C: by year. Columns per year on desktop (newest first), compact cards stacked under each.
+export function UniByYear() {
+    const years = [...new Set(academic_projects.map((p) => p.year))].sort((a, b) => Number(b) - Number(a));
     return (
         <div className="h-container">
-            <Intro />
-            <div className="grid gap-10 md:grid-cols-2 md:gap-12">
-                {cols.map(({ d, items }) => (
-                    <section key={d} aria-label={`${d} projects`}>
-                        <p className="flex items-baseline justify-between border-b-2 border-[var(--h-fg)] pb-2">
-                            <span className="text-[15px] font-semibold">{d === "MSc" ? "Master's, Católica" : "Bachelor's, HAW Hamburg"}</span>
-                            <span className="v-mono tnum text-[12px] text-[var(--h-muted)]">{items.length} projects</span>
+            <h3 className="text-[1.125rem] font-semibold">From university</h3>
+            <p className="mt-1 text-[15px] text-[var(--h-muted)]">Thesis, course and team projects without a live demo, by year.</p>
+            <div className="mt-6 grid gap-8 md:grid-cols-3 md:gap-4">
+                {years.map((y) => (
+                    <section key={y} aria-label={y}>
+                        <p className="flex items-center gap-3 mb-3">
+                            <span className="tnum text-[28px] leading-none font-semibold tracking-[-0.04em]">{y}</span>
+                            <span aria-hidden className="flex-1 h-px bg-[var(--h-line-strong)]" />
                         </p>
-                        <ol className="divide-y divide-[var(--h-line)]">
-                            {items.map((p) => (
-                                <li key={p.title} className="py-4 grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-3">
-                                    <span className="v-mono tnum text-[13px] text-[var(--h-muted)] pt-0.5">{p.year}</span>
-                                    <div>
-                                        <p className="text-[15px] font-semibold leading-snug">{p.title}</p>
-                                        <p className="text-[13px] text-[var(--h-muted)]">{detail(p)}</p>
-                                        <p className="mt-2 text-[14px] leading-relaxed text-[var(--h-soft)]">{p.desc}</p>
-                                        <p className="mt-2 text-[12px] text-[var(--h-muted)]">{p.stack.join(", ")}</p>
+                        <ul className="space-y-3">
+                            {academic_projects.filter((p) => p.year === y).map((p) => (
+                                <li key={p.title} className="h-card rounded-[var(--h-r-card)] p-4">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <DegreeBadge p={p} />
+                                        <span className="text-[12px] text-[var(--h-muted)] truncate">{detail(p)}</span>
                                     </div>
+                                    <p className="mt-3 text-[15px] font-semibold leading-snug">{p.title}</p>
+                                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--h-soft)]">{p.desc}</p>
+                                    <div className="mt-3"><Chips items={p.stack} /></div>
                                 </li>
                             ))}
-                        </ol>
+                        </ul>
                     </section>
                 ))}
+            </div>
+        </div>
+    );
+}
+
+// D: master–detail. A MSc / BSc switch, the list on the left and the chosen project on the right.
+export function UniMasterDetail() {
+    const [deg, setDeg] = useState<Degree>("MSc");
+    const items = academic_projects.filter((p) => degree(p) === deg);
+    const [sel, setSel] = useState(items[0].title);
+    const cur = items.find((p) => p.title === sel) ?? items[0];
+
+    return (
+        <div className="h-container">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <h3 className="text-[1.125rem] font-semibold">From university</h3>
+                    <p className="mt-1 text-[15px] text-[var(--h-muted)]">Thesis, course and team projects without a live demo.</p>
+                </div>
+                <div role="group" aria-label="Degree" className="flex p-0.5 gap-0.5 rounded-full bg-[var(--h-inset)] ring-1 ring-[var(--h-line)]">
+                    {(["MSc", "BSc"] as const).map((d) => (
+                        <button
+                            key={d}
+                            type="button"
+                            aria-pressed={deg === d}
+                            onClick={() => { setDeg(d); setSel(academic_projects.find((p) => degree(p) === d)!.title); }}
+                            className={`h-seg h-8 px-4 rounded-full text-[13px] font-medium transition-colors ${deg === d ? "bg-[var(--h-seg)] shadow-[var(--h-shadow-rest)] ring-1 ring-[var(--h-line)]" : "text-[var(--h-muted)] hover:text-[var(--h-fg)]"}`}
+                        >
+                            {d === "MSc" ? "Master's" : "Bachelor's"}
+                        </button>
+                    ))}
+                </div>
+            </div>
+            <div className="mt-5 h-card rounded-[var(--h-r-panel)] overflow-hidden grid md:grid-cols-[280px_minmax(0,1fr)]">
+                <ul className="border-b md:border-b-0 md:border-r border-[var(--h-line)] p-2 flex md:flex-col gap-1 overflow-x-auto">
+                    {items.map((p) => (
+                        <li key={p.title} className="shrink-0">
+                            <button
+                                type="button"
+                                aria-pressed={p.title === cur.title}
+                                onClick={() => setSel(p.title)}
+                                className={`w-full text-left px-3 py-2.5 rounded-[var(--h-r-control)] transition-colors ${p.title === cur.title ? "bg-[var(--h-accent-subtle)]" : "hover:bg-[var(--h-inset)]"}`}
+                            >
+                                <span className={`block text-[14px] font-medium leading-snug whitespace-nowrap md:whitespace-normal ${p.title === cur.title ? "text-[var(--h-accent)]" : ""}`}>{p.title}</span>
+                                <span className="block v-mono tnum text-[11.5px] text-[var(--h-muted)] mt-0.5">{p.year}</span>
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+                <article key={cur.title} className="v-rise p-6 md:p-8">
+                    <p className="text-[13px] text-[var(--h-muted)]">{detail(cur)}, {cur.year}</p>
+                    <h4 className="mt-2 text-[22px] leading-tight font-semibold tracking-[-0.02em]">{cur.title}</h4>
+                    <p className="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-[var(--h-soft)]">{cur.desc}</p>
+                    <div className="mt-5"><Chips items={cur.stack} /></div>
+                </article>
             </div>
         </div>
     );

@@ -1,4 +1,4 @@
-// TEMP (variant lab): contact variants B–D. A is Contact.
+// TEMP (variant lab): contact variants C–D. A (and B, your pick) is Contact.
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, FileDown, Mail, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "lucide-legacy";
@@ -21,124 +21,95 @@ function useCopy() {
 
 const [mailUser, mailDomain] = social_links.email.split("@");
 
-// B: big type. One oversized line, the address as the call to action.
-export function ContactBig() {
+function CopyButton() {
     const { copied, copy } = useCopy();
     return (
-        <div className="border-t border-[var(--h-line-strong)] pt-10 md:pt-14">
-            <p className="text-[14px] text-[var(--h-muted)]">{availability_detail}</p>
-            <h2 className="mt-3 text-[clamp(2.5rem,8vw,6rem)] leading-[0.92] font-semibold tracking-[-0.05em]">
-                Have data that<br />needs a story?
-            </h2>
-            <p className="mt-6 max-w-[52ch] text-[17px] leading-relaxed text-[var(--h-soft)]">{contact_blurb}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a href={`mailto:${social_links.email}`} className="group inline-flex items-center gap-2 text-[clamp(1.125rem,3vw,1.75rem)] font-medium [overflow-wrap:anywhere] underline decoration-[var(--h-accent)] decoration-2 underline-offset-[6px] hover:text-[var(--h-accent)]">
-                    {mailUser}<wbr />@{mailDomain}
-                    <ArrowUpRight className="size-6 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
-                </a>
-                <button type="button" onClick={copy} aria-label="Copy email address" className="h-btn h-btn-secondary h-btn-sm min-w-[5.5rem]">
-                    {copied ? <Check className="size-3.5" aria-hidden /> : <Copy className="size-3.5" aria-hidden />}
-                    <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
-                </button>
+        <button type="button" onClick={copy} aria-label="Copy email address" className="h-btn h-btn-secondary h-btn-sm shrink-0 min-w-[5.5rem]">
+            {copied ? <Check className="size-3.5" aria-hidden /> : <Copy className="size-3.5" aria-hidden />}
+            <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+        </button>
+    );
+}
+
+// C: postcard. Message on the left, address lines and a stamp on the right, split by a rule.
+export function ContactPostcard() {
+    const line = "flex items-center gap-3 min-h-11 border-b border-dashed border-[var(--h-line-strong)] text-[15px]";
+    return (
+        <div className="relative">
+            <div aria-hidden className="absolute inset-0 translate-x-2 translate-y-2 rounded-[var(--h-r-panel)] bg-[var(--h-inset)] border border-[var(--h-line)]" />
+            <div className="relative h-card rounded-[var(--h-r-panel)] p-6 sm:p-8 md:p-12 grid gap-10 lg:grid-cols-2 lg:gap-0">
+                <div className="lg:pr-12">
+                    <h2 className="h-h2">Let's talk</h2>
+                    <p className="mt-4 max-w-[44ch] text-[17px] leading-relaxed text-[var(--h-soft)]">{contact_blurb}</p>
+                    <p className="mt-6 text-[15px] italic text-[var(--h-muted)]">Daniel</p>
+                    <a href={`mailto:${social_links.email}`} className="h-btn h-btn-primary mt-8"><Mail className="size-4" aria-hidden />Email me</a>
+                </div>
+                <div className="relative lg:border-l lg:border-[var(--h-line-strong)] lg:pl-12 flex flex-col">
+                    {/* Stamp: the availability, with a perforated edge */}
+                    <div className="self-end v-stamp grid place-items-center w-[104px] h-[124px] rotate-[3deg] text-center">
+                        <div className="w-[84px] h-[104px] rounded-[4px] border-2 border-[var(--h-accent)] text-[var(--h-accent)] flex flex-col items-center justify-center px-1">
+                            <span className="text-[10px] font-semibold">AVAILABLE</span>
+                            <span className="tnum text-[22px] leading-none font-semibold mt-1">03</span>
+                            <span className="tnum text-[13px] font-semibold">2027</span>
+                            <span className="text-[9.5px] mt-1.5 leading-tight">LIS / HAM</span>
+                        </div>
+                    </div>
+                    <div className="mt-6 lg:mt-auto space-y-1">
+                        <div className={`${line} flex-wrap py-1`}>
+                            <Mail className="size-4 text-[var(--h-muted)]" aria-hidden />
+                            <a href={`mailto:${social_links.email}`} className="[overflow-wrap:anywhere] font-medium hover:text-[var(--h-accent)]">{mailUser}<wbr />@{mailDomain}</a>
+                            <CopyButton />
+                        </div>
+                        <a href={social_links.linkedin} target="_blank" rel="noopener noreferrer" className={`${line} hover:text-[var(--h-accent)]`}><LinkedinIcon className="size-4 text-[var(--h-muted)]" aria-hidden />LinkedIn</a>
+                        <a href={social_links.github} target="_blank" rel="noopener noreferrer" className={`${line} hover:text-[var(--h-accent)]`}><GithubIcon className="size-4 text-[var(--h-muted)]" aria-hidden />GitHub</a>
+                        <p className={line}><MapPin className="size-4 text-[var(--h-muted)]" aria-hidden />{location}</p>
+                    </div>
+                </div>
             </div>
-            <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[15px] text-[var(--h-soft)]">
-                <li><a href={social_links.linkedin} target="_blank" rel="noopener noreferrer" className="h-tap inline-flex items-center gap-2 hover:text-[var(--h-fg)]"><LinkedinIcon className="size-4" aria-hidden />LinkedIn</a></li>
-                <li><a href={social_links.github} target="_blank" rel="noopener noreferrer" className="h-tap inline-flex items-center gap-2 hover:text-[var(--h-fg)]"><GithubIcon className="size-4" aria-hidden />GitHub</a></li>
-                <li><a href={cv_url} download className="h-tap inline-flex items-center gap-2 hover:text-[var(--h-fg)]"><FileDown className="size-4" aria-hidden />CV (PDF)</a></li>
-                <li className="h-tap inline-flex items-center gap-2"><MapPin className="size-4" aria-hidden />{location}</li>
-            </ul>
         </div>
     );
 }
 
-// C: terminal. Commands and their output, dark in both themes.
-export function ContactTerminal() {
-    const { copied, copy } = useCopy();
-    const prompt = <span className="text-[var(--h-positive)] select-none">~ $ </span>;
-    const link = "underline decoration-[var(--h-line-strong)] underline-offset-4 hover:text-[var(--h-accent)] hover:decoration-[var(--h-accent)]";
+// D: calendar. March 2027 with the start highlighted, next to the email and links.
+export function ContactCalendar() {
+    // March 2027 starts on a Monday and has 31 days.
+    const days = Array.from({ length: 31 }, (_, i) => i + 1);
+    const link = "group flex items-center justify-between gap-3 min-h-12 px-4 rounded-[var(--h-r-control)] hover:bg-[var(--h-inset)] transition-colors text-[15px]";
     return (
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-12 items-center">
+        <div className="h-card rounded-[var(--h-r-panel)] p-6 sm:p-8 md:p-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14 items-center">
             <div>
                 <h2 className="h-h2">Let's talk</h2>
-                <p className="mt-3 max-w-[44ch] text-[17px] leading-relaxed text-[var(--h-soft)]">{contact_blurb}</p>
-                <div className="mt-8 flex flex-wrap gap-3">
+                <p className="mt-3 max-w-[48ch] text-[17px] leading-relaxed text-[var(--h-soft)]">{contact_blurb}</p>
+                <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
                     <a href={`mailto:${social_links.email}`} className="h-btn h-btn-primary"><Mail className="size-4" aria-hidden />Email me</a>
-                    <a href={cv_url} download className="h-btn h-btn-secondary"><FileDown className="size-4" aria-hidden />Download CV</a>
+                    <CopyButton />
                 </div>
+                <ul className="mt-6 grid sm:grid-cols-3 gap-1 -mx-4">
+                    <li><a href={social_links.linkedin} target="_blank" rel="noopener noreferrer" className={link}><span className="inline-flex items-center gap-2.5"><LinkedinIcon className="size-4" aria-hidden />LinkedIn</span><ArrowUpRight className="size-4 text-[var(--h-muted)] group-hover:text-[var(--h-accent)]" aria-hidden /></a></li>
+                    <li><a href={social_links.github} target="_blank" rel="noopener noreferrer" className={link}><span className="inline-flex items-center gap-2.5"><GithubIcon className="size-4" aria-hidden />GitHub</span><ArrowUpRight className="size-4 text-[var(--h-muted)] group-hover:text-[var(--h-accent)]" aria-hidden /></a></li>
+                    <li><a href={cv_url} download className={link}><span className="inline-flex items-center gap-2.5"><FileDown className="size-4" aria-hidden />CV</span><ArrowUpRight className="size-4 text-[var(--h-muted)] group-hover:text-[var(--h-accent)]" aria-hidden /></a></li>
+                </ul>
             </div>
-            <div className="v-force-dark rounded-[16px] bg-[var(--h-canvas)] border border-[var(--h-line-strong)] shadow-[var(--h-shadow-raise)] overflow-hidden text-[var(--h-fg)]">
-                <div className="flex items-center gap-1.5 px-4 h-9 border-b border-[var(--h-line)]">
-                    {["#ff5f57", "#febc2e", "#28c840"].map((c) => <span key={c} aria-hidden className="size-2.5 rounded-full" style={{ background: c }} />)}
-                    <span className="v-mono ml-3 text-[12px] text-[var(--h-muted)]">contact.sh</span>
-                </div>
-                <div className="v-mono p-4 md:p-5 text-[13px] leading-7 overflow-x-auto">
-                    <p>{prompt}whoami</p>
-                    <p className="text-[var(--h-soft)]">daniel, data analyst + analytics engineer</p>
-                    <p className="mt-2">{prompt}cat availability.txt</p>
-                    <p className="text-[var(--h-soft)]">{availability_detail}</p>
-                    <p className="mt-2">{prompt}contact --all</p>
-                    <p className="flex flex-wrap items-center gap-x-3">
-                        <span className="text-[var(--h-muted)]">email&nbsp;&nbsp;&nbsp;</span>
-                        <a href={`mailto:${social_links.email}`} className={`${link} [overflow-wrap:anywhere]`}>{social_links.email}</a>
-                        <button type="button" onClick={copy} aria-label="Copy email address" className="text-[var(--h-muted)] hover:text-[var(--h-fg)] inline-flex items-center gap-1">
-                            {copied ? <Check className="size-3.5" aria-hidden /> : <Copy className="size-3.5" aria-hidden />}<span aria-live="polite">{copied ? "copied" : "copy"}</span>
-                        </button>
-                    </p>
-                    <p><span className="text-[var(--h-muted)]">linkedin </span><a href={social_links.linkedin} target="_blank" rel="noopener noreferrer" className={link}>in/daniel-freire-mendes</a></p>
-                    <p><span className="text-[var(--h-muted)]">github&nbsp;&nbsp; </span><a href={social_links.github} target="_blank" rel="noopener noreferrer" className={link}>danielfmendes</a></p>
-                    <p><span className="text-[var(--h-muted)]">location </span>{location}</p>
-                    <p className="mt-2">{prompt}<span className="v-caret" aria-hidden /></p>
-                </div>
-            </div>
-        </div>
-    );
-}
-
-// D: split. An accent panel with the pitch, and big link rows beside it.
-export function ContactSplit() {
-    const { copied, copy } = useCopy();
-    const rows = [
-        { label: "LinkedIn", sub: "in/daniel-freire-mendes", href: social_links.linkedin, Icon: LinkedinIcon },
-        { label: "GitHub", sub: "danielfmendes", href: social_links.github, Icon: GithubIcon },
-        { label: "CV", sub: "PDF download", href: cv_url, Icon: FileDown, download: true },
-    ];
-    return (
-        <div className="grid gap-3 lg:grid-cols-2">
-            <div className="rounded-[var(--h-r-panel)] bg-[var(--h-accent)] text-[var(--h-on-accent)] p-7 md:p-10 flex flex-col relative isolate overflow-hidden">
-                <div aria-hidden className="absolute -right-16 -bottom-16 size-64 rounded-full border-[28px] border-current opacity-10 -z-10" />
-                <p className="text-[13px] font-medium opacity-80">{availability_detail}</p>
-                <h2 className="mt-3 text-[clamp(2rem,4.5vw,3rem)] leading-[1] font-semibold tracking-[-0.04em]">Let's work<br />together.</h2>
-                <p className="mt-4 max-w-[42ch] text-[16px] leading-relaxed opacity-90">{contact_blurb}</p>
-                <div className="mt-8 lg:mt-auto lg:pt-10 flex flex-wrap items-center gap-3">
-                    <a href={`mailto:${social_links.email}`} className="h-btn bg-[var(--h-on-accent)] text-[var(--h-accent)] hover:opacity-90"><Mail className="size-4" aria-hidden />Email me</a>
-                    <button type="button" onClick={copy} className="h-btn border border-current/30 hover:bg-white/10 min-w-[8.5rem]">
-                        {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
-                        <span aria-live="polite">{copied ? "Copied" : "Copy address"}</span>
-                    </button>
-                </div>
-            </div>
-            <ul className="h-card rounded-[var(--h-r-panel)] divide-y divide-[var(--h-line)] overflow-hidden flex flex-col">
-                {rows.map(({ label, sub, href, Icon, download }) => (
-                    <li key={label} className="flex-1">
-                        <a
-                            href={href}
-                            {...(download ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}
-                            className="group h-full flex items-center gap-4 px-6 md:px-8 py-5 hover:bg-[var(--h-inset)] transition-colors"
+            <figure className="rounded-[var(--h-r-card)] border border-[var(--h-line)] bg-[var(--h-inset)] p-5" aria-label={availability_detail}>
+                <figcaption className="flex items-baseline justify-between">
+                    <span className="text-[15px] font-semibold">March 2027</span>
+                    <span className="text-[12px] text-[var(--h-muted)]">Lisbon or Hamburg</span>
+                </figcaption>
+                <div aria-hidden className="mt-4 grid grid-cols-7 gap-1 text-center">
+                    {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => <span key={i} className="text-[11px] text-[var(--h-muted)] pb-1">{d}</span>)}
+                    {days.map((d) => (
+                        <span
+                            key={d}
+className="tnum grid place-items-center aspect-square rounded-[8px] text-[13px] bg-[var(--h-accent-subtle)] text-[var(--h-fg)]"
                         >
-                            <span aria-hidden className="grid place-items-center size-11 rounded-full bg-[var(--h-inset)] group-hover:bg-[var(--h-surface)]"><Icon className="size-5" /></span>
-                            <span className="flex-1 min-w-0">
-                                <span className="block text-[20px] md:text-[24px] font-semibold tracking-[-0.02em]">{label}</span>
-                                <span className="block text-[13px] text-[var(--h-muted)] truncate">{sub}</span>
-                            </span>
-                            <ArrowUpRight className="size-5 text-[var(--h-muted)] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[var(--h-accent)]" aria-hidden />
-                        </a>
-                    </li>
-                ))}
-                <li className="flex items-center gap-4 px-6 md:px-8 py-5 text-[15px] text-[var(--h-soft)]">
-                    <span aria-hidden className="grid place-items-center size-11 rounded-full bg-[var(--h-inset)]"><MapPin className="size-5" /></span>
-                    {location}
-                </li>
-            </ul>
+                            {d}
+                        </span>
+                    ))}
+                </div>
+                <p className="mt-4 flex items-center gap-2 text-[13px] text-[var(--h-soft)]">
+                    <span aria-hidden className="size-2.5 rounded-full bg-[var(--h-accent)]" />Full-time from March 2027
+                </p>
+            </figure>
         </div>
     );
 }
