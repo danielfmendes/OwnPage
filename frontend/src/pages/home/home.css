@@ -145,8 +145,8 @@
 
 /* Line chart in the featured preview draws itself once on view */
 @media (prefers-reduced-motion: no-preference) {
-  .home .h-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--h-ease); }
-  .home .h-drawn .h-draw { stroke-dashoffset: 0; }
+  .home .h-draw { clip-path: inset(-10% 100% -10% 0); transition: clip-path 1.4s var(--h-ease); }
+  .home .h-drawn .h-draw { clip-path: inset(-10% -2% -10% 0); }
 }
 
 .home .h-tilt { transition: transform var(--h-slow) var(--h-ease), box-shadow var(--h-slow) var(--h-ease), border-color var(--h-dur) var(--h-ease); }

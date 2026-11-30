@@ -64,7 +64,7 @@ export const demo_projects: Project[] = [
         title: "Causality Survey",
         icon: FlaskConicalIcon,
         tag: "University experiment",
-        note: "Real user data · MSc",
+        note: "Real user data",
         desc: "Used in my Master's to learn how real users react to different designs: a cookie-banner experiment (button colour × position × environment), analysed with logistic and mixed models.",
         link: "/causality-survey",
         category: "university",
