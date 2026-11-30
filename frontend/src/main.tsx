@@ -21,6 +21,7 @@ import {
 } from "@/pages/lazy";
 import { CausalitySurvey, FeedbackPulse, HousePrices, MockExams } from "@/features";
 import { FeatureLayout } from "@/app/FeatureLayout";
+import { DocumentTitle } from "@/app/DocumentTitle";
 
 const savedLang = Language.getLanguage();
 if (savedLang && i18n.language !== savedLang) {
@@ -40,6 +41,7 @@ createRoot(document.getElementById('root')!).render(
                 scriptProps={{ type: "application/json" }}
             >
                 <BrowserRouter>
+                    <DocumentTitle />
                     <Suspense fallback={null}>
                     <Routes>
                         <Route element={<FeatureLayout />}>

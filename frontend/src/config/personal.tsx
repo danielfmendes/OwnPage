@@ -17,46 +17,68 @@ export interface Project {
     desc: string;
     link: string;
     icon?: LucideIcon;
-    reload?: boolean;
-    featured?: boolean;
+    // Short fact shown as a chip on the carousel card.
+    note?: string;
     category: ProjectCategory;
     bullets?: string[];
     stack: string[];
 }
 
-export const selected_projects: Project[] = [
+export const featured_project: Project = {
+    title: "Café BI (MSc Thesis)",
+    tag: "MSc thesis",
+    desc: "Guided self-service BI for small cafés, built solo and running in production on a Raspberry Pi behind Cloudflare Tunnel. A Go and PostgreSQL pipeline reconciles 6+ years of point-of-sale data with every source, the dashboard only shows what the data supports, and Python forecasts cut forecast error by more than 25% against a seasonal baseline.",
+    link: "https://cafe.danielfreiremendes.com/demo",
+    category: "data",
+    bullets: [
+        "Reconciles every euro with its source (Go, PostgreSQL)",
+        "Dashboard only shows what the data supports",
+        "Forecasts more than 25% more accurate than a seasonal baseline (Python, XGBoost)",
+    ],
+    stack: ["Go", "PostgreSQL", "Python", "XGBoost", "React"],
+};
+
+// In the order the "Live demos" carousel shows them.
+export const demo_projects: Project[] = [
     {
-        title: "Café BI (MSc Thesis)",
-        tag: "MSc thesis",
-        desc: "Guided self-service BI for small cafés, built solo and running in production on a Raspberry Pi behind Cloudflare Tunnel. A Go and PostgreSQL pipeline reconciles 6+ years of point-of-sale data with every source, the dashboard only shows what the data supports, and Python forecasts cut forecast error by more than 25% against a seasonal baseline.",
-        link: "https://cafe.danielfreiremendes.com/demo",
-        featured: true,
+        title: "Data Warehouse System",
+        icon: WarehouseIcon,
+        tag: "BI & SQL",
+        note: "May 2025 · pre‑Claude Code",
+        desc: "A multi-tenant platform for a bicycle maker, from component stock to sales, with role-based access and financial reporting on Cloudflare D1.",
+        link: "/login",
         category: "data",
-        bullets: [
-            "Reconciles every euro with its source (Go, PostgreSQL)",
-            "Dashboard only shows what the data supports",
-            "Forecasts more than 25% more accurate than a seasonal baseline (Python, XGBoost)",
-        ],
-        stack: ["Go", "PostgreSQL", "Python", "XGBoost", "React"],
+        stack: ["SQL", "D1", "React"],
+    },
+    {
+        title: "Lisbon House Prices (Avalia)",
+        icon: MapIcon,
+        tag: "University hackathon",
+        note: "Built in 8 hours",
+        desc: "2.6 GB of archived listings (about 3M rows), processed with pandas into a dashboard with a parish-level map and 12-month price forecasts.",
+        link: "/lisbon-house-prices",
+        category: "university",
+        stack: ["pandas", "D1", "TypeScript"]
+    },
+    {
+        title: "Causality Survey",
+        icon: FlaskConicalIcon,
+        tag: "University experiment",
+        note: "Real user data · MSc",
+        desc: "A factorial experiment on cookie-banner design (button colour × position × environment) on my own survey platform, analysed with logistic and mixed models.",
+        link: "/causality-survey",
+        category: "university",
+        stack: ["R", "Mixed models", "React"]
     },
     {
         title: "Real-Time Feedback Pulse",
         icon: ActivityIcon,
         tag: "Analytics & AI",
-        desc: "A feedback analytics dashboard: a serverless pipeline (Cloudflare Workers, Workflows, D1) enriches user feedback with Workers AI sentiment and urgency scores and shows trends, a triage queue and topic clusters.",
+        note: "Jan 2026 · pre‑Claude Code",
+        desc: "A serverless pipeline that scores user feedback for sentiment and urgency with Workers AI and shows trends, a triage queue and topic clusters.",
         link: "/feedback-pulse",
-        reload: true,
         category: "data",
         stack: ["Cloudflare Workers", "D1", "Workers AI"]
-    },
-    {
-        title: "Data Warehouse System",
-        icon: WarehouseIcon,
-        tag: "BI & SQL",
-        desc: "A multi-tenant data platform modelling bicycle manufacturing, from component inventory (frames, forks) to final sales, with role-based access control and financial reporting on Cloudflare D1.",
-        link: "/login",
-        category: "data",
-        stack: ["SQL", "D1", "React"],
     },
     {
         title: "AI Streaming Chatbot",
@@ -67,36 +89,12 @@ export const selected_projects: Project[] = [
         category: "engineering",
         stack: ["TypeScript", "Workers AI", "Streaming"],
     },
-];
-
-export const uni_projects: Project[] = [
-    {
-        title: "Lisbon House Prices (Avalia)",
-        icon: MapIcon,
-        tag: "University hackathon",
-        desc: "Hackathon project: ETL of 2.6 GB of archived listings (about 3M rows) with pandas into Cloudflare D1, a TypeScript API and a dashboard with a parish-level map and 12-month price forecasts.",
-        link: "/lisbon-house-prices",
-        reload: true,
-        category: "university",
-        stack: ["pandas", "D1", "TypeScript"]
-    },
-    {
-        title: "Causality Survey",
-        icon: FlaskConicalIcon,
-        tag: "University experiment",
-        desc: "A factorial experiment on cookie-banner design (button colour × position × environment) on a self-built survey platform, analysed with logistic and mixed models.",
-        link: "/causality-survey",
-        reload: true,
-        category: "university",
-        stack: ["R", "Mixed models", "React"]
-    },
     {
         title: "APA Mock Exam",
         icon: GraduationCapIcon,
         tag: "University course",
         desc: "A practice exam for Advanced Topics in Predictive Analytics with MCQs, code questions and challenges. Your history stays in the browser.",
         link: "/apa-quiz",
-        reload: true,
         category: "university",
         stack: ["TypeScript", "React", "Vitest"]
     },

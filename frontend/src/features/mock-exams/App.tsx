@@ -16,7 +16,6 @@ import {
 import { cn } from "@/features/mock-exams/lib/utils"
 import { Button } from "@/features/mock-exams/components/ui/button"
 import { ThemeToggle } from "@/app/ThemeToggle"
-import { HomeLink } from "@/app/HomeLink"
 import { StartScreen } from "@/features/mock-exams/components/start-screen"
 import { ExamView } from "@/features/mock-exams/components/exam-view"
 import { ResultsScreen } from "@/features/mock-exams/components/results-screen"
@@ -130,7 +129,6 @@ export function App() {
                 Start
               </Button>
             )}
-            <HomeLink />
             <ThemeToggle />
           </div>
         </div>

@@ -1,7 +1,7 @@
 import "./home.css";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { selected_projects, uni_projects } from "@/config/personal.tsx";
+import { demo_projects, featured_project } from "@/config/personal.tsx";
 import { SiteNav } from "./SiteNav";
 import { Hero } from "./Hero";
 import { StatStrip } from "./StatStrip";
@@ -12,9 +12,6 @@ import { ExperienceEducation } from "./ExperienceEducation";
 import { Skills } from "./Skills";
 import { Contact } from "./Contact";
 import { SectionHeader } from "./shared";
-
-const featured = selected_projects.find((p) => p.featured) ?? selected_projects[0];
-const others = [...selected_projects.filter((p) => p !== featured), ...uni_projects];
 
 // GlobalLayout already provides <main> and the footer.
 export default function HomePage() {
@@ -36,10 +33,10 @@ export default function HomePage() {
             <section id="work" className="pt-4 md:pt-6 pb-14 md:pb-20">
                 <div className="h-container">
                     <SectionHeader title="Selected work" sub="A thesis in production, and the apps I built along the way." />
-                    <FeaturedProject project={featured} />
+                    <FeaturedProject project={featured_project} />
                 </div>
                 {/* The carousel runs edge to edge and aligns its own header to the container */}
-                <div className="mt-10"><ProjectGrid projects={others} /></div>
+                <div className="mt-10"><ProjectGrid projects={demo_projects} /></div>
                 <div className="h-container mt-12"><AcademicList /></div>
             </section>
 

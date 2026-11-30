@@ -83,7 +83,7 @@ function YearCard({ p }: { p: AcademicProject }) {
         <li className="h-card rounded-[var(--h-r-card)] p-3.5">
             <div className="flex items-center gap-2 min-w-0">
                 <DegreeBadge p={p} />
-                <span className="min-w-0 truncate text-[12px] text-[var(--h-muted)]" title={detail(p)}>{detail(p)}</span>
+                <span className="min-w-0 text-[12px] leading-snug text-[var(--h-muted)]">{detail(p)}</span>
             </div>
             <p className="mt-2 text-[15px] font-semibold leading-snug">{p.title}</p>
             <p className={`mt-1 text-[13.5px] leading-relaxed text-[var(--h-soft)] ${open ? "" : "line-clamp-2"}`}>{p.desc}</p>

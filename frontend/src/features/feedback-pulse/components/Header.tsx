@@ -1,5 +1,4 @@
 import {ThemeToggle} from "@/app/ThemeToggle";
-import {HomeLink} from "@/app/HomeLink";
 import {IngestionPlayground} from "./IngestionPlayground";
 
 export function Header() {
@@ -27,7 +26,6 @@ export function Header() {
 
                 {/* 2. Controls Section */}
                 <div className="flex items-center gap-4">
-                    <HomeLink/>
                     <ThemeToggle/>
 
                     <div className="hidden h-6 w-px bg-zinc-200 dark:bg-zinc-800 md:block"/>
