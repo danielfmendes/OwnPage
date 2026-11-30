@@ -12,6 +12,7 @@ import { ExperienceEducation } from "./ExperienceEducation";
 import { Skills } from "./Skills";
 import { Contact } from "./Contact";
 import { SectionHeader } from "./shared";
+import { LogoPicker } from "./LogoPicker"; // TEMP (logo pick)
 
 const featured = selected_projects.find((p) => p.featured) ?? selected_projects[0];
 const others = [...selected_projects.filter((p) => p !== featured), ...uni_projects];
@@ -57,6 +58,8 @@ export default function HomePage() {
                     <Contact />
                 </div>
             </section>
+
+            <LogoPicker />
         </div>
     );
 }
