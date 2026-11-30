@@ -18,6 +18,8 @@
   --h-line-strong: oklch(0.19 0 0 / 0.16);
   --h-shadow-rest: 0 1px 2px oklch(0% 0 0 / .035);
   --h-shadow-raise: 0 6px 18px oklch(0% 0 0 / .065), 0 1px 3px oklch(0% 0 0 / .035);
+  --h-band: oklch(0.962 0.004 257.5);
+  --h-grid: oklch(0.19 0 0 / 0.07);
   --h-r-tag: 6px; --h-r-control: 10px; --h-r-card: 16px; --h-r-panel: 20px;
   --h-ease: cubic-bezier(.22,1,.36,1); --h-fast: 120ms; --h-dur: 160ms; --h-slow: 240ms;
   font-family: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
@@ -38,13 +40,16 @@
   --h-line: oklch(0.96 0 0 / 0.09);
   --h-line-strong: oklch(0.96 0 0 / 0.18);
   --h-shadow-rest: none; --h-shadow-raise: 0 16px 32px rgb(0 0 0 / 45%);
+  --h-band: oklch(0.185 0.004 257.5);
+  --h-grid: oklch(0.96 0 0 / 0.06);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html:has(.home) { scroll-behavior: smooth; }
 }
 
-.home section[id] { scroll-margin-top: 72px; }
+.home section[id] { scroll-margin-top: 112px; }
+@media (min-width: 768px) { .home section[id] { scroll-margin-top: 72px; } }
 .home .tnum { font-variant-numeric: tabular-nums; }
 .home .live-ring { box-shadow: 0 0 0 3px color-mix(in oklch, currentColor 22%, transparent); }
 .home svg.lucide { stroke-width: 1.5; }
@@ -55,8 +60,10 @@
 .home .h-container { max-width: 1080px; margin-inline: auto; padding-inline: 1.5rem; }
 @media (min-width: 768px) { .home .h-container { padding-inline: 2rem; } }
 
-.home .h-section { border-top: 1px solid var(--h-line); padding-block: 4rem; }
-@media (min-width: 768px) { .home .h-section { padding-block: 6rem; } }
+.home .h-section { padding-block: 3.5rem; }
+@media (min-width: 768px) { .home .h-section { padding-block: 5rem; } }
+/* Sections that sit on the tinted band */
+.home .h-band { background: var(--h-band); border-block: 1px solid var(--h-line); }
 
 /* Shared two-column rows, so Experience, Education and Skills line up on one grid */
 @media (min-width: 768px) { .home .h-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 1.5rem; } }
@@ -112,4 +119,63 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home *, .home *::before, .home *::after { animation: none !important; transition: none !important; }
+}
+
+/* Graph paper behind the hero and the contact card, fading out towards the edges */
+.home .h-graph {
+  background-image:
+    linear-gradient(var(--h-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--h-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+.home .h-graph-fade { mask-image: radial-gradient(ellipse 75% 70% at 70% 40%, #000 30%, transparent 75%); }
+@media (max-width: 1023px) { .home .h-graph-fade { mask-image: radial-gradient(ellipse 90% 60% at 50% 25%, #000 25%, transparent 75%); } }
+
+/* Portrait: round photo on a thick ring, with a dashed orbit carrying two data points */
+.home .h-orbit {
+  position: absolute; inset: -18px; border-radius: 9999px;
+  border: 1px dashed color-mix(in oklch, var(--h-accent) 45%, transparent);
+}
+.home .h-orbit::before, .home .h-orbit::after {
+  content: ""; position: absolute; width: 10px; height: 10px; border-radius: 9999px;
+  background: var(--h-accent); box-shadow: 0 0 0 4px var(--h-canvas);
+}
+.home .h-orbit::before { top: 14%; left: 8%; }
+.home .h-orbit::after { bottom: 6%; right: 22%; width: 7px; height: 7px; background: var(--h-positive); }
+@keyframes home-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .home .h-orbit { animation: home-spin 60s linear infinite; }
+}
+
+/* Timeline rail */
+.home .h-rail { position: relative; }
+.home .h-rail::before {
+  content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 1px; background: var(--h-line-strong);
+}
+.home .h-dot {
+  position: absolute; left: 0; top: 7px; width: 11px; height: 11px; border-radius: 9999px;
+  background: var(--h-canvas); border: 2px solid var(--h-line-strong);
+}
+.home .h-dot[data-current] { border-color: var(--h-accent); background: var(--h-accent); box-shadow: 0 0 0 4px var(--h-accent-subtle); }
+.home .h-band .h-dot:not([data-current]) { background: var(--h-band); }
+
+/* Logos: light and dark variants swap with the theme */
+.home .h-logo-dark { display: none; }
+.dark .home .h-logo-dark { display: block; }
+.dark .home .h-logo-light.has-dark { display: none; }
+
+/* Mobile section links under the nav bar */
+.home .h-subnav { scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.home .h-subnav::-webkit-scrollbar { display: none; }
+
+/* Line chart in the featured preview draws itself once on view */
+@media (prefers-reduced-motion: no-preference) {
+  .home .h-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--h-ease); }
+  .home .h-drawn .h-draw { stroke-dashoffset: 0; }
+}
+
+.home .h-tilt { transition: transform var(--h-slow) var(--h-ease), box-shadow var(--h-slow) var(--h-ease), border-color var(--h-dur) var(--h-ease); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home .h-tilt:hover { transform: translateY(-2px); }
 }

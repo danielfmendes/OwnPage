@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { FileDown } from "lucide-react";
 import { ThemeToggle } from "@/app/ThemeToggle";
 import { cv_url } from "@/config/personal.tsx";
@@ -13,9 +14,23 @@ const LINKS = [
 ] as const;
 
 const IDS = LINKS.map((l) => l.id);
+const NO_IDS: readonly string[] = [];
 
-export function SiteNav() {
-    const active = useActiveSection(IDS);
+function SectionLink({ onHome, id, className, children, current }: {
+    onHome: boolean; id: string; className: string; children: ReactNode; current?: boolean;
+}) {
+    return onHome ? (
+        <a href={`#${id}`} aria-current={current ? "true" : undefined} className={className}>{children}</a>
+    ) : (
+        <Link to={`/#${id}`} className={className}>{children}</Link>
+    );
+}
+
+// "home": in-page anchors with the active section underlined. "page": the same bar on other
+// pages (e.g. /legal), where every link goes back to a section of the home page.
+export function SiteNav({ variant = "home" }: { variant?: "home" | "page" }) {
+    const onHome = variant === "home";
+    const active = useActiveSection(onHome ? IDS : NO_IDS);
     const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
@@ -25,17 +40,21 @@ export function SiteNav() {
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
+    const brandClass = "h-tap whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em] rounded-[var(--h-r-tag)]";
+
     return (
         <header
-            className={`sticky top-0 z-40 h-14 backdrop-blur-md border-b transition-colors duration-[var(--h-dur)] ${
-                scrolled ? "border-[var(--h-line)]" : "border-transparent"
+            className={`sticky top-0 z-40 backdrop-blur-md border-b transition-colors duration-[var(--h-dur)] ${
+                scrolled || !onHome ? "border-[var(--h-line)]" : "border-transparent"
             }`}
-            style={{ background: "color-mix(in oklch, var(--h-canvas) 80%, transparent)" }}
+            style={{ background: "color-mix(in oklch, var(--h-canvas) 82%, transparent)" }}
         >
-            <div className="h-container h-full flex items-center justify-between gap-3 md:gap-6">
-                <a href="#top" className="h-tap whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em] rounded-[var(--h-r-tag)]">
-                    Daniel Freire Mendes
-                </a>
+            <div className="h-container h-14 flex items-center justify-between gap-3 md:gap-6">
+                {onHome ? (
+                    <a href="#top" className={brandClass}>Daniel Freire Mendes</a>
+                ) : (
+                    <Link to="/" className={brandClass}>Daniel Freire Mendes</Link>
+                )}
 
                 <nav aria-label="Sections" className="hidden md:block">
                     <ul className="flex items-center gap-1">
@@ -43,9 +62,10 @@ export function SiteNav() {
                             const isActive = active === link.id;
                             return (
                                 <li key={link.id}>
-                                    <a
-                                        href={`#${link.id}`}
-                                        aria-current={isActive ? "true" : undefined}
+                                    <SectionLink
+                                        onHome={onHome}
+                                        id={link.id}
+                                        current={isActive}
                                         className={`relative inline-flex h-9 items-center px-3 text-[14px] rounded-[var(--h-r-tag)] transition-colors duration-[var(--h-dur)] hover:text-[var(--h-fg)] ${
                                             isActive ? "text-[var(--h-fg)]" : "text-[var(--h-muted)]"
                                         }`}
@@ -57,7 +77,7 @@ export function SiteNav() {
                                                 isActive ? "scale-x-100" : "scale-x-0"
                                             }`}
                                         />
-                                    </a>
+                                    </SectionLink>
                                 </li>
                             );
                         })}
@@ -72,6 +92,31 @@ export function SiteNav() {
                     <ThemeToggle className="h-theme size-10 text-[var(--h-soft)] hover:text-[var(--h-fg)] hover:bg-[var(--h-inset)] rounded-[var(--h-r-control)]" />
                 </div>
             </div>
+
+            {/* Phones: the section links scroll sideways under the bar */}
+            <nav aria-label="Sections" className="md:hidden h-subnav overflow-x-auto">
+                <ul className="h-container flex gap-1 pb-2 w-max">
+                    {LINKS.map((link) => {
+                        const isActive = active === link.id;
+                        return (
+                            <li key={link.id}>
+                                <SectionLink
+                                    onHome={onHome}
+                                    id={link.id}
+                                    current={isActive}
+                                    className={`inline-flex items-center h-9 px-3.5 rounded-full text-[13px] transition-colors duration-[var(--h-dur)] ${
+                                        isActive
+                                            ? "bg-[var(--h-fg)] text-[var(--h-canvas)]"
+                                            : "text-[var(--h-soft)] bg-[var(--h-inset)]"
+                                    }`}
+                                >
+                                    {link.label}
+                                </SectionLink>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </nav>
         </header>
     );
 }

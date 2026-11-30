@@ -17,7 +17,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
     return (
         <div>
             <div className="flex flex-wrap items-center justify-between gap-4">
-                <h3 className="text-[1.125rem] font-semibold">More projects</h3>
+                <h3 className="text-[1.125rem] font-semibold">Live demos</h3>
                 <div
                     role="group"
                     aria-label="Filter projects"
@@ -80,8 +80,9 @@ function ProjectCard({ project }: { project: Project }) {
     );
 
     const className =
-        "group h-card w-full rounded-[var(--h-r-card)] p-5 flex flex-col gap-3 " +
-        "transition-[box-shadow,border-color] duration-[var(--h-dur)] ease-[var(--h-ease)] " +
+        "group h-card h-tilt relative overflow-hidden w-full rounded-[var(--h-r-card)] p-5 flex flex-col gap-3 " +
+        "before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-[var(--h-accent)] before:origin-left before:scale-x-0 " +
+        "before:transition-transform before:duration-[var(--h-slow)] hover:before:scale-x-100 " +
         "hover:shadow-[var(--h-shadow-raise)] hover:border-[var(--h-line-strong)]";
 
     if (isExternal) {

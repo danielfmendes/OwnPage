@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import type { Project } from "@/config/personal.tsx";
 
@@ -50,12 +51,27 @@ export function FeaturedProject({ project }: { project: Project }) {
 
 // Neutral stand-in for the app screenshot: an abstract dashboard without figures or names.
 function DashboardPlaceholder() {
+    const ref = useRef<HTMLDivElement>(null);
+    const [drawn, setDrawn] = useState(false);
+
+    // Draw the forecast line once, the first time the preview scrolls into view.
+    useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        const io = new IntersectionObserver(([e]) => {
+            if (e.isIntersecting) { setDrawn(true); io.disconnect(); }
+        }, { threshold: 0.4 });
+        io.observe(el);
+        return () => io.disconnect();
+    }, []);
+
     const block = "rounded-[8px] bg-[var(--h-surface)] ring-1 ring-[var(--h-line)]";
     return (
         <div
+            ref={ref}
             role="img"
             aria-label="Café BI dashboard preview (screenshot coming soon)"
-            className="w-full aspect-[16/10] rounded-[12px] bg-[var(--h-canvas)] ring-1 ring-[var(--h-line)] shadow-[var(--h-shadow-rest)] p-3 md:p-4 flex gap-3"
+            className={`${drawn ? "h-drawn" : ""} w-full aspect-[16/10] rounded-[12px] bg-[var(--h-canvas)] ring-1 ring-[var(--h-line)] shadow-[var(--h-shadow-rest)] p-3 md:p-4 flex gap-3`}
         >
             <div className="hidden sm:flex w-[18%] flex-col gap-2 pt-1">
                 <div className="h-2 w-3/4 rounded-full bg-[var(--h-line-strong)]" />
@@ -76,6 +92,8 @@ function DashboardPlaceholder() {
                     <div className="h-1.5 w-1/4 rounded-full bg-[var(--h-line-strong)]" />
                     <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="mt-2 flex-1 w-full" aria-hidden>
                         <polyline
+                            className="h-draw"
+                            pathLength={1}
                             fill="none"
                             stroke="var(--h-accent)"
                             strokeWidth="1.5"

@@ -4,20 +4,21 @@ import { availability, cv_url, pitch, role, social_links } from "@/config/person
 
 const portraitSet = (ext: "avif" | "webp") =>
     `/img/portrait/portrait-400.${ext} 400w, /img/portrait/portrait-800.${ext} 800w`;
-const portraitSizes = "(min-width: 768px) 280px, 200px";
+const portraitSizes = "(min-width: 768px) 300px, 208px";
 
 export function Hero() {
     return (
-        <section id="top" className="h-container pt-12 md:pt-24 pb-14 md:pb-20">
-            <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[1fr_auto] lg:gap-12 lg:items-center">
+        <section id="top" className="relative isolate overflow-hidden">
+            <div aria-hidden className="h-graph h-graph-fade absolute inset-0 -z-10" />
+            <div className="h-container pt-14 md:pt-24 pb-12 md:pb-16 flex flex-col gap-12 lg:grid lg:grid-cols-[1fr_auto] lg:gap-16 lg:items-center">
                 <div className="rise order-2 lg:order-1">
                     <p className="inline-flex items-center gap-2 rounded-[14px] border border-[var(--h-line-strong)] bg-[var(--h-surface)] px-3 min-h-7 py-1 text-[13px] leading-snug text-[var(--h-soft)] text-balance">
                         <span aria-hidden className="shrink-0 size-2 rounded-full bg-[var(--h-positive)] text-[var(--h-positive)] live-ring" />
                         {availability}
                     </p>
 
-                    <h1 className="mt-6 text-[clamp(2.5rem,5vw,4rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-balance">
-                        Daniel Freire Mendes
+                    <h1 className="mt-6 text-[clamp(2.75rem,6.4vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.045em]">
+                        Daniel<br />Freire Mendes
                     </h1>
                     <p className="mt-3 text-[20px] leading-snug text-[var(--h-soft)]">{role}</p>
                     <p className="mt-5 max-w-[54ch] text-[17px] leading-relaxed text-[var(--h-soft)] text-pretty">{pitch}</p>
@@ -56,7 +57,8 @@ export function Hero() {
                     </div>
                 </div>
 
-                <div className="order-1 lg:order-2">
+                <div className="order-1 lg:order-2 relative self-center lg:mr-4 m-[18px]">
+                    <span aria-hidden className="h-orbit" />
                     <picture>
                         <source type="image/avif" srcSet={portraitSet("avif")} sizes={portraitSizes} />
                         <source type="image/webp" srcSet={portraitSet("webp")} sizes={portraitSizes} />
@@ -67,7 +69,7 @@ export function Hero() {
                             alt="Portrait of Daniel Freire Mendes"
                             fetchPriority="high"
                             decoding="async"
-                            className="w-[200px] md:w-[280px] h-auto aspect-[4/5] object-cover rounded-[var(--h-r-panel)] bg-[var(--h-inset)] ring-1 ring-[var(--h-line)]"
+                            className="relative block size-[208px] md:size-[300px] object-cover object-[50%_22%] rounded-full bg-[var(--h-inset)] border-[6px] md:border-8 border-[var(--h-surface)] shadow-[var(--h-shadow-raise)]"
                         />
                     </picture>
                 </div>

@@ -23,7 +23,7 @@ export interface Project {
 export const selected_projects: Project[] = [
     {
         title: "Café BI (MSc Thesis)",
-        tag: "Thesis · Analytics",
+        tag: "MSc thesis",
         desc: "Guided self-service BI for small cafés. An auditable Go/PostgreSQL pipeline reconciles point-of-sale data with every source, the dashboard only shows what the data supports, and Python models forecast demand, validated with rolling-origin backtests. Runs on a Raspberry Pi behind Cloudflare Tunnel.",
         link: "https://cafe.danielfreiremendes.com",
         featured: true,
@@ -37,7 +37,7 @@ export const selected_projects: Project[] = [
     },
     {
         title: "Real-Time Feedback Pulse",
-        tag: "Analytics · AI",
+        tag: "Analytics & AI",
         desc: "A feedback analytics dashboard: a serverless pipeline (Cloudflare Workers, Workflows, D1) enriches user feedback with Workers AI sentiment and urgency scores and shows trends, a triage queue and topic clusters.",
         link: "/feedback-pulse",
         reload: true,
@@ -46,7 +46,7 @@ export const selected_projects: Project[] = [
     },
     {
         title: "Data Warehouse System",
-        tag: "BI · SQL",
+        tag: "BI & SQL",
         desc: "A multi-tenant data platform modelling bicycle manufacturing, from component inventory (frames, forks) to final sales, with role-based access control and financial reporting on Cloudflare D1.",
         link: "/login",
         category: "data",
@@ -54,7 +54,7 @@ export const selected_projects: Project[] = [
     },
     {
         title: "AI Streaming Chatbot",
-        tag: "AI · LLM",
+        tag: "AI chat",
         desc: "A conversational interface that streams responses from Llama 3.1 running on Cloudflare Workers AI at the edge.",
         link: "/chat",
         category: "engineering",
@@ -65,7 +65,7 @@ export const selected_projects: Project[] = [
 export const uni_projects: Project[] = [
     {
         title: "Lisbon House Prices (Avalia)",
-        tag: "Uni · Big Data",
+        tag: "University hackathon",
         desc: "Hackathon project: ETL of 2.6 GB of archived listings (about 3M rows) with pandas into Cloudflare D1, a TypeScript API and a dashboard with a parish-level map and 12-month price forecasts.",
         link: "/lisbon-house-prices",
         reload: true,
@@ -74,7 +74,7 @@ export const uni_projects: Project[] = [
     },
     {
         title: "Causality Survey",
-        tag: "Uni · Experiment",
+        tag: "University experiment",
         desc: "A factorial experiment on cookie-banner design (button colour × position × environment) on a self-built survey platform, analysed with logistic and mixed models.",
         link: "/causality-survey",
         reload: true,
@@ -83,7 +83,7 @@ export const uni_projects: Project[] = [
     },
     {
         title: "APA Mock Exam",
-        tag: "Uni · Quiz",
+        tag: "University course",
         desc: "A practice exam for Advanced Topics in Predictive Analytics with MCQs, code questions and challenges; history is kept in the browser.",
         link: "/apa-quiz",
         reload: true,
@@ -92,7 +92,67 @@ export const uni_projects: Project[] = [
     },
 ];
 
-export const education = [
+export interface AcademicProject {
+    title: string;
+    context: string;
+    year: string;
+    desc: string;
+    stack: string[];
+}
+
+// Course, thesis and team projects without a live demo.
+export const academic_projects: AcademicProject[] = [
+    {
+        title: "Investment campaign targeting",
+        context: "MSc team project, Predictive Analytics",
+        year: "2026",
+        desc: "A two-stage model (chance to invest, then amount) ranks about 7,700 leads by expected profit for a budget of 1,200 sales calls, with calibrated probabilities, F2-tuned thresholds and weekly retraining with drift checks.",
+        stack: ["Python", "scikit-learn", "XGBoost"],
+    },
+    {
+        title: "Autonomous LLM research agent",
+        context: "MSc, Kaggle BirdCLEF 2026, team of 4",
+        year: "2026",
+        desc: "Benchmarked 6 local LLMs across 4 agent designs on GCP (about 30 hours of runs). An audit showed the agents silently reused template code, which we fixed with AST-level checks.",
+        stack: ["Python", "GCP", "LLMs"],
+    },
+    {
+        title: "Database performance benchmarking",
+        context: "BSc thesis, HAW Hamburg",
+        year: "2025",
+        desc: "An automated benchmark platform: sysbench and Lua workloads test MySQL and PostgreSQL (B-tree vs hash indexes, partitioning, join types, replication, views, data types), run in GitHub Actions and plotted with Python.",
+        stack: ["SQL", "Lua", "GitHub Actions", "Python"],
+    },
+    {
+        title: "Farm simulator",
+        context: "BSc team project, 5 people",
+        year: "2023",
+        desc: "A crop-growth simulation built from Meteostat weather data and FAO crop requirements, where a reinforcement-learning agent learns what to plant and when.",
+        stack: ["Python", "Reinforcement learning"],
+    },
+    {
+        title: "BudgetBuddy",
+        context: "BSc software engineering project",
+        year: "2023",
+        desc: "A budgeting app with a React web frontend, a REST backend and a SwiftUI iOS client.",
+        stack: ["React", "Swift", "REST"],
+    },
+];
+
+export interface TimelineItem {
+    title: string;
+    institution?: string;
+    company?: string;
+    description: string[];
+    period: string;
+    image: string;
+    // Wordmarks get a light-on-dark variant (`<name>-dark.webp`); colour marks keep one file.
+    darkImage?: string;
+    // Stacked logos with small type need more height to stay readable.
+    logoHeight?: "tall";
+}
+
+export const education: TimelineItem[] = [
     {
         title: "Master of Science in Business Analytics",
         institution: "Católica Lisbon School of Business & Economics",
@@ -103,6 +163,7 @@ export const education = [
         ],
         period: "09/2025 - 02/2027",
         image: "/logo/education/catolica.webp",
+        darkImage: "/logo/education/catolica-dark.webp",
     },
     {
         title: "Bachelor of Science in Business Informatics",
@@ -113,6 +174,7 @@ export const education = [
         ],
         period: "09/2021 - 03/2025",
         image: "/logo/education/haw.webp",
+        darkImage: "/logo/education/haw-dark.webp",
     },
     {
         title: "German Abitur",
@@ -123,23 +185,26 @@ export const education = [
         ],
         period: "09/2013 - 06/2021",
         image: "/logo/education/emil-von-behring.webp",
+        darkImage: "/logo/education/emil-von-behring-dark.webp",
+        logoHeight: "tall",
     },
 ];
 
-export const experience = [
+export const experience: TimelineItem[] = [
     {
         title: "Software Development Intern",
-        company: "softAIs GmbH · Hamburg / Remote",
+        company: "softAIs GmbH, Hamburg / Remote",
         description: [
             "Built web applications for internal and client use with React, improving usability and visual consistency",
             "Wrote automated frontend test suites (CRUD flows, table validation) and integrated them into the CI/CD pipeline"
         ],
         period: "05/2025 - 08/2025",
         image: "/logo/experience/softais.webp",
+        logoHeight: "tall",
     },
     {
         title: "Working Student, Software Development & Data Science",
-        company: "Otto Group data.works GmbH · Hamburg",
+        company: "Otto Group data.works GmbH, Hamburg",
         description: [
             "Analysed production databases with SQL (views, materialised views, indexes, window functions, triggers), finding and fixing critical errors to improve data accuracy",
             "Developed features for a multi-cloud security platform (GitHub, AWS, GCP, Azure) in Vue 3 / TypeScript, including the migration from Vuetify 2 to 3",
@@ -147,6 +212,7 @@ export const experience = [
         ],
         period: "01/2024 - 12/2024",
         image: "/logo/experience/data_works.webp",
+        darkImage: "/logo/experience/data_works-dark.webp",
     },
 ];
 
@@ -181,17 +247,17 @@ export const languages = [
     { name: "Portuguese", level: "A2–B1" },
 ];
 
-export const availability = "Open to full-time roles from March 2027 · Lisbon / Hamburg";
+export const availability = "Open to full-time roles from March 2027 in Lisbon or Hamburg";
 
-export const role = "Data Analyst · Analytics Engineer";
+export const role = "Data Analyst and Analytics Engineer";
 
 export const pitch = "I turn messy operational data into trustworthy dashboards and forecasts, and build the software around them. MSc Business Analytics at Católica Lisbon, top of the programme.";
 
-export const stats = [
-    { value: "18.63 / 20", label: "MSc GPA · top of programme" },
+export const stats: { value: string; label: string; href?: string }[] = [
+    { value: "18.63 / 20", label: "MSc GPA, top of programme" },
     { value: "Dean's List", label: "Católica Lisbon, 2026" },
-    { value: "16 months", label: "industry experience (Otto Group, softAIs)" },
-    { value: "6+ years", label: "of real sales data in my thesis" },
+    { value: "12 projects", label: "built across BSc, MSc and work" },
+    { value: "7 live demos", label: "you can click through on this page", href: "#work" },
 ];
 
 export const contact_blurb = "I'm looking for full-time roles in data analytics or analytics engineering from March 2027, in Lisbon or Hamburg.";

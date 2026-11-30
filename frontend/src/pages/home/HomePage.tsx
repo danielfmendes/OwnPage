@@ -1,4 +1,6 @@
 import "./home.css";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { education, experience, selected_projects, uni_projects } from "@/config/personal.tsx";
 import { SiteNav } from "./SiteNav";
 import { Hero } from "./Hero";
@@ -8,6 +10,7 @@ import { ProjectGrid } from "./ProjectGrid";
 import { Timeline } from "./Timeline";
 import { Skills } from "./Skills";
 import { Contact } from "./Contact";
+import { AcademicList } from "./AcademicList";
 
 const featured = selected_projects.find((p) => p.featured) ?? selected_projects[0];
 const others = [...selected_projects.filter((p) => p !== featured), ...uni_projects];
@@ -23,6 +26,15 @@ function SectionHeader({ title, sub }: { title: string; sub?: string }) {
 
 // GlobalLayout already provides <main> and the footer.
 export default function HomePage() {
+    const { hash } = useLocation();
+
+    // Arriving from another page via /#section: jump there once the page has rendered.
+    useEffect(() => {
+        if (!hash) return;
+        const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+        el?.scrollIntoView({ behavior: "instant" as ScrollBehavior, block: "start" });
+    }, [hash]);
+
     return (
         <div className="home min-h-screen">
             <SiteNav />
@@ -36,22 +48,25 @@ export default function HomePage() {
                     <div className="mt-12 md:mt-16">
                         <ProjectGrid projects={others} />
                     </div>
+                    <div className="mt-14 md:mt-20">
+                        <AcademicList />
+                    </div>
                 </div>
             </section>
 
-            <section id="experience" className="h-section">
-                <div className="h-container">
-                    <SectionHeader title="Experience" />
-                    <Timeline items={experience} />
+            {/* Experience and education share one tinted band, side by side on wide screens */}
+            <div className="h-band">
+                <div className="h-container h-section grid gap-14 lg:grid-cols-2 lg:gap-16">
+                    <section id="experience">
+                        <SectionHeader title="Experience" />
+                        <Timeline items={experience} />
+                    </section>
+                    <section id="education">
+                        <SectionHeader title="Education" />
+                        <Timeline items={education} />
+                    </section>
                 </div>
-            </section>
-
-            <section id="education" className="h-section">
-                <div className="h-container">
-                    <SectionHeader title="Education" />
-                    <Timeline items={education} />
-                </div>
-            </section>
+            </div>
 
             <section id="skills" className="h-section">
                 <div className="h-container">
@@ -60,7 +75,7 @@ export default function HomePage() {
                 </div>
             </section>
 
-            <section id="contact" className="h-section">
+            <section id="contact" className="pb-14 md:pb-20">
                 <div className="h-container">
                     <Contact />
                 </div>

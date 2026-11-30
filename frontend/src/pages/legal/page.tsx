@@ -2,13 +2,15 @@ import type { ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import ContentLayout from "@/components/layout/ContentLayout";
 import { social_links } from "@/config/personal.tsx";
+import { SiteNav } from "@/pages/home/SiteNav";
+import "@/pages/home/home.css";
 
 const LAST_UPDATED = "30 November 2026";
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
     return (
-        <section className="space-y-2">
-            <h2 className="text-base font-semibold text-foreground">{title}</h2>
+        <section className="grid gap-2 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 py-6 first:pt-0">
+            <h2 className="text-[15px] leading-6 font-semibold text-[var(--h-fg,var(--foreground))]">{title}</h2>
             <div className="space-y-2">{children}</div>
         </section>
     );
@@ -18,17 +20,19 @@ export default function LegalPage() {
     const location = useLocation();
     const isFromDwh = location.state?.fromDwh;
     const mail = (
-        <a href={`mailto:${social_links.email}`} className="text-foreground underline underline-offset-4">
+        <a href={`mailto:${social_links.email}`} className="text-[var(--h-accent,var(--foreground))] underline underline-offset-4 [overflow-wrap:anywhere]">
             {social_links.email}
         </a>
     );
 
     const content = (
-        <div className="mx-auto max-w-2xl px-6 py-12 md:py-16">
-            <h1 className="text-3xl font-bold tracking-tight text-foreground">Legal notice &amp; privacy</h1>
-            <p className="mt-2 text-sm text-muted-foreground">Last updated: {LAST_UPDATED}</p>
+        <div className="mx-auto max-w-[1080px] px-6 md:px-8 py-12 md:py-20">
+            <h1 className="text-[clamp(2rem,4vw,2.75rem)] leading-tight font-semibold tracking-[-0.03em] text-[var(--h-fg,var(--foreground))]">
+                Legal notice &amp; privacy
+            </h1>
+            <p className="mt-2 text-sm text-[var(--h-muted,var(--muted-foreground))]">Last updated: {LAST_UPDATED}</p>
 
-            <div className="mt-10 space-y-8 text-sm leading-relaxed text-muted-foreground">
+            <div className="mt-10 md:mt-14 divide-y divide-[var(--h-line,var(--border))] text-[15px] leading-relaxed text-[var(--h-soft,var(--muted-foreground))] [&_p]:max-w-[68ch]">
                 <Block title="Who runs this site">
                     <p>
                         This is the personal, non-commercial portfolio of Daniel Freire Mendes. It shows my CV and
@@ -82,5 +86,11 @@ export default function LegalPage() {
         </div>
     );
 
-    return isFromDwh ? <ContentLayout>{content}</ContentLayout> : content;
+    if (isFromDwh) return <ContentLayout>{content}</ContentLayout>;
+    return (
+        <div className="home min-h-screen">
+            <SiteNav variant="page" />
+            {content}
+        </div>
+    );
 }
