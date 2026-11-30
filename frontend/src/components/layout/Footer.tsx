@@ -18,7 +18,7 @@ export function Footer() {
     return (
         <footer className="border-t bg-background">
             <div
-                className="max-w-7xl mx-auto px-6 py-4 md:py-0 md:h-14 flex flex-col md:flex-row items-center justify-between text-[10px] sm:text-xs text-muted-foreground gap-4 md:gap-0">
+                className={`${isHomePage ? "max-w-[1080px] md:px-8" : "max-w-7xl"} mx-auto px-6 py-4 md:py-0 md:h-14 flex flex-col md:flex-row items-center justify-between text-[10px] sm:text-xs text-muted-foreground gap-4 md:gap-0`}>
 
                 <div className="flex items-center gap-2">
                     {isHomePage ? (

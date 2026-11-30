@@ -12,7 +12,7 @@ OpenAPI.CREDENTIALS = "include";
 import { ThemeProvider } from "next-themes";
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { SessionProvider } from "@/context/SessionProvider";
-import Home from "@/pages/page";
+import Home from "@/pages/home/HomePage";
 import LoginCard from "@/pages/dwh/login/page";
 import DWHLayout from "@/pages/dwh/layout";
 import RegisterCard from "@/pages/dwh/register/page";

@@ -6,55 +6,89 @@ export const social_links = {
     email: "freiremendesdaniel2002@gmail.com"
 };
 
-export const selected_projects = [
+export type ProjectCategory = "data" | "engineering" | "university";
+
+export interface Project {
+    title: string;
+    tag: string;
+    desc: string;
+    link: string;
+    reload?: boolean;
+    featured?: boolean;
+    category: ProjectCategory;
+    bullets?: string[];
+    stack: string[];
+}
+
+export const selected_projects: Project[] = [
     {
         title: "Café BI (MSc Thesis)",
         tag: "Thesis · Analytics",
         desc: "Guided self-service BI for small cafés. An auditable Go/PostgreSQL pipeline reconciles point-of-sale data with every source, the dashboard only shows what the data supports, and Python models forecast demand, validated with rolling-origin backtests. Runs on a Raspberry Pi behind Cloudflare Tunnel.",
-        link: "https://cafe.danielfreiremendes.com"
+        link: "https://cafe.danielfreiremendes.com",
+        featured: true,
+        category: "data",
+        bullets: [
+            "Reconciles every euro with its source (Go, PostgreSQL)",
+            "Dashboard only shows what the data supports",
+            "Demand forecasts with leakage-safe backtests (Python, XGBoost)",
+        ],
+        stack: ["Go", "PostgreSQL", "Python", "XGBoost", "React"],
     },
     {
         title: "Real-Time Feedback Pulse",
         tag: "Analytics · AI",
         desc: "A feedback analytics dashboard: a serverless pipeline (Cloudflare Workers, Workflows, D1) enriches user feedback with Workers AI sentiment and urgency scores and shows trends, a triage queue and topic clusters.",
         link: "/feedback-pulse",
-        reload: true
+        reload: true,
+        category: "data",
+        stack: ["Cloudflare Workers", "D1", "Workers AI"]
     },
     {
         title: "Data Warehouse System",
         tag: "BI · SQL",
         desc: "A multi-tenant data platform modelling bicycle manufacturing, from component inventory (frames, forks) to final sales, with role-based access control and financial reporting on Cloudflare D1.",
-        link: "/login"
+        link: "/login",
+        category: "data",
+        stack: ["SQL", "D1", "React"],
     },
     {
         title: "AI Streaming Chatbot",
         tag: "AI · LLM",
         desc: "A conversational interface that streams responses from Llama 3.1 running on Cloudflare Workers AI at the edge.",
-        link: "/chat"
+        link: "/chat",
+        category: "engineering",
+        stack: ["TypeScript", "Workers AI", "Streaming"],
     },
 ];
 
-export const uni_projects = [
+export const uni_projects: Project[] = [
     {
         title: "Lisbon House Prices (Avalia)",
         tag: "Uni · Big Data",
         desc: "Hackathon project: ETL of 2.6 GB of archived listings (about 3M rows) with pandas into Cloudflare D1, a TypeScript API and a dashboard with a parish-level map and 12-month price forecasts.",
         link: "/lisbon-house-prices",
-        reload: true
+        reload: true,
+        category: "university",
+        stack: ["pandas", "D1", "TypeScript"]
     },
     {
         title: "Causality Survey",
         tag: "Uni · Experiment",
         desc: "A factorial experiment on cookie-banner design (button colour × position × environment) on a self-built survey platform, analysed with logistic and mixed models.",
         link: "/causality-survey",
-        reload: true
+        reload: true,
+        category: "university",
+        stack: ["R", "Mixed models", "React"]
     },
     {
         title: "APA Mock Exam",
         tag: "Uni · Quiz",
         desc: "A practice exam for Advanced Topics in Predictive Analytics with MCQs, code questions and challenges; history is kept in the browser.",
         link: "/apa-quiz",
-        reload: true
+        reload: true,
+        category: "university",
+        stack: ["TypeScript", "React", "Vitest"]
     },
 ];
 
@@ -148,3 +182,20 @@ export const languages = [
 ];
 
 export const availability = "Open to full-time roles from March 2027 · Lisbon / Hamburg";
+
+export const role = "Data Analyst · Analytics Engineer";
+
+export const pitch = "I turn messy operational data into trustworthy dashboards and forecasts, and build the software around them. MSc Business Analytics at Católica Lisbon, top of the programme.";
+
+export const stats = [
+    { value: "18.63 / 20", label: "MSc GPA · top of programme" },
+    { value: "Dean's List", label: "Católica Lisbon, 2026" },
+    { value: "16 months", label: "industry experience (Otto Group, softAIs)" },
+    { value: "6+ years", label: "of real sales data in my thesis" },
+];
+
+export const contact_blurb = "I'm looking for full-time roles in data analytics or analytics engineering from March 2027, in Lisbon or Hamburg.";
+
+export const location = "Lisbon, Portugal";
+
+export const cv_url = "/cv/Daniel_Freire_Mendes_CV.pdf";
