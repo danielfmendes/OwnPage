@@ -48,15 +48,20 @@ export function FeaturedProject({ project }: { project: Project }) {
                         <ul className="flex flex-wrap gap-1.5" aria-label="Stack">
                             {project.stack.map((s) => <li key={s} className="h-chip">{s}</li>)}
                         </ul>
-                        <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="h-tap group inline-flex items-center gap-1 text-[15px] font-medium text-[var(--h-accent)] rounded-[var(--h-r-tag)] hover:underline underline-offset-4"
-                        >
-                            Live demo
-                            <ArrowUpRight className="size-4 transition-transform duration-[var(--h-dur)] ease-[var(--h-ease)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
-                        </a>
+                        {/* The link opens the demo café at once: no account, made-up data, nothing is saved. */}
+                        <div className="flex flex-col items-start sm:items-end gap-0.5">
+                            <a
+                                href={project.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-describedby="cafe-demo-note"
+                                className="h-tap group inline-flex items-center gap-1 text-[15px] font-medium text-[var(--h-accent)] rounded-[var(--h-r-tag)] hover:underline underline-offset-4"
+                            >
+                                Live demo
+                                <ArrowUpRight className="size-4 transition-transform duration-[var(--h-dur)] ease-[var(--h-ease)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                            </a>
+                            <span id="cafe-demo-note" className="text-[12.5px] text-[var(--h-muted)]">No sign-up · made-up data</span>
+                        </div>
                     </div>
                 </div>
 
