@@ -1,4 +1,4 @@
-import { CalendarCheck, FileDown, Mail } from "lucide-react";
+import { CalendarCheck, FileText, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "lucide-legacy";
 import { availability_detail, availability_label, cv_url, pitch, role, social_links } from "@/config/personal.tsx";
 import { Portrait } from "./shared";
@@ -21,8 +21,9 @@ export function Hero() {
                         <a href={`mailto:${social_links.email}`} className="h-btn h-btn-primary">
                             <Mail className="size-4" aria-hidden />Email me
                         </a>
-                        <a href={cv_url} download className="h-btn h-btn-secondary">
-                            <FileDown className="size-4" aria-hidden />Download CV
+                        {/* Opens the PDF in a new tab; the browser's viewer offers the download */}
+                        <a href={cv_url} target="_blank" rel="noopener noreferrer" aria-label="View CV (PDF, opens in a new tab)" className="h-btn h-btn-secondary">
+                            <FileText className="size-4" aria-hidden />View CV
                         </a>
                         {/* Grouped so the two icon buttons never wrap apart */}
                         <div className="flex gap-3">

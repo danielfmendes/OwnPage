@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { FileDown } from "lucide-react";
+import { FileText } from "lucide-react";
 import { ThemeToggle } from "@/app/ThemeToggle";
 import { cv_url } from "@/config/personal.tsx";
 import { TOP, useActiveSection } from "./useActiveSection";
@@ -95,8 +95,8 @@ export function SiteNav({ variant = "home" }: { variant?: "home" | "page" }) {
                     </nav>
 
                     <div className="flex items-center gap-1.5">
-                        <a href={cv_url} download className="h-btn h-btn-secondary h-btn-sm">
-                            <FileDown className="size-4" aria-hidden />
+                        <a href={cv_url} target="_blank" rel="noopener noreferrer" aria-label="View CV (PDF, opens in a new tab)" className="h-btn h-btn-secondary h-btn-sm">
+                            <FileText className="size-4" aria-hidden />
                             CV
                         </a>
                         <ThemeToggle className="h-theme size-10 text-[var(--h-soft)] hover:text-[var(--h-fg)] hover:bg-[var(--h-inset)] rounded-[var(--h-r-control)]" />
