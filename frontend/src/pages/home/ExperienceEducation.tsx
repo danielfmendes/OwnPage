@@ -25,7 +25,6 @@ const SHORT: Record<string, [string, string]> = {
 };
 
 const org = (i: TimelineItem) => i.company ?? i.institution ?? "";
-const kindColor = (k: Kind) => (k === "work" ? "var(--h-accent)" : "var(--h-positive)");
 const years = (period: string) => {
     const [a, b] = Object.values(formatPeriod(period)).map((d) => d.split("/")[1]);
     return a === b ? a : `${a} - ${b}`;
@@ -44,7 +43,7 @@ function Bullets({ items }: { items: string[] }) {
 function KindTag({ kind }: { kind: Kind }) {
     const Icon = kind === "work" ? Briefcase : GraduationCap;
     return (
-        <span className="inline-flex items-center gap-1.5 text-[12px] font-medium" style={{ color: kindColor(kind) }}>
+        <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--h-muted)]">
             <Icon className="size-3.5" aria-hidden /> {kind === "work" ? "Work" : "Education"}
         </span>
     );
@@ -123,7 +122,7 @@ function RichTabs() {
                     <div key={label} className={gi > 0 ? "pl-8 border-l border-[var(--h-line-strong)]" : ""}>
                         <p className="mb-2"><KindTag kind={label === "Work" ? "work" : "edu"} /></p>
                         <div className="flex gap-2">
-                            {entries.map(({ item, kind }) => {
+                            {entries.map(({ item }) => {
                                 const on = item.title === sel;
                                 return (
                                     <button
@@ -134,12 +133,11 @@ function RichTabs() {
                                         aria-label={`${SHORT[item.title]?.[0] ?? org(item)}, ${item.period}`}
                                         onClick={() => setSel(item.title)}
                                         className={`relative flex flex-col items-center justify-center gap-2 h-[96px] w-[160px] px-4 rounded-[var(--h-r-card)] border transition-colors [&_img]:max-h-9 [&_img]:max-w-full ${
-                                            on ? "bg-[var(--h-surface)] border-[var(--h-line-strong)] shadow-[var(--h-shadow-raise)]" : "border-transparent hover:bg-[var(--h-surface)] opacity-75 hover:opacity-100"
+                                            on ? "bg-[var(--h-surface)] border-[color-mix(in_oklch,var(--h-accent)_45%,transparent)] shadow-[var(--h-shadow-raise)]" : "border-transparent hover:bg-[var(--h-surface)] opacity-70 hover:opacity-100"
                                         }`}
                                     >
                                         <Logo item={item} />
                                         <span className="tnum text-[11.5px] text-[var(--h-muted)]">{years(item.period)}</span>
-                                        <span aria-hidden className={`absolute -bottom-px left-6 right-6 h-0.5 rounded-full transition-opacity ${on ? "opacity-100" : "opacity-0"}`} style={{ background: kindColor(kind) }} />
                                     </button>
                                 );
                             })}
@@ -167,7 +165,7 @@ function RichTabs() {
                         </div>
                     ))}
                     {current && (
-                        <span className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-[var(--h-positive-subtle)] text-[var(--h-positive)] text-[12px] font-medium">
+                        <span className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-[var(--h-accent-subtle)] text-[var(--h-accent)] text-[12px] font-medium">
                             <span aria-hidden className="size-1.5 rounded-full bg-current" />In progress
                         </span>
                     )}
@@ -189,7 +187,7 @@ function CompactTimeline() {
                         <span
                             aria-hidden
                             className="absolute -left-[6px] top-1 size-[11px] rounded-full border-2"
-                            style={{ borderColor: kindColor(kind), background: isCurrent(end) ? kindColor(kind) : "var(--h-band)" }}
+                            style={{ borderColor: isCurrent(end) ? "var(--h-accent)" : "var(--h-line-strong)", background: isCurrent(end) ? "var(--h-accent)" : "var(--h-band)" }}
                         />
                         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                             <span className="tnum inline-flex items-center h-6 px-2 rounded-full bg-[var(--h-surface)] ring-1 ring-[var(--h-line)] text-[12px] font-medium">{years(item.period)}</span>
