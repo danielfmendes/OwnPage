@@ -13,29 +13,43 @@ function Title({ n }: { n: number }) {
     );
 }
 
-// Card: accent icon tile, tag, arrow, title, three-line description, outlined chips.
+// Card: a 44px icon tile and a round arrow button on top, tag and title, three lines of text,
+// and the stack set off by a divider. On hover the card lifts, the tile and arrow fill with the
+// accent, and the title takes the accent colour.
 function CardBody({ project }: { project: Project }) {
     const Icon = project.icon ?? Boxes;
     const Arrow = isExt(project) ? ArrowUpRight : ArrowRight;
     return (
         <>
-            <div className="flex items-center gap-3">
-                <span aria-hidden className="grid place-items-center size-9 shrink-0 rounded-[var(--h-r-control)] bg-[var(--h-accent-subtle)] text-[var(--h-accent)] transition-colors duration-[var(--h-dur)] group-hover:bg-[var(--h-accent)] group-hover:text-[var(--h-on-accent)]">
-                    <Icon className="size-[18px]" />
+            <div className="flex items-start justify-between gap-3">
+                <span
+                    aria-hidden
+                    className="grid place-items-center size-11 shrink-0 rounded-[12px] bg-[var(--h-accent-subtle)] text-[var(--h-accent)] ring-1 ring-inset ring-[color-mix(in_oklch,var(--h-accent)_18%,transparent)] transition-[background-color,color,transform] duration-[var(--h-slow)] ease-[var(--h-ease)] group-hover:bg-[var(--h-accent)] group-hover:text-[var(--h-on-accent)] group-hover:-rotate-6"
+                >
+                    <Icon className="size-[22px]" />
                 </span>
-                <span className="min-w-0 flex-1 truncate text-[13px] text-[var(--h-muted)]">{project.tag}</span>
-                <Arrow aria-hidden className="size-4 shrink-0 text-[var(--h-muted)] transition-[transform,color] duration-[var(--h-dur)] group-hover:translate-x-0.5 group-hover:text-[var(--h-accent)]" />
+                <span
+                    aria-hidden
+                    className="grid place-items-center size-8 shrink-0 rounded-full border border-[var(--h-line-strong)] text-[var(--h-muted)] transition-colors duration-[var(--h-dur)] group-hover:bg-[var(--h-accent)] group-hover:border-transparent group-hover:text-[var(--h-on-accent)]"
+                >
+                    <Arrow className="size-4 transition-transform duration-[var(--h-dur)] ease-[var(--h-ease)] group-hover:translate-x-px group-hover:-translate-y-px" />
+                </span>
             </div>
-            <h4 className="mt-1 text-[17px] leading-snug font-semibold">{project.title}</h4>
+            <div className="mt-3">
+                <p className="text-[12.5px] font-medium text-[var(--h-muted)] truncate">{project.tag}</p>
+                <h4 className="mt-0.5 text-[17px] leading-snug font-semibold transition-colors duration-[var(--h-dur)] group-hover:text-[var(--h-accent)]">{project.title}</h4>
+            </div>
             <p title={project.desc} className="line-clamp-3 text-[14.5px] leading-relaxed text-[var(--h-soft)]">{project.desc}</p>
-            <ul className="mt-auto pt-1 flex flex-wrap gap-1.5" aria-label="Stack">
+            <ul className="mt-auto pt-3 border-t border-[var(--h-line)] flex flex-wrap gap-1.5" aria-label="Stack">
                 {project.stack.map((s) => <li key={s} className="h-chip-outline">{s}</li>)}
             </ul>
         </>
     );
 }
 
-const cardClass = "group h-card h-tilt w-full rounded-[var(--h-r-card)] p-4 md:p-5 flex flex-col gap-2.5 hover:shadow-[var(--h-shadow-raise)] hover:border-[var(--h-line-strong)]";
+const cardClass =
+    "group h-card h-tilt w-full rounded-[var(--h-r-card)] p-5 flex flex-col gap-2.5 " +
+    "hover:shadow-[var(--h-shadow-raise)] hover:border-[color-mix(in_oklch,var(--h-accent)_35%,var(--h-line))]";
 
 // Snap carousel: arrows and a counter, the next card peeks in. Lines up with the container.
 export function ProjectGrid({ projects }: { projects: Project[] }) {

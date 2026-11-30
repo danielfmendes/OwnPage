@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { academic_projects, type AcademicProject } from "@/config/personal.tsx";
 import { useDesktop } from "./utils";
@@ -75,38 +75,33 @@ function UniRows() {
     );
 }
 
-// Description clamped to three lines with a toggle. The toggle only shows when the text is cut off.
-function ClampText({ text }: { text: string }) {
-    const ref = useRef<HTMLParagraphElement>(null);
+// Compact card for the year columns: badge and context on one line, the title, and two lines of
+// text. "More" opens the full description and the stack.
+function YearCard({ p }: { p: AcademicProject }) {
     const [open, setOpen] = useState(false);
-    const [cut, setCut] = useState(false);
-    useLayoutEffect(() => {
-        const el = ref.current;
-        if (!el) return;
-        const check = () => setCut(el.scrollHeight > el.clientHeight + 1);
-        check();
-        const ro = new ResizeObserver(check);
-        ro.observe(el);
-        return () => ro.disconnect();
-    }, []);
     return (
-        <>
-            <p ref={ref} className={`mt-1.5 text-[13.5px] leading-relaxed text-[var(--h-soft)] ${open ? "" : "line-clamp-3"}`}>{text}</p>
-            {(cut || open) && (
-                <button
-                    type="button"
-                    aria-expanded={open}
-                    onClick={() => setOpen((o) => !o)}
-                    className="h-tap mt-1 text-[13px] font-medium text-[var(--h-accent)] hover:underline underline-offset-4"
-                >
-                    {open ? "Less" : "Read more"}
-                </button>
-            )}
-        </>
+        <li className="h-card rounded-[var(--h-r-card)] p-3.5">
+            <div className="flex items-center gap-2 min-w-0">
+                <DegreeBadge p={p} />
+                <span className="min-w-0 truncate text-[12px] text-[var(--h-muted)]" title={detail(p)}>{detail(p)}</span>
+            </div>
+            <p className="mt-2 text-[15px] font-semibold leading-snug">{p.title}</p>
+            <p className={`mt-1 text-[13.5px] leading-relaxed text-[var(--h-soft)] ${open ? "" : "line-clamp-2"}`}>{p.desc}</p>
+            {open && <div className="mt-2.5"><Chips items={p.stack} /></div>}
+            <button
+                type="button"
+                aria-expanded={open}
+                onClick={() => setOpen((o) => !o)}
+                className="h-tap mt-1 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--h-accent)] hover:underline underline-offset-4"
+            >
+                {open ? "Less" : "More"}
+                <ChevronDown className={`size-3.5 transition-transform duration-[var(--h-dur)] ${open ? "rotate-180" : ""}`} aria-hidden />
+            </button>
+        </li>
     );
 }
 
-// Desktop: a column per year (newest first) with compact cards; long descriptions fold to three lines.
+// Desktop: a column per year (newest first) with compact cards.
 function UniByYear() {
     const years = [...new Set(academic_projects.map((p) => p.year))].sort((a, b) => Number(b) - Number(a));
     return (
@@ -117,19 +112,11 @@ function UniByYear() {
                 {years.map((y) => (
                     <section key={y} aria-label={y}>
                         <p className="flex items-center gap-3 mb-3">
-                            <span className="tnum text-[28px] leading-none font-semibold tracking-[-0.04em]">{y}</span>
+                            <span className="tnum text-[22px] leading-none font-semibold tracking-[-0.03em]">{y}</span>
                             <span aria-hidden className="flex-1 h-px bg-[var(--h-line-strong)]" />
                         </p>
-                        <ul className="space-y-3">
-                            {academic_projects.filter((p) => p.year === y).map((p) => (
-                                <li key={p.title} className="h-card rounded-[var(--h-r-card)] p-4">
-                                    <DegreeBadge p={p} />
-                                    <p className="mt-3 text-[15px] font-semibold leading-snug">{p.title}</p>
-                                    <p className="mt-0.5 text-[12.5px] leading-snug text-[var(--h-muted)]">{detail(p)}</p>
-                                    <ClampText text={p.desc} />
-                                    <div className="mt-3"><Chips items={p.stack} /></div>
-                                </li>
-                            ))}
+                        <ul className="space-y-2.5">
+                            {academic_projects.filter((p) => p.year === y).map((p) => <YearCard key={p.title} p={p} />)}
                         </ul>
                     </section>
                 ))}

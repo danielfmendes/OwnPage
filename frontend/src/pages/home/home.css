@@ -153,7 +153,7 @@
 
 .home .h-tilt { transition: transform var(--h-slow) var(--h-ease), box-shadow var(--h-slow) var(--h-ease), border-color var(--h-dur) var(--h-ease); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .home .h-tilt:hover { transform: translateY(-2px); }
+  .home .h-tilt:hover { transform: translateY(-3px); }
 }
 
 .home .h-chip-outline {

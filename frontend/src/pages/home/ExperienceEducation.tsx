@@ -118,8 +118,9 @@ function RichTabs() {
     return (
         <>
             <div className="flex gap-8" role="tablist" aria-label="Experience and education">
-                {groups.map(([label, entries]) => (
-                    <div key={label}>
+                {/* A vertical rule sets the Work tabs apart from the Education tabs */}
+                {groups.map(([label, entries], gi) => (
+                    <div key={label} className={gi > 0 ? "pl-8 border-l border-[var(--h-line-strong)]" : ""}>
                         <p className="mb-2"><KindTag kind={label === "Work" ? "work" : "edu"} /></p>
                         <div className="flex gap-2">
                             {entries.map(({ item, kind }) => {
