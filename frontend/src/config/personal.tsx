@@ -29,7 +29,7 @@ export const selected_projects: Project[] = [
         title: "Café BI (MSc Thesis)",
         tag: "MSc thesis",
         desc: "Guided self-service BI for small cafés, built solo and running in production on a Raspberry Pi behind Cloudflare Tunnel. A Go and PostgreSQL pipeline reconciles 6+ years of point-of-sale data with every source, the dashboard only shows what the data supports, and Python forecasts cut forecast error by more than 25% against a seasonal baseline.",
-        link: "https://cafe.danielfreiremendes.com",
+        link: "https://cafe.danielfreiremendes.com/demo",
         featured: true,
         category: "data",
         bullets: [
