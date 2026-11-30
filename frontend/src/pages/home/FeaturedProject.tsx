@@ -79,7 +79,7 @@ export function FeaturedProject({ project }: { project: Project }) {
 function BachelorThesis() {
     const t = bachelor_thesis;
     return (
-        <article className="mt-3 h-card rounded-[var(--h-r-card)] p-4 md:px-6 md:py-5">
+        <article className="mt-3 h-card rounded-[var(--h-r-card)] p-3.5 md:px-6 md:py-5">
             <div className="flex items-start justify-between gap-6">
                 <div className="min-w-0">
                     <p className="flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--h-muted)]">
@@ -88,9 +88,9 @@ function BachelorThesis() {
                     </p>
                     <h3 className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                         <span lang="de" className="text-[17px] font-semibold leading-snug">{t.title}</span>
-                        <span className="text-[13.5px] text-[var(--h-muted)]">({t.title_en})</span>
+                        <span className="hidden sm:inline text-[13.5px] text-[var(--h-muted)]">({t.title_en})</span>
                     </h3>
-                    <p className="mt-1.5 max-w-[88ch] text-[13.5px] leading-normal text-[var(--h-soft)]">{t.desc}</p>
+                    <p className="mt-1.5 max-w-[88ch] text-[13.5px] leading-normal text-[var(--h-soft)] line-clamp-2 sm:line-clamp-none">{t.desc}</p>
                 </div>
                 <div className="hidden lg:flex shrink-0 flex-col items-center gap-1.5">
                     <PdfLink />
@@ -99,21 +99,23 @@ function BachelorThesis() {
 
             <dl className="mt-3 border-y border-[var(--h-line)] divide-y divide-[var(--h-line)]" aria-label="What the benchmarks showed">
                 {t.findings.map(({ topic, result, text }) => (
-                    <div key={topic} className="grid gap-x-4 py-1.5 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:items-baseline">
-                        <dt className="text-[13px] font-semibold">{topic}</dt>
-                        <dd className="text-[13.5px] leading-normal text-[var(--h-soft)]">
+                    <div key={topic} className="py-1 leading-snug sm:py-1.5 sm:grid sm:gap-x-4 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:items-baseline">
+                        {/* Phones: the topic runs into its text, one paragraph per finding */}
+                        <dt className="inline sm:block mr-1.5 sm:mr-0 text-[13px] font-semibold leading-snug">{topic}</dt>
+                        <dd className="inline sm:block text-[13.5px] leading-snug text-[var(--h-soft)]">
                             {result} {text}
                         </dd>
                     </div>
                 ))}
             </dl>
-            <p className="mt-2.5 text-[13.5px] font-medium leading-normal">{t.takeaway}</p>
+            {/* The conclusion: a step up in size and weight, with air above it; no rule, box or colour */}
+            <p className="mt-4 text-[15px] font-semibold leading-snug tracking-[-0.01em]">{t.takeaway}</p>
 
             <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Stack">
                 {t.stack.map((s) => <li key={s} className="h-chip-outline">{s}</li>)}
             </ul>
             {/* Phones and tablets: the PDF button closes the card, full width on phones */}
-            <div className="mt-4 flex flex-col items-stretch sm:items-start gap-1.5 text-center sm:text-left lg:hidden">
+            <div className="mt-3 flex flex-col items-stretch sm:items-start gap-1.5 text-center sm:text-left lg:hidden">
                 <PdfLink />
             </div>
         </article>
