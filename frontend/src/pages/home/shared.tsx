@@ -20,14 +20,14 @@ export function ProjectLink({ project, children, ...rest }: {
     return <a href={project.link} target="_blank" rel="noopener noreferrer" {...rest}>{children}</a>;
 }
 
-// Position label and previous/next buttons of a carousel.
+// Previous/next buttons of a carousel, with an optional position label.
 export function CarouselControls({ label, item, atStart, atEnd, go }: {
-    label: string; item: string; atStart: boolean; atEnd: boolean; go: (dir: 1 | -1) => void;
+    label?: string; item: string; atStart: boolean; atEnd: boolean; go: (dir: 1 | -1) => void;
 }) {
     const btn = "grid place-items-center size-10 rounded-full border border-[var(--h-line-strong)] bg-[var(--h-surface)] hover:bg-[var(--h-inset)] disabled:opacity-40 disabled:pointer-events-none transition-colors";
     return (
         <div className="ml-auto flex shrink-0 items-center gap-2">
-            <span className="h-mono tnum mr-1 text-[12px] text-[var(--h-muted)]">{label}</span>
+            {label && <span className="h-mono tnum mr-1 text-[12px] text-[var(--h-muted)]">{label}</span>}
             <button type="button" aria-label={`Previous ${item}`} onClick={() => go(-1)} disabled={atStart} className={btn}><ArrowLeft className="size-4" aria-hidden /></button>
             <button type="button" aria-label={`Next ${item}`} onClick={() => go(1)} disabled={atEnd} className={btn}><ArrowRight className="size-4" aria-hidden /></button>
         </div>

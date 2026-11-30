@@ -37,7 +37,7 @@ export default function HomePage() {
                 </div>
                 {/* The carousel runs edge to edge and aligns its own header to the container */}
                 <div className="mt-10"><ProjectGrid projects={demo_projects} /></div>
-                <div className="h-container mt-12"><AcademicList /></div>
+                <div className="mt-12"><AcademicList /></div>
             </section>
 
             {/* Sections alternate: Work plain, Experience tinted, Skills plain, Contact tinted */}
