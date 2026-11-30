@@ -179,6 +179,9 @@
   scrollbar-width: none;
 }
 .home .h-carousel::-webkit-scrollbar { display: none; }
+/* Year carousel: stays inside the container; the padding keeps card shadows from being clipped */
+.home .h-years { scrollbar-width: none; padding: 2px 2px .75rem; margin-inline: -2px; scroll-padding-inline: 2px; }
+.home .h-years::-webkit-scrollbar { display: none; }
 @media (min-width: 768px) { .home .h-carousel { --pad: max(2rem, calc((100vw - 1080px) / 2 + 2rem)); } }
 
 /* Phones: buttons that share a row get tighter side padding */

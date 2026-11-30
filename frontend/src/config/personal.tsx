@@ -1,5 +1,5 @@
 import {
-    ActivityIcon, BrainCircuitIcon, DatabaseIcon, FlaskConicalIcon, GraduationCapIcon, LayersIcon, MapIcon,
+    ActivityIcon, BinaryIcon, BrainCircuitIcon, CopyIcon, ListTreeIcon, SplitIcon, TableIcon, DatabaseIcon, FlaskConicalIcon, GraduationCapIcon, LayersIcon, MapIcon,
     MessagesSquareIcon, WarehouseIcon, type LucideIcon,
 } from "lucide-react";
 
@@ -175,6 +175,20 @@ export const academic_projects: AcademicProject[] = [
         desc: "A budgeting app with a React web frontend, a SwiftUI iOS client and a Spring Boot REST backend with Hibernate, built in Scrum sprints.",
         stack: ["React", "Swift", "Java", "Spring Boot"],
     },
+    {
+        title: "Algorithms in Erlang",
+        context: "BSc labs, Algorithms and Data Structures, team of 2",
+        year: "2022",
+        desc: "One of my favourite courses: sorting algorithms (heapsort was my part), AVL trees, Dijkstra and Bellman-Ford in Erlang, with runtime measurements.",
+        stack: ["Erlang"],
+    },
+    {
+        title: "Badminton scoring app",
+        context: "BSc labs, Software Engineering",
+        year: "2022",
+        desc: "Live scoring for badminton doubles: an Angular app tracks points, sets and serve, and sends the final result to a Spring Boot REST API with PostgreSQL.",
+        stack: ["Angular", "TypeScript", "Java", "Spring Boot", "PostgreSQL"],
+    },
 ];
 
 // Bachelor thesis, shown as a small card under the MSc thesis. The PDF is in German.
@@ -187,11 +201,11 @@ export const bachelor_thesis = {
     desc: "How can a relational database be made faster? Five approaches, tested with automated sysbench benchmarks in Docker via GitHub Actions, mainly on MySQL 8.0.",
     // From the results and the summary chapter of the thesis.
     findings: [
-        { topic: "Data types", text: "Small types and NOT NULL pay off. INT beat CHAR by about 20% on range queries." },
-        { topic: "Indexing", text: "A full-key lookup ran about 7 times faster. Hash indexes only help exact matches." },
-        { topic: "Views", text: "A trigger-built summary table gave about 4 times the reads, with 10 to 15% slower writes." },
-        { topic: "Partitioning", text: "It pays off when partitions can be skipped. Filtering with YEAR() prevents that." },
-        { topic: "Replication", text: "One server wins on a single thread, replicas once parallel reads load the CPU." },
+        { topic: "Data types", icon: BinaryIcon, result: "INT beat CHAR by about 20%", text: "on range queries. Small types and NOT NULL pay off." },
+        { topic: "Indexing", icon: ListTreeIcon, result: "Full-key lookups ran about 7 times faster.", text: "Hash indexes only help exact matches." },
+        { topic: "Views", icon: TableIcon, result: "About 4 times the reads", text: "from a trigger-built summary table, with 10 to 15% slower writes." },
+        { topic: "Partitioning", icon: SplitIcon, result: "It pays off when partitions can be skipped.", text: "Filtering with YEAR() prevents that." },
+        { topic: "Replication", icon: CopyIcon, result: "One server wins on a single thread,", text: "replicas once parallel reads load the CPU." },
     ],
     takeaway: "No single technique wins: it depends on the workload, and combining them often works best.",
     stack: ["MySQL", "PostgreSQL", "sysbench", "Lua", "Docker", "GitHub Actions"],
@@ -334,7 +348,7 @@ export const pitch = "Business Analytics MSc student at Católica Lisbon, top of
 export const stats: { value: string; label: string; href?: string }[] = [
     { value: "18.63 / 20", label: "MSc GPA, top of programme" },
     { value: "Dean's List", label: "Católica Lisbon, 2026" },
-    { value: "12 projects", label: "built across BSc, MSc and work" },
+    { value: "14 projects", label: "built across BSc, MSc and work" },
     { value: "7 live demos", label: "you can click through on this page", href: "#work" },
 ];
 

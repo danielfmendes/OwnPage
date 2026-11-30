@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Boxes } from "lucide-react";
+import { ArrowUpRight, Boxes } from "lucide-react";
 import type { Project } from "@/config/personal.tsx";
-import { ProjectLink } from "./shared";
+import { CarouselControls, ProjectLink } from "./shared";
 
 function Title({ n }: { n: number }) {
     return (
@@ -63,17 +63,15 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
         setIdx(Math.round(el.scrollLeft / step()));
         setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4);
     };
-    const btn = "grid place-items-center size-10 rounded-full border border-[var(--h-line-strong)] bg-[var(--h-surface)] hover:bg-[var(--h-inset)] disabled:opacity-40 disabled:pointer-events-none transition-colors";
 
     return (
         <div>
             <div className="h-container flex items-center justify-between gap-4">
                 <Title n={projects.length} />
-                <div className="flex items-center gap-2">
-                    <span className="h-mono tnum mr-1 text-[12px] text-[var(--h-muted)]">{String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
-                    <button type="button" aria-label="Previous project" onClick={() => go(-1)} disabled={idx === 0} className={btn}><ArrowLeft className="size-4" aria-hidden /></button>
-                    <button type="button" aria-label="Next project" onClick={() => go(1)} disabled={atEnd} className={btn}><ArrowRight className="size-4" aria-hidden /></button>
-                </div>
+                <CarouselControls
+                    label={`${String(idx + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`}
+                    item="project" atStart={idx === 0} atEnd={atEnd} go={go}
+                />
             </div>
             <ul ref={track} onScroll={onScroll} className="h-carousel mt-5 flex gap-4 overflow-x-auto snap-x snap-mandatory pt-1 pb-5">
                 {projects.map((p) => (
