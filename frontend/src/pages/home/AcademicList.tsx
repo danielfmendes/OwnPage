@@ -29,11 +29,11 @@ function Chips({ items }: { items: string[] }) {
 function YearCard({ p }: { p: AcademicProject }) {
     const [open, setOpen] = useState(false);
     return (
-        <li className="h-card rounded-[var(--h-r-card)] p-3.5">
+        <li className="h-card rounded-[var(--h-r-card)] p-3.5 max-[479px]:p-3 max-[479px]:w-[74%] max-[479px]:shrink-0 max-[479px]:snap-start">
             <DegreeBadge p={p} />
             <p className="mt-2 text-[15px] font-semibold leading-snug">{p.title}</p>
-            <p className="mt-0.5 text-[12px] leading-snug text-[var(--h-muted)]">{detail(p)}</p>
-            <p className={`mt-1 text-[13.5px] leading-relaxed text-[var(--h-soft)] ${open ? "" : "line-clamp-2"}`}>{p.desc}</p>
+            <p className="mt-0.5 text-[12px] leading-snug text-[var(--h-muted)] max-[479px]:truncate">{detail(p)}</p>
+            <p className={`mt-1 text-[13.5px] leading-relaxed text-[var(--h-soft)] ${open ? "" : "line-clamp-2 max-[479px]:line-clamp-1"}`}>{p.desc}</p>
             {open && <div className="mt-2.5"><Chips items={p.stack} /></div>}
             <button
                 type="button"
@@ -61,15 +61,25 @@ export function AcademicList() {
                     From university <span className="tnum font-normal text-[var(--h-muted)]">{academic_projects.length}</span>
                 </h3>
                 <p className="mt-1 text-[15px] text-[var(--h-muted)]">Thesis, course and team projects without a live demo, by year.</p>
+                {/* Phones only: the per-degree split, wraps if the counts grow. */}
+                <dl className="max-[479px]:flex hidden flex-wrap gap-x-6 gap-y-2 mt-4">
+                    {(["MSc", "BSc"] as const).map((d) => (
+                        <div key={d} className="flex items-baseline gap-2">
+                            <dd className="tnum shrink-0 text-[24px] leading-none font-semibold tracking-[-0.02em]">{academic_projects.filter((p) => degree(p) === d).length}</dd>
+                            <dt className="text-[13px] text-[var(--h-muted)]">{d === "MSc" ? "Master's projects" : "Bachelor's projects"}</dt>
+                        </div>
+                    ))}
+                </dl>
             </div>
-            <div role="group" aria-label="University projects by year, scrolls sideways" tabIndex={0} className="h-carousel mt-4 flex items-start gap-4 overflow-x-auto snap-x snap-mandatory pt-1 pb-3">
+            {/* Desktop: one carousel of year columns. Phones: each year is a row, its projects scroll sideways. */}
+            <div role="group" aria-label="University projects by year" tabIndex={0} className="h-carousel mt-4 flex items-start gap-4 overflow-x-auto snap-x snap-mandatory pt-1 pb-3 max-[479px]:flex-col max-[479px]:gap-5 max-[479px]:overflow-visible max-[479px]:snap-none">
                 {years.map((y) => (
-                    <section key={y} aria-label={y} className="snap-start shrink-0 w-[88%] min-[480px]:w-[320px] lg:w-[338px]">
-                        <p className="flex items-center gap-3 mb-3">
+                    <section key={y} aria-label={y} className="snap-start shrink-0 w-[88%] min-[480px]:w-[320px] lg:w-[338px] max-[479px]:w-full max-[479px]:snap-none">
+                        <p className="flex items-center gap-3 mb-3 max-[479px]:mb-2">
                             <span className="tnum text-[22px] leading-none font-semibold tracking-[-0.03em]">{y}</span>
                             <span aria-hidden className="flex-1 h-px bg-[var(--h-line-strong)]" />
                         </p>
-                        <ul className="space-y-2.5">
+                        <ul className="space-y-2.5 min-w-0 max-[479px]:space-y-0 max-[479px]:flex max-[479px]:gap-2.5 max-[479px]:-mx-6 max-[479px]:px-6 max-[479px]:overflow-x-auto max-[479px]:snap-x max-[479px]:snap-mandatory max-[479px]:scroll-px-6 max-[479px]:pb-1 max-[479px]:[scrollbar-width:none]">
                             {academic_projects.filter((p) => p.year === y).map((p) => <YearCard key={p.title} p={p} />)}
                         </ul>
                     </section>
