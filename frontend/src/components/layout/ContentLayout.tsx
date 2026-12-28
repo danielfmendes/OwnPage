@@ -40,7 +40,7 @@ interface LayoutContentProps {
 function LayoutContent({ title, isOpen, setIsOpen, children }: LayoutContentProps) {
     const { toggleSidebar, openMobile } = useSidebar();
     const isMobile = useIsMobile();
-    const leftPosition = isOpen ? 256 : 48;
+    const leftPosition = isOpen ? "16rem" : "3rem";
 
     const updateSidebarState = (next: boolean) => {
         localStorage.setItem(SIDEBAR_COOKIE_KEY, String(next));
@@ -88,7 +88,7 @@ function LayoutContent({ title, isOpen, setIsOpen, children }: LayoutContentProp
                                    focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring
                                    disabled:pointer-events-none disabled:opacity-50
                                    w-8 h-8 flex items-center justify-center"
-                        style={{ zIndex: 50, left: `${leftPosition}px` }}
+                        style={{ zIndex: 50, left: leftPosition }}
                         variant="outline"
                         size="icon"
                         data-sidebar="trigger"

@@ -4,7 +4,7 @@ import {
 } from "lucide-react";
 import {Twitter, Github} from "lucide-legacy";
 
-export function SourceIcon({source, size = 12}: { source: string, size?: number }) {
+export function SourceIcon({source, size = "0.75rem"}: { source: string, size?: string }) {
     if (!source) return <MessageSquare size={size} className="text-zinc-400"/>;
 
     const s = source.toLowerCase();

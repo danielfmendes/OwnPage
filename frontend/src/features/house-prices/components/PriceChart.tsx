@@ -17,6 +17,7 @@ import { useDashboard } from '@/features/house-prices/context/DashboardContext';
 import { aggregateByMonth, filterRecords } from '@/features/house-prices/lib/dataUtils';
 import { cn } from '@/features/house-prices/lib/utils';
 import type { HabitacaoRecord } from '@/features/house-prices/lib/types';
+import { usePx } from '@/utils/use-px';
 
 function useIsDark() {
   const [isDark, setIsDark] = useState(() =>
@@ -82,6 +83,7 @@ function volumeByMonth(records: HabitacaoRecord[]): Map<string, number> {
 function NullTooltip() { return null; }
 
 export function PriceChart() {
+  const px = usePx();
   const {
     filteredData, districtData, tipoVenda, metric, setMetric, drilldown, isDrillLoading,
   } = useDashboard();
@@ -325,7 +327,7 @@ export function PriceChart() {
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart
                 data={chartData}
-                margin={{ top: 4, right: 8, left: 0, bottom: 0 }}
+                margin={{ top: px(4), right: px(8), left: 0, bottom: 0 }}
                 onMouseMove={(data) => {
                   if (data?.isTooltipActive && data.activeTooltipIndex !== undefined) {
                     setHoverIndex(data.activeTooltipIndex as number);
@@ -345,7 +347,7 @@ export function PriceChart() {
                   dataKey="mes_ano"
                   ticks={xTicks}
                   tickFormatter={xTickFmt}
-                  tick={{ fill: textColor, fontSize: 10 }}
+                  tick={{ fill: textColor, fontSize: px(10) }}
                   axisLine={false}
                   tickLine={false}
                   interval="preserveStartEnd"
@@ -354,19 +356,19 @@ export function PriceChart() {
                 <YAxis
                   yAxisId="price"
                   tickFormatter={v => fmtPrice(v, metric, tipoVenda)}
-                  tick={{ fill: textColor, fontSize: 10 }}
+                  tick={{ fill: textColor, fontSize: px(10) }}
                   axisLine={false}
                   tickLine={false}
-                  width={64}
+                  width={px(64)}
                 />
                 <YAxis
                   yAxisId="volume"
                   orientation="right"
                   tickFormatter={v => v >= 1000 ? `${(v / 1000).toFixed(0)}k` : `${v}`}
-                  tick={{ fill: textColor, fontSize: 9 }}
+                  tick={{ fill: textColor, fontSize: px(9) }}
                   axisLine={false}
                   tickLine={false}
-                  width={28}
+                  width={px(28)}
                 />
 
                 {/* Invisible tooltip — gives us the cursor line & onMouseMove events */}
@@ -454,7 +456,7 @@ export function PriceChart() {
                       yAxisId="price"
                       x={chartData[anchorIndex].mes_ano}
                       y={chartData[anchorIndex].price}
-                      r={4}
+                      r={px(4)}
                       fill={isUp ? '#10b981' : '#f43f5e'}
                       stroke={isDark ? '#0f172a' : '#ffffff'}
                       strokeWidth={2}
@@ -484,7 +486,7 @@ export function PriceChart() {
                   strokeWidth={2}
                   dot={false}
                   activeDot={{
-                    r: 5,
+                    r: px(5),
                     fill: lineColor,
                     stroke: isDark ? '#0f172a' : '#ffffff',
                     strokeWidth: 2,

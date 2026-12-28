@@ -4,6 +4,7 @@ import {
 import type {TooltipContentProps} from 'recharts';
 import {Card, CardContent, CardHeader, CardTitle} from "@/features/feedback-pulse/components/ui/card";
 import {LayoutGrid} from "lucide-react";
+import { usePx } from '@/utils/use-px';
 
 const ClusterTooltip = ({active, payload}: Partial<TooltipContentProps>) => {
     if (active && payload && payload.length) {
@@ -39,13 +40,14 @@ const ClusterTooltip = ({active, payload}: Partial<TooltipContentProps>) => {
 export type ClusterPoint = { x: number; y: number; z: number; fill: string; fullName: string; originalUrgency: number; sentiment: string };
 
 export function TopicLandscape({data}: { data: ClusterPoint[] }) {
+    const px = usePx();
     return (
         <Card
             className="border-zinc-200/60 dark:border-zinc-800 shadow-sm bg-white dark:bg-zinc-900/50 backdrop-blur-sm flex flex-col h-[340px]">
             <CardHeader className="pt-3 pb-1 px-6 border-b border-zinc-100 dark:border-zinc-800/50">
                 <CardTitle
                     className="text-lg font-bold flex items-center gap-2 leading-none text-zinc-900 dark:text-zinc-100">
-                    <LayoutGrid size={18} className="text-zinc-500 dark:text-zinc-400"/> Topic Landscape
+                    <LayoutGrid size="1.125rem" className="text-zinc-500 dark:text-zinc-400"/> Topic Landscape
                 </CardTitle>
             </CardHeader>
             <CardContent className="flex-1 p-0 relative">
@@ -64,13 +66,13 @@ export function TopicLandscape({data}: { data: ClusterPoint[] }) {
                 </div>
 
                 <ResponsiveContainer width="100%" height="100%">
-                    <ScatterChart margin={{top: 15, right: 30, bottom: 15, left: 30}}>
+                    <ScatterChart margin={{top: px(15), right: px(30), bottom: px(15), left: px(30)}}>
                         {/* Grid and Lines - Using theme-aware colors */}
                         <CartesianGrid strokeDasharray="3 3" stroke="currentColor"
                                        className="text-zinc-200 dark:text-zinc-800"/>
                         <XAxis type="number" dataKey="x" domain={[0.5, 5.5]} hide/>
                         <YAxis type="number" dataKey="y" domain={[-12, 12]} hide/>
-                        <ZAxis type="number" dataKey="z" range={[50, 400]}/>
+                        <ZAxis type="number" dataKey="z" range={[px(px(50)), px(px(400))]}/>
                         <Tooltip cursor={{
                             strokeDasharray: '3 3',
                             stroke: 'currentColor',

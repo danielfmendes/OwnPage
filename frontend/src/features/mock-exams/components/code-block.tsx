@@ -1,6 +1,7 @@
 import Editor from "@monaco-editor/react"
 import { useTheme } from "next-themes"
 import { cn } from "@/features/mock-exams/lib/utils"
+import { usePx } from "@/utils/use-px"
 
 /** Read-only Monaco editor used purely for syntax-highlighted code display. */
 export function CodeBlock({
@@ -13,8 +14,9 @@ export function CodeBlock({
   className?: string
 }) {
   const { resolvedTheme } = useTheme()
+  const px = usePx()
   const lines = code.split("\n").length
-  const height = Math.min(lines * 19 + 16, 440)
+  const height = px(Math.min(lines * 19 + 16, 440))
 
   return (
     <div className={cn("overflow-hidden rounded-lg border", className)}>
@@ -30,13 +32,13 @@ export function CodeBlock({
           minimap: { enabled: false },
           scrollBeyondLastLine: false,
           lineNumbers: "on",
-          fontSize: 13,
+          fontSize: px(13),
           contextmenu: false,
           wordWrap: "on",
           renderLineHighlight: "none",
           overviewRulerLanes: 0,
           scrollbar: { alwaysConsumeMouseWheel: false },
-          padding: { top: 8, bottom: 8 },
+          padding: { top: px(8), bottom: px(8) },
           automaticLayout: true,
         }}
       />

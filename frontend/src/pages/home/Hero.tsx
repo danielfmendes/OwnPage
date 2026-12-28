@@ -43,7 +43,7 @@ export function Hero() {
                 <div className="relative m-[18px] lg:mr-4 shrink-0">
                     <span aria-hidden className="h-orbit" />
                     <Portrait
-                        sizes="(min-width: 768px) 300px, 176px"
+                        sizes="(min-width: 1600px) 17vw, (min-width: 768px) 300px, 176px"
                         className="relative block size-[176px] md:size-[300px] object-cover object-[50%_22%] rounded-full bg-[var(--h-inset)] border-[5px] md:border-8 border-[var(--h-surface)] shadow-[var(--h-shadow-raise)]"
                     />
                 </div>

@@ -26,11 +26,11 @@ export function Sparkline({
   }, []);
 
   if (!data || data.length < 2) {
-    return <div style={{ height }} />;
+    return <div style={{ height: `${height / 16}rem` }} />;
   }
   const gradId = `spark-${color.replace(/[^a-z0-9]/gi, '')}`;
   return (
-    <div style={{ width: '100%', height }}>
+    <div style={{ width: '100%', height: `${height / 16}rem` }}>
       {ready && (
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 2, right: 0, left: 0, bottom: 0 }}>

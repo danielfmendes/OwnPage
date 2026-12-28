@@ -18,7 +18,7 @@ export function Footer() {
     return (
         <footer className="border-t bg-background">
             <div
-                className={`${isHomePage ? "max-w-[1080px] md:px-8" : "max-w-7xl"} mx-auto px-6 py-4 md:py-0 md:h-14 flex flex-col md:flex-row items-center justify-between text-xs text-muted-foreground gap-4 md:gap-0`}>
+                className={`${isHomePage ? "max-w-(--wide-text) md:px-8" : "max-w-(--wide-app)"} mx-auto px-6 py-4 md:py-0 md:h-14 flex flex-col md:flex-row items-center justify-between text-xs text-muted-foreground gap-4 md:gap-0`}>
 
                 <div className="flex items-center gap-2">
                     {isHomePage ? (
@@ -53,11 +53,11 @@ export function Footer() {
                     <div className="flex items-center gap-3 pointer-coarse:gap-7">
                         <a href={social_links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"
                            className="pointer-coarse:p-3.5 pointer-coarse:-m-3.5 hover:text-foreground transition-colors">
-                            <GithubIcon size={16}/>
+                            <GithubIcon size="1rem"/>
                         </a>
                         <a href={social_links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"
                            className="pointer-coarse:p-3.5 pointer-coarse:-m-3.5 hover:text-foreground transition-colors">
-                            <LinkedinIcon size={16}/>
+                            <LinkedinIcon size="1rem"/>
                         </a>
                     </div>
                 </div>

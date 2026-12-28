@@ -55,6 +55,9 @@
 
 :root {
   --radius: 0.625rem;
+  /* Page widths: the portfolio and the apps with dashboards. Both take more room on a large screen. */
+  --wide-text: clamp(67.5rem, 58vw, 82rem);
+  --wide-app: clamp(80rem, 72vw, 108rem);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -139,8 +142,11 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* From 1600 x 900 on everything grows together, as far as width and height both allow.
+     Sizes in px become rem in vite.config.ts, code that needs pixels asks usePx(). */
   html {
     @apply font-sans;
+    font-size: clamp(100%, min(100% + (100vw - 100rem) * 0.0037, 100% + (100vh - 56.25rem) * 0.0074), 150%);
   }
 
   /* Recharts surfaces become focusable on click and pick up the global

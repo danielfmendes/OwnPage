@@ -8,10 +8,10 @@ import {SourceIcon} from "@/features/feedback-pulse/components/SourceIcon";
 import type {FeedbackItem} from "@/features/feedback-pulse/lib/api";
 
 const SortIcon = ({active, direction}: { active: boolean, direction: 'asc' | 'desc' }) => {
-    if (!active) return <ArrowUpDown size={12} className="ml-1 text-zinc-300 dark:text-zinc-600 opacity-50"/>;
+    if (!active) return <ArrowUpDown size="0.75rem" className="ml-1 text-zinc-300 dark:text-zinc-600 opacity-50"/>;
     return direction === 'asc'
-        ? <ArrowUp size={12} className="ml-1 text-zinc-900 dark:text-zinc-100"/>
-        : <ArrowDown size={12} className="ml-1 text-zinc-900 dark:text-zinc-100"/>;
+        ? <ArrowUp size="0.75rem" className="ml-1 text-zinc-900 dark:text-zinc-100"/>
+        : <ArrowDown size="0.75rem" className="ml-1 text-zinc-900 dark:text-zinc-100"/>;
 }
 
 interface TriageQueueProps {
@@ -37,7 +37,7 @@ export function TriageQueue({items, sortConfig, onSort, filterUrgency, setFilter
             <CardHeader className="border-b border-zinc-100 dark:border-zinc-800/50 pt-3 pb-2 px-6 shrink-0">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <Zap size={18} className="text-amber-500" fill="currentColor"/>
+                        <Zap size="1.125rem" className="text-amber-500" fill="currentColor"/>
                         <div>
                             <CardTitle className="text-lg font-bold leading-none text-zinc-900 dark:text-zinc-100">Triage
                                 Queue</CardTitle>
@@ -146,7 +146,7 @@ export function TriageQueue({items, sortConfig, onSort, filterUrgency, setFilter
                                 </td>
                                 <td className="px-6 py-2 align-top text-zinc-500 dark:text-zinc-400">
                                     <div className="flex items-center gap-1.5 mt-0.5">
-                                        <SourceIcon source={item.source} size={12}/>
+                                        <SourceIcon source={item.source} size="0.75rem"/>
                                         <span className="capitalize">{item.source}</span>
                                     </div>
                                 </td>

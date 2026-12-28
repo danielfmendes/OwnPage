@@ -380,7 +380,7 @@ export function LisbonMap() {
             style={{
               left: tip.x + 14,
               top: tip.y + 14,
-              maxWidth: 220,
+              maxWidth: '13.75rem',
             }}
           >
             <div className="font-semibold">{tip.name}</div>

@@ -81,8 +81,8 @@ export function Gallery() {
                 <div
                     id={cell.id}
                     style={{
-                        width: 600,
-                        height: 320,
+                        width: "37.5rem",
+                        height: "20rem",
                         position: "relative",
                         overflow: "hidden",
                         background: "#f4f4f5",
