@@ -73,7 +73,7 @@ export function ChannelIntensity({items}: ChannelIntensityProps) {
             <CardHeader className="pt-3 pb-1 px-6 shrink-0 border-b border-zinc-100 dark:border-zinc-800/50">
                 <CardTitle
                     className="text-lg font-bold flex items-center gap-2 leading-none text-zinc-900 dark:text-zinc-100">
-                    <BarChart3 size={18} className="text-zinc-500 dark:text-zinc-400"/> Channel Intensity
+                    <BarChart3 size="1.125rem" className="text-zinc-500 dark:text-zinc-400"/> Channel Intensity
                 </CardTitle>
             </CardHeader>
             <CardContent className="flex-1 px-6 py-2 flex flex-col justify-center">
@@ -84,16 +84,16 @@ export function ChannelIntensity({items}: ChannelIntensityProps) {
                         <div
                             className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider self-end leading-none">Topic
                         </div>
-                        <div className="flex justify-center"><Twitter size={14}
+                        <div className="flex justify-center"><Twitter size="0.875rem"
                                                                       className="text-zinc-400 dark:text-zinc-500"/>
                         </div>
-                        <div className="flex justify-center"><MessageCircle size={14}
+                        <div className="flex justify-center"><MessageCircle size="0.875rem"
                                                                             className="text-zinc-400 dark:text-zinc-500"/>
                         </div>
-                        <div className="flex justify-center"><Github size={14}
+                        <div className="flex justify-center"><Github size="0.875rem"
                                                                      className="text-zinc-400 dark:text-zinc-500"/>
                         </div>
-                        <div className="flex justify-center"><Mail size={14}
+                        <div className="flex justify-center"><Mail size="0.875rem"
                                                                    className="text-zinc-400 dark:text-zinc-500"/></div>
                     </div>
 

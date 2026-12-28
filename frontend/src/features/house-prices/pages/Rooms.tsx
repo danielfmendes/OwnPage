@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/fea
 import { useDashboard } from '@/features/house-prices/context/DashboardContext';
 import { cn } from '@/features/house-prices/lib/utils';
 import type { HabitacaoRecord } from '@/features/house-prices/lib/types';
+import { usePx } from '@/utils/use-px';
 
 function useIsDark() {
   const [isDark, setIsDark] = useState(() =>
@@ -169,6 +170,7 @@ function YoyPill({ value }: { value: number }) {
 }
 
 export function Rooms() {
+  const px = usePx();
   const { districtData, tipoVenda } = useDashboard();
   const isDark = useIsDark();
   const isMobile = useIsMobile();
@@ -325,21 +327,21 @@ export function Rooms() {
                   {/* Rooms variant: editorial / minimalist look — fluid
                       "natural" curves, thinner strokes, no grid. The eye
                       compares trajectories more than exact values here. */}
-                  <LineChart data={trend} margin={{ top: 5, right: 10, left: 10, bottom: 5 }}>
+                  <LineChart data={trend} margin={{ top: px(5), right: px(10), left: px(10), bottom: px(5) }}>
                     <XAxis
                       dataKey="mes_ano"
-                      tick={{ fill: textColor, fontSize: 10 }}
+                      tick={{ fill: textColor, fontSize: px(10) }}
                       axisLine={false}
                       tickLine={false}
                       interval="preserveStartEnd"
-                      minTickGap={40}
+                      minTickGap={px(40)}
                     />
                     <YAxis
                       tickFormatter={v => `€${v}`}
-                      tick={{ fill: textColor, fontSize: 10 }}
+                      tick={{ fill: textColor, fontSize: px(10) }}
                       axisLine={false}
                       tickLine={false}
-                      width={60}
+                      width={px(60)}
                     />
                     <Tooltip
                       contentStyle={{
@@ -347,12 +349,12 @@ export function Rooms() {
                         border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
                         borderRadius: '8px',
                         color: isDark ? '#f1f5f9' : '#0f172a',
-                        fontSize: '12px',
+                        fontSize: '0.75rem',
                       }}
                       cursor={{ stroke: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)', strokeWidth: 1, strokeDasharray: '2 4' }}
                       formatter={(value, name) => [fmtM2(Number(value)), name]}
                     />
-                    <Legend wrapperStyle={{ fontSize: '11px' }} iconType="plainline" />
+                    <Legend wrapperStyle={{ fontSize: '0.6875rem' }} iconType="plainline" />
                     {ROOM_ORDER.map(key => (
                       <Line
                         key={key}
@@ -361,7 +363,7 @@ export function Rooms() {
                         stroke={ROOM_COLORS[key]}
                         strokeWidth={1.75}
                         dot={false}
-                        activeDot={{ r: 4 }}
+                        activeDot={{ r: px(4) }}
                         connectNulls
                       />
                     ))}
@@ -385,7 +387,7 @@ export function Rooms() {
                   <BarChart
                     data={muniMix}
                     layout="vertical"
-                    margin={{ top: 5, right: isMobile ? 8 : 20, left: 0, bottom: 5 }}
+                    margin={{ top: px(5), right: isMobile ? 8 : px(20), left: 0, bottom: px(5) }}
                   >
                     <CartesianGrid strokeDasharray="3 3" stroke={gridColor} horizontal={false} />
                     <XAxis
@@ -394,28 +396,28 @@ export function Rooms() {
                       ticks={isMobile ? [0, 50, 100] : [0, 25, 50, 75, 100]}
                       allowDataOverflow
                       tickFormatter={v => `${v}%`}
-                      tick={{ fill: textColor, fontSize: 10 }}
+                      tick={{ fill: textColor, fontSize: px(10) }}
                       axisLine={false}
                       tickLine={false}
                     />
                     <YAxis
                       type="category"
                       dataKey="municipio"
-                      tick={{ fill: textColor, fontSize: 10 }}
+                      tick={{ fill: textColor, fontSize: px(10) }}
                       axisLine={false}
                       tickLine={false}
-                      width={isMobile ? 70 : 100}
+                      width={isMobile ? 70 : px(100)}
                     />
                     <Tooltip
                       contentStyle={{
                         backgroundColor: isDark ? '#1e293b' : '#ffffff',
                         border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
                         borderRadius: '8px',
-                        fontSize: '12px',
+                        fontSize: '0.75rem',
                       }}
                       formatter={(value, name) => [`${value}%`, name]}
                     />
-                    <Legend wrapperStyle={{ fontSize: '11px' }} />
+                    <Legend wrapperStyle={{ fontSize: '0.6875rem' }} />
                     {ROOM_ORDER.map(key => (
                       <Bar
                         key={key}

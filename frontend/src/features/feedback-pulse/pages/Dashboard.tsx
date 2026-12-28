@@ -28,7 +28,7 @@ const StatCard = ({title, value, trendUp, icon: Icon}: {
             </div>
             <div
                 className={`h-8 w-8 rounded-full flex items-center justify-center ${trendUp ? 'bg-emerald-100/50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400' : 'bg-rose-100/50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400'}`}>
-                <Icon size={16}/>
+                <Icon size="1rem"/>
             </div>
         </CardContent>
     </Card>
@@ -38,7 +38,7 @@ const StatCard = ({title, value, trendUp, icon: Icon}: {
 function DashboardSkeleton() {
     return (
         <div className="min-h-screen bg-zinc-50/50 dark:bg-black p-4 transition-colors">
-            <div className="mx-auto max-w-7xl space-y-4">
+            <div className="mx-auto max-w-(--wide-app) space-y-4">
                 <div className="flex justify-between items-center py-2">
                     <div className="space-y-2">
                         <Skeleton className="h-8 w-48 rounded-lg dark:bg-zinc-800"/>
@@ -229,7 +229,7 @@ export default function Dashboard() {
     return (
         <div
             className="min-h-screen bg-zinc-50/50 dark:bg-black p-4 font-sans text-zinc-900 dark:text-zinc-100 transition-colors">
-            <div className="mx-auto max-w-7xl space-y-4">
+            <div className="mx-auto max-w-(--wide-app) space-y-4">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 py-2">
                     <div>
                         <h1 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">Feedback

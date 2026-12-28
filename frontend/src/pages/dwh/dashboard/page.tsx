@@ -22,6 +22,7 @@ import { MetricStats } from "@/pages/dwh/dashboard/revenue-graph";
 import { BikeModels } from "@/pages/dwh/dashboard/time-graph";
 import CitiesList from "@/pages/dwh/dashboard/cities-list";
 import { useRoleStore } from "@/utils/roleManagementState";
+import { unit } from "@/utils/use-px";
 
 export default function DashboardPage() {
     const { t } = useTranslation();
@@ -58,13 +59,14 @@ export default function DashboardPage() {
     useEffect(() => {
         const measure = () => {
             if (!containerRef.current) return;
-            const footerHeight = 57;
-            const fullHeight = window.innerHeight - containerRef.current.getBoundingClientRect().top - 16 - footerHeight;
+            const u = unit();
+            const footerHeight = 57 * u;
+            const fullHeight = window.innerHeight - containerRef.current.getBoundingClientRect().top - 16 * u - footerHeight;
 
-            const newMetricHeight = Math.max(226, Math.round(fullHeight * 0.29));
+            const newMetricHeight = Math.max(226 * u, Math.round(fullHeight * 0.29));
             let newOtherHeight;
-            if (newMetricHeight == 226) {
-                newOtherHeight = fullHeight - newMetricHeight - 20;
+            if (newMetricHeight == 226 * u) {
+                newOtherHeight = fullHeight - newMetricHeight - 20 * u;
             } else {
                 newOtherHeight = Math.round(fullHeight * 0.69);
             }

@@ -19,6 +19,7 @@ import {
 import { useDashboard } from '@/features/house-prices/context/DashboardContext';
 import { cn } from '@/features/house-prices/lib/utils';
 import type { HabitacaoRecord } from '@/features/house-prices/lib/types';
+import { usePx } from '@/utils/use-px';
 
 type SignalKind =
   | 'trends'
@@ -311,6 +312,7 @@ function collectAvailableMunis(rawByKind: Partial<Record<SignalKind, unknown[]>>
 // ─────────────────────────────────────────────────────────────────────────────
 
 export function Signals() {
+  const px = usePx();
   const { districtData, tipoVenda } = useDashboard();
   const isDark = useIsDark();
 
@@ -537,7 +539,7 @@ export function Signals() {
         stroke={cfg.color}
         strokeWidth={2}
         dot={false}
-        activeDot={{ r: 4 }}
+        activeDot={{ r: px(4) }}
         connectNulls
         isAnimationActive={false}
       />
@@ -827,11 +829,11 @@ export function Signals() {
           ) : (
             <div className="h-[300px] w-full sm:h-[380px]">
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={points} margin={{ top: 8, right: 12, left: 4, bottom: 4 }}>
+                <ComposedChart data={points} margin={{ top: px(8), right: px(12), left: px(4), bottom: px(4) }}>
                   <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
                   <XAxis
                     dataKey="mes_ano"
-                    tick={{ fill: textColor, fontSize: 10 }}
+                    tick={{ fill: textColor, fontSize: px(10) }}
                     axisLine={false}
                     tickLine={false}
                     interval={Math.max(0, Math.floor(points.length / 8))}
@@ -840,10 +842,10 @@ export function Signals() {
                   {effectiveMode === 'indexed' ? (
                     <YAxis
                       tickFormatter={v => `${Math.round(v - 100) >= 0 ? '+' : ''}${Math.round(v - 100)}%`}
-                      tick={{ fill: textColor, fontSize: 10 }}
+                      tick={{ fill: textColor, fontSize: px(10) }}
                       axisLine={false}
                       tickLine={false}
-                      width={56}
+                      width={px(56)}
                     />
                   ) : (
                     <>
@@ -851,20 +853,20 @@ export function Signals() {
                         yAxisId="price"
                         orientation="left"
                         tickFormatter={v => `€${Math.round(v / 100) * 100}`}
-                        tick={{ fill: PRICE_COLOR, fontSize: 10 }}
+                        tick={{ fill: PRICE_COLOR, fontSize: px(10) }}
                         axisLine={false}
                         tickLine={false}
-                        width={64}
+                        width={px(64)}
                       />
                       {lonelySignal && (
                         <YAxis
                           yAxisId="signal"
                           orientation="right"
                           tickFormatter={lonelySignal.fmt}
-                          tick={{ fill: lonelySignal.color, fontSize: 10 }}
+                          tick={{ fill: lonelySignal.color, fontSize: px(10) }}
                           axisLine={false}
                           tickLine={false}
-                          width={56}
+                          width={px(56)}
                         />
                       )}
                     </>
@@ -887,7 +889,7 @@ export function Signals() {
                             backgroundColor: isDark ? 'rgba(15,23,42,0.96)' : 'rgba(255,255,255,0.98)',
                             border: `1px solid ${isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)'}`,
                             color: isDark ? '#f1f5f9' : '#0f172a',
-                            fontSize: '12px',
+                            fontSize: '0.75rem',
                             minWidth: '220px',
                           }}
                         >
@@ -949,7 +951,7 @@ export function Signals() {
                     }}
                   />
                   <Legend
-                    wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }}
+                    wrapperStyle={{ fontSize: '0.6875rem', paddingTop: '0.5rem' }}
                     iconType="plainline"
                   />
 
@@ -958,7 +960,7 @@ export function Signals() {
                       <Line
                         type="monotone" dataKey="priceIdx" name={priceLineLabel}
                         stroke={PRICE_COLOR} strokeWidth={2.25} dot={false}
-                        activeDot={{ r: 4 }} connectNulls
+                        activeDot={{ r: px(4) }} connectNulls
                       />
                       {activeConfigs.map(cfg => renderSignalSeries(cfg, `i_${cfg.id}`, undefined))}
                     </>
@@ -967,7 +969,7 @@ export function Signals() {
                       <Line
                         yAxisId="price" type="monotone" dataKey="price" name={priceLineLabel}
                         stroke={PRICE_COLOR} strokeWidth={2.25} dot={false}
-                        activeDot={{ r: 4 }} connectNulls
+                        activeDot={{ r: px(4) }} connectNulls
                       />
                       {lonelySignal && renderSignalSeries(lonelySignal, `s_${lonelySignal.id}`, 'signal')}
                     </>

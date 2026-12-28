@@ -12,6 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
 import { useIsMobile } from "@/utils/use-mobile";
 import { BarChart3 } from "lucide-react";
+import { usePx } from "@/utils/use-px";
 
 interface Props {
     graphData: GraphData[];
@@ -35,12 +36,13 @@ export function MetricStats({
     isLoadingGraphDataData,
     maxHeight,
 }: Props) {
+    const px = usePx();
     const { t } = useTranslation();
     const { theme } = useTheme();
     const chartColor = theme === "dark" ? "white" : "black";
     const isMobile = useIsMobile();
     const dynamicHeightStyle = {
-        height: isMobile ? 80 : maxHeight - 146,
+        height: isMobile ? 80 : maxHeight - px(146),
         width: "100%",
     };
 
@@ -125,8 +127,8 @@ export function MetricStats({
                                     strokeWidth={2}
                                     dataKey="revenue"
                                     stroke={chartColor}
-                                    activeDot={{ r: 6 }}
-                                    dot={{ r: 3, fill: chartColor }}
+                                    activeDot={{ r: px(6) }}
+                                    dot={{ r: px(3), fill: chartColor }}
                                 />
                             </LineChart>
                         </ChartContainer>

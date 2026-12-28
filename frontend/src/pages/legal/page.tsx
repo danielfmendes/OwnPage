@@ -26,7 +26,7 @@ export default function LegalPage() {
     );
 
     const content = (
-        <div className="mx-auto max-w-[1080px] px-6 md:px-8 py-12 md:py-20">
+        <div className="mx-auto max-w-(--wide-text) px-6 md:px-8 py-12 md:py-20">
             <h1 className="text-[clamp(2rem,4vw,2.75rem)] leading-tight font-semibold tracking-[-0.03em] text-[var(--h-fg,var(--foreground))]">
                 Legal notice &amp; privacy
             </h1>

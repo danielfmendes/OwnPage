@@ -26,6 +26,7 @@ import { type BikeSales } from "@/models/api";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 import { useIsMobile } from "@/utils/use-mobile";
+import { usePx } from "@/utils/use-px";
 
 interface Props {
     bikeData: BikeSales[] | null;
@@ -34,10 +35,11 @@ interface Props {
 }
 
 export function BikeModels({ bikeData, isLoading, maxHeight }: Props) {
+    const px = usePx();
     const { t } = useTranslation();
     const isMobile = useIsMobile();
     const dynamicHeightStyle = {
-        height: isMobile ? 300 : maxHeight - 130,
+        height: isMobile ? 300 : maxHeight - px(130),
         width: "100%",
     };
 
@@ -205,7 +207,7 @@ export function BikeModels({ bikeData, isLoading, maxHeight }: Props) {
                     <ChartContainer config={chartConfig} style={dynamicHeightStyle}>
                         <LineChart
                             data={chartData}
-                            margin={{ top: 5, right: 10, left: 10, bottom: 0 }}
+                            margin={{ top: px(5), right: px(10), left: px(10), bottom: 0 }}
                         >
                             {selectedModels.map((modelName, index) => (
                                 <Line
@@ -214,9 +216,9 @@ export function BikeModels({ bikeData, isLoading, maxHeight }: Props) {
                                     dataKey={modelName}
                                     stroke={modelColors[index % modelColors.length]}
                                     strokeWidth={2}
-                                    dot={{ r: 3, fill: modelColors[index % modelColors.length] }}
+                                    dot={{ r: px(3), fill: modelColors[index % modelColors.length] }}
                                     activeDot={{
-                                        r: 6,
+                                        r: px(6),
                                         fill: modelColors[index % modelColors.length],
                                     }}
                                 />
@@ -226,7 +228,7 @@ export function BikeModels({ bikeData, isLoading, maxHeight }: Props) {
                                 tickFormatter={(tick) => tick}
                                 axisLine={false}
                                 tickLine={false}
-                                tick={{ fontSize: 12, fill: "#555" }}
+                                tick={{ fontSize: px(12), fill: "#555" }}
                             />
                             <Tooltip
                                 content={({ active, payload }) => {

@@ -128,7 +128,7 @@ export function MessageList({sessionId, onNewMessageSent}: MessageListProps) {
                                 {messages.length === 0 && (
                                     <div
                                         className="flex flex-col items-center justify-center h-[50vh] text-center opacity-40">
-                                        <Bot size={32} className="text-zinc-400 dark:text-zinc-600 mb-4"/>
+                                        <Bot size="2rem" className="text-zinc-400 dark:text-zinc-600 mb-4"/>
                                         <p className="text-sm italic text-zinc-600 dark:text-zinc-400">New session
                                             started. How can I assist you?</p>
                                     </div>
@@ -139,8 +139,8 @@ export function MessageList({sessionId, onNewMessageSent}: MessageListProps) {
                                          className={`flex items-start gap-3 sm:gap-4 ${m.role === "user" ? "flex-row-reverse" : "flex-row"} animate-in fade-in slide-in-from-bottom-2 duration-300`}>
                                         <div
                                             className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 border ${m.role === "user" ? "bg-blue-600 border-blue-400" : "bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 shadow-sm"}`}>
-                                            {m.role === "user" ? <User size={14} className="text-white"/> :
-                                                <Bot size={14} className="text-blue-600 dark:text-blue-400"/>}
+                                            {m.role === "user" ? <User size="0.875rem" className="text-white"/> :
+                                                <Bot size="0.875rem" className="text-blue-600 dark:text-blue-400"/>}
                                         </div>
                                         <div
                                             className={`text-sm p-4 rounded-2xl border ${m.role === "user" ? "bg-blue-600 border-blue-500 text-white rounded-tr-none shadow-blue-500/10" : "bg-zinc-50 dark:bg-zinc-900/50 text-zinc-800 dark:text-zinc-200 border-zinc-200 dark:border-zinc-800 rounded-tl-none shadow-sm max-w-[85%]"} backdrop-blur-md`}>

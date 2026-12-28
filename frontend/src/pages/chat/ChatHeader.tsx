@@ -26,7 +26,7 @@ export function ChatHeader({toggleSidebar, aiMode, setAiMode, userEmail}: ChatHe
             <div className="flex items-center gap-4">
                 <Button variant="ghost" size="icon" className="lg:hidden text-zinc-500 dark:text-zinc-400"
                         onClick={toggleSidebar}>
-                    <Menu size={20}/>
+                    <Menu size="1.25rem"/>
                 </Button>
 
                 <Link to="/" className="flex items-center gap-2 group transition-all">
@@ -50,7 +50,7 @@ export function ChatHeader({toggleSidebar, aiMode, setAiMode, userEmail}: ChatHe
                         >
                             <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"/>
                             {aiMode.charAt(0).toUpperCase() + aiMode.slice(1)}
-                            <ChevronDown size={14} className="text-zinc-500"/>
+                            <ChevronDown size="0.875rem" className="text-zinc-500"/>
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end"
@@ -68,7 +68,7 @@ export function ChatHeader({toggleSidebar, aiMode, setAiMode, userEmail}: ChatHe
                                 }`}
                             >
                                 {mode}
-                                {aiMode === mode && <Check size={14}
+                                {aiMode === mode && <Check size="0.875rem"
                                                            className="text-blue-600 dark:text-blue-500 animate-in zoom-in duration-200"/>}
                             </DropdownMenuItem>
                         ))}
@@ -99,7 +99,7 @@ export function ChatHeader({toggleSidebar, aiMode, setAiMode, userEmail}: ChatHe
                     </div>
                     <div
                         className="w-9 h-9 rounded-full bg-gradient-to-tr bg-blue-600 border-blue-400 flex items-center justify-center border shadow-lg cursor-pointer">
-                        <User size={18} className="text-white"/>
+                        <User size="1.125rem" className="text-white"/>
                     </div>
                 </div>
             </div>

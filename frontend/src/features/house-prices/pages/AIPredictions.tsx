@@ -17,6 +17,7 @@ import { aggregateByMonth, generateForecast, wavg } from '@/features/house-price
 import { Sparkline } from '@/features/house-prices/components/Sparkline';
 import { cn } from '@/features/house-prices/lib/utils';
 import type { HabitacaoRecord } from '@/features/house-prices/lib/types';
+import { usePx } from '@/utils/use-px';
 
 function useIsDark() {
   const [isDark, setIsDark] = useState(() =>
@@ -127,6 +128,7 @@ function confidenceLabel(months: number): { label: string; tone: string } {
 }
 
 export function AIPredictions() {
+  const px = usePx();
   const { filteredData, metric, drilldown, districtData, tipoVenda } = useDashboard();
   const isDark = useIsDark();
 
@@ -238,7 +240,7 @@ export function AIPredictions() {
         <CardContent>
           <div className="h-[320px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={combined} margin={{ top: 5, right: 10, left: 10, bottom: 5 }}>
+              <AreaChart data={combined} margin={{ top: px(5), right: px(10), left: px(10), bottom: px(5) }}>
                 <defs>
                   <linearGradient id="colorHist" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />
@@ -252,18 +254,18 @@ export function AIPredictions() {
                 <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
                 <XAxis
                   dataKey="mes_ano"
-                  tick={{ fill: textColor, fontSize: 10 }}
+                  tick={{ fill: textColor, fontSize: px(10) }}
                   axisLine={false}
                   tickLine={false}
                   interval="preserveStartEnd"
-                  minTickGap={40}
+                  minTickGap={px(40)}
                 />
                 <YAxis
                   tickFormatter={v => formatVal(v)}
-                  tick={{ fill: textColor, fontSize: 10 }}
+                  tick={{ fill: textColor, fontSize: px(10) }}
                   axisLine={false}
                   tickLine={false}
-                  width={72}
+                  width={px(72)}
                 />
                 <Tooltip
                   contentStyle={{
@@ -271,7 +273,7 @@ export function AIPredictions() {
                     border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
                     borderRadius: '8px',
                     color: isDark ? '#f1f5f9' : '#0f172a',
-                    fontSize: '12px',
+                    fontSize: '0.75rem',
                   }}
                   formatter={(value, name) => [formatVal(Number(value)), name]}
                 />
@@ -284,7 +286,7 @@ export function AIPredictions() {
                       value: 'Forecast →',
                       position: 'insideTopRight',
                       fill: textColor,
-                      fontSize: 10,
+                      fontSize: px(10),
                     }}
                   />
                 )}
@@ -311,7 +313,7 @@ export function AIPredictions() {
                   fill="url(#colorHist)"
                   name="Historical"
                   dot={false}
-                  activeDot={{ r: 4, fill: '#3b82f6' }}
+                  activeDot={{ r: px(4), fill: '#3b82f6' }}
                 />
               </AreaChart>
             </ResponsiveContainer>

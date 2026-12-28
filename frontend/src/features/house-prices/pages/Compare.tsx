@@ -12,6 +12,7 @@ import { getMunicipioStats, getParishStats } from '@/features/house-prices/lib/d
 import { useAvaliaData } from '@/features/house-prices/hooks/useAvaliaData';
 import { cn } from '@/features/house-prices/lib/utils';
 import type { MunicipioStat, HabitacaoRecord } from '@/features/house-prices/lib/types';
+import { usePx } from '@/utils/use-px';
 
 type CompareScope = 'munis' | 'parishes';
 
@@ -327,6 +328,7 @@ function MatrixCell({
 }
 
 export function Compare() {
+  const px = usePx();
   const { districtData, tipoVenda } = useDashboard();
   const isDark = useIsDark();
 
@@ -616,22 +618,22 @@ export function Compare() {
                       dots so you can read off the raw monthly value at each
                       side-by-side data point, plus a solid horizontal grid
                       for precise visual alignment between scopes. */}
-                  <LineChart data={combinedChart} margin={{ top: 5, right: 10, left: 10, bottom: 5 }}>
+                  <LineChart data={combinedChart} margin={{ top: px(5), right: px(10), left: px(10), bottom: px(5) }}>
                     <CartesianGrid stroke={gridColor} vertical={false} />
                     <XAxis
                       dataKey="mes_ano"
-                      tick={{ fill: textColor, fontSize: 10 }}
+                      tick={{ fill: textColor, fontSize: px(10) }}
                       axisLine={false}
                       tickLine={false}
                       interval="preserveStartEnd"
-                      minTickGap={40}
+                      minTickGap={px(40)}
                     />
                     <YAxis
                       tickFormatter={v => `€${Math.round(v / 100) * 100}`}
-                      tick={{ fill: textColor, fontSize: 10 }}
+                      tick={{ fill: textColor, fontSize: px(10) }}
                       axisLine={false}
                       tickLine={false}
-                      width={72}
+                      width={px(72)}
                     />
                     <Tooltip
                       contentStyle={{
@@ -639,12 +641,12 @@ export function Compare() {
                         border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
                         borderRadius: '8px',
                         color: isDark ? '#f1f5f9' : '#0f172a',
-                        fontSize: '12px',
+                        fontSize: '0.75rem',
                       }}
                       formatter={(value) => fmtM2(Number(value))}
                     />
                     <Legend
-                      wrapperStyle={{ fontSize: '11px' }}
+                      wrapperStyle={{ fontSize: '0.6875rem' }}
                       iconType="plainline"
                     />
                     {selected.map((name, i) => (
@@ -654,8 +656,8 @@ export function Compare() {
                         dataKey={name}
                         stroke={colorOf(i)}
                         strokeWidth={2.5}
-                        dot={{ r: 2, fill: colorOf(i), strokeWidth: 0 }}
-                        activeDot={{ r: 5 }}
+                        dot={{ r: px(2), fill: colorOf(i), strokeWidth: 0 }}
+                        activeDot={{ r: px(5) }}
                         connectNulls
                       />
                     ))}

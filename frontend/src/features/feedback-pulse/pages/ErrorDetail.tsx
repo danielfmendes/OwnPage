@@ -57,7 +57,7 @@ export default function ErrorDetail() {
                 <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                     <Button variant="outline" size="icon" onClick={() => navigate("/feedback-pulse")}
                             className="h-9 w-9 rounded-full shadow-sm bg-white dark:bg-zinc-900">
-                        <ArrowLeft size={16}/>
+                        <ArrowLeft size="1rem"/>
                     </Button>
                     <div>
                         <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
@@ -73,7 +73,7 @@ export default function ErrorDetail() {
                             onClick={handleCopyLink}
                             className={`gap-2 text-xs bg-white dark:bg-zinc-900 transition-all duration-300 ${isLinkCopied ? "border-emerald-500 text-emerald-600 dark:text-emerald-400" : ""}`}
                         >
-                            {isLinkCopied ? <Check size={12}/> : <Copy size={12}/>}
+                            {isLinkCopied ? <Check size="0.75rem"/> : <Copy size="0.75rem"/>}
                             {isLinkCopied ? "Copied Link" : "Copy Link"}
                         </Button>
                     </div>
@@ -103,7 +103,7 @@ export default function ErrorDetail() {
                             {item.root_cause && (
                                 <div className="space-y-3">
                                     <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                                        <Zap size={14} className="text-amber-500" fill="currentColor"/> AI Root Cause
+                                        <Zap size="0.875rem" className="text-amber-500" fill="currentColor"/> AI Root Cause
                                         Analysis
                                     </h4>
                                     <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -117,7 +117,7 @@ export default function ErrorDetail() {
                                 <div className="space-y-3">
                                     <div className="flex items-center justify-between">
                                         <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                                            <Terminal size={14} className="text-emerald-500"/> Suggested Fix
+                                            <Terminal size="0.875rem" className="text-emerald-500"/> Suggested Fix
                                         </h4>
                                     </div>
 
@@ -138,12 +138,12 @@ export default function ErrorDetail() {
                             </CardHeader>
                             <CardContent className="space-y-3 px-4 pb-4 text-sm">
                                 <div className="flex items-center justify-between">
-                                    <span className="text-zinc-500 flex items-center gap-2 text-xs"><User size={12}/> Author</span>
+                                    <span className="text-zinc-500 flex items-center gap-2 text-xs"><User size="0.75rem"/> Author</span>
                                     <span className="font-medium text-xs">{item.author || 'Anonymous'}</span>
                                 </div>
                                 <Separator/>
                                 <div className="flex items-center justify-between">
-                                    <span className="text-zinc-500 flex items-center gap-2 text-xs"><Clock size={12}/> Sentiment</span>
+                                    <span className="text-zinc-500 flex items-center gap-2 text-xs"><Clock size="0.75rem"/> Sentiment</span>
                                     <Badge variant="secondary"
                                            className={`capitalize ${item.sentiment_score === 'negative' ? 'text-red-500' : 'text-green-500'}`}>
                                         {item.sentiment_score}
@@ -152,7 +152,7 @@ export default function ErrorDetail() {
                                 <Separator/>
                                 <div className="flex items-center justify-between">
                                     <span className="text-zinc-500 flex items-center gap-2 text-xs">
-                                        <SourceIcon source={item.source} size={12}/> Source
+                                        <SourceIcon source={item.source} size="0.75rem"/> Source
                                     </span>
                                     <span className="font-medium text-xs capitalize">{item.source}</span>
                                 </div>

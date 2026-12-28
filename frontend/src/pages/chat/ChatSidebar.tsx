@@ -48,7 +48,7 @@ export function ChatSidebar({ isOpen, setOpen, sessions, activeId, setActiveId, 
                         disabled={sessions.length >= 5}
                         className="w-full justify-start gap-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl h-12 mb-4 shadow-lg shadow-blue-600/20 disabled:opacity-50"
                     >
-                        <Plus size={18} />
+                        <Plus size="1.125rem" />
                         New Chat ({sessions.length}/5)
                     </Button>
 
@@ -67,7 +67,7 @@ export function ChatSidebar({ isOpen, setOpen, sessions, activeId, setActiveId, 
                                             : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-900/50 border-transparent"
                                         }`}
                                 >
-                                    <MessageSquare size={16} className="shrink-0" />
+                                    <MessageSquare size="1rem" className="shrink-0" />
                                     <span className="truncate block max-w-[180px] text-left">
                                         {s.title || "New Conversation"}
                                     </span>
@@ -83,7 +83,7 @@ export function ChatSidebar({ isOpen, setOpen, sessions, activeId, setActiveId, 
                             variant="ghost"
                             className="w-full justify-start gap-3 text-zinc-500 dark:text-zinc-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-400/10 rounded-xl"
                         >
-                            <LogOut size={18} /> Sign Out
+                            <LogOut size="1.125rem" /> Sign Out
                         </Button>
                     </div>
                 </div>

@@ -11,8 +11,10 @@ import {api} from "@/features/feedback-pulse/lib/api";
 // One shape for all three results: a single item, a bulk count, or an error
 type SimulateResult = { type?: 'single' | 'bulk'; success?: boolean; id?: string; count?: number; error?: string };
 import {INITIAL_LOAD_JSON, SINGLE_TEMPLATE} from "../lib/template.ts";
+import {usePx} from '@/utils/use-px';
 
 export function IngestionPlayground() {
+    const px = usePx();
     const [mode, setMode] = useState("single");
     const [jsonInput, setJsonInput] = useState(SINGLE_TEMPLATE);
     const [bulkInput, setBulkInput] = useState(JSON.stringify(INITIAL_LOAD_JSON, null, 2));
@@ -143,7 +145,7 @@ export function IngestionPlayground() {
         <Dialog open={open} onOpenChange={handleOpenChange}>
             <DialogTrigger asChild>
                 <Button variant="outline" className="gap-2 border-dashed hidden md:flex">
-                    <Play size={14}/> Simulate / Seed Data
+                    <Play size="0.875rem"/> Simulate / Seed Data
                 </Button>
             </DialogTrigger>
 
@@ -157,8 +159,8 @@ export function IngestionPlayground() {
                 <div className="flex flex-col gap-4 py-2">
                     <Tabs value={mode} onValueChange={setMode} className="w-full">
                         <TabsList className="grid w-full grid-cols-2 mb-4">
-                            <TabsTrigger value="single" className="gap-2"><Braces size={14}/> Single Item</TabsTrigger>
-                            <TabsTrigger value="bulk" className="gap-2"><List size={14}/> Bulk Load (Seed)</TabsTrigger>
+                            <TabsTrigger value="single" className="gap-2"><Braces size="0.875rem"/> Single Item</TabsTrigger>
+                            <TabsTrigger value="bulk" className="gap-2"><List size="0.875rem"/> Bulk Load (Seed)</TabsTrigger>
                         </TabsList>
 
                         <div
@@ -168,7 +170,7 @@ export function IngestionPlayground() {
                                     className="h-[300px] md:h-[400px] border rounded-md overflow-hidden dark:border-zinc-800">
                                     <Editor height="100%" defaultLanguage="json" value={jsonInput}
                                             onChange={(val) => setJsonInput(val || "")} theme={editorTheme} options={{
-                                        minimap: {enabled: false}, fontSize: 14, padding: {top: 16, bottom: 16}
+                                        minimap: {enabled: false}, fontSize: px(14), padding: {top: px(16), bottom: px(16)}
                                     }}/>
                                 </div>
                             </TabsContent>
@@ -178,7 +180,7 @@ export function IngestionPlayground() {
                                     className="h-[300px] md:h-[400px] border rounded-md overflow-hidden dark:border-zinc-800">
                                     <Editor height="100%" defaultLanguage="json" value={bulkInput}
                                             onChange={(val) => setBulkInput(val || "")} theme={editorTheme} options={{
-                                        minimap: {enabled: true}, fontSize: 13, padding: {top: 16, bottom: 16}
+                                        minimap: {enabled: true}, fontSize: px(13), padding: {top: px(16), bottom: px(16)}
                                     }}/>
                                 </div>
                             </TabsContent>
@@ -224,12 +226,12 @@ export function IngestionPlayground() {
                                 {response.error ?
                                     <div
                                         className="mt-0.5 p-1 rounded-full bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400">
-                                        <AlertCircle size={18}/>
+                                        <AlertCircle size="1.125rem"/>
                                     </div>
                                     :
                                     <div
                                         className="mt-0.5 p-1 rounded-full bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400">
-                                        <CheckCircle2 size={18}/>
+                                        <CheckCircle2 size="1.125rem"/>
                                     </div>
                                 }
 
@@ -240,7 +242,7 @@ export function IngestionPlayground() {
                                         </h4>
                                         <Button size="sm" variant="ghost" onClick={() => handleOpenChange(false)}
                                                 className="h-6 w-6 p-0 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-full">
-                                            <X size={14}/>
+                                            <X size="0.875rem"/>
                                         </Button>
                                     </div>
 
@@ -276,12 +278,12 @@ export function IngestionPlayground() {
                             <>
                                 <Button variant="outline" onClick={handleReset} disabled={isPolling}
                                         className="flex-1 h-11">
-                                    <RefreshCw size={14} className="mr-2"/> Run Again
+                                    <RefreshCw size="0.875rem" className="mr-2"/> Run Again
                                 </Button>
                                 <Button onClick={() => handleOpenChange(false)} disabled={isPolling}
                                         className="flex-1 h-11 bg-zinc-900 dark:bg-zinc-50 hover:bg-zinc-800 dark:hover:bg-zinc-200">
-                                    {isPolling ? <Loader2 size={16} className="animate-spin mr-2"/> :
-                                        <Check size={16} className="mr-2"/>}
+                                    {isPolling ? <Loader2 size="1rem" className="animate-spin mr-2"/> :
+                                        <Check size="1rem" className="mr-2"/>}
                                     {isPolling ? "Waiting..." : "Done"}
                                 </Button>
                             </>

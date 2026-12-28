@@ -251,13 +251,13 @@ export function SimpleTable<TData>({
                             {/* Navigation Buttons */}
                             <div className="flex items-center space-x-4 mt-2">
                                 <Button variant="outline" onClick={prev} aria-label="Previous">
-                                    <ChevronLeft size={20} />
+                                    <ChevronLeft size="1.25rem" />
                                 </Button>
                                 <span className="min-w-[2rem] text-center">
                                     {currentIndex + 1} / {data.length}
                                 </span>
                                 <Button variant="outline" onClick={next} aria-label="Next">
-                                    <ChevronRight size={20} />
+                                    <ChevronRight size="1.25rem" />
                                 </Button>
                             </div>
                         </div>

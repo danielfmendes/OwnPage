@@ -144,7 +144,7 @@ export function TopNav() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur-xl supports-[backdrop-filter]:bg-background/50">
       {/* Desktop / tablet — three-column layout so the nav sits in the true center */}
-      <div className="mx-auto hidden h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-6 px-6 md:grid">
+      <div className="mx-auto hidden h-16 max-w-(--wide-app) grid-cols-[1fr_auto_1fr] items-center gap-6 px-6 md:grid">
         <div className="justify-self-start">
           <Logo />
         </div>
@@ -158,7 +158,7 @@ export function TopNav() {
 
       {/* Mobile — logo + hamburger + theme toggle */}
       <div className="md:hidden">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4">
+        <div className="mx-auto flex h-14 max-w-(--wide-app) items-center justify-between px-4">
           <Logo />
           <div className="flex items-center gap-2">
             <ThemeToggle />

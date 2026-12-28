@@ -60,7 +60,7 @@
 .dark .home ::selection { background: oklch(0.663 0.169 255.917 / .3); }
 
 /* Semantic helpers */
-.home .h-container { max-width: 1080px; margin-inline: auto; padding-inline: 1.5rem; }
+.home .h-container { max-width: var(--wide-text); margin-inline: auto; padding-inline: 1.5rem; }
 @media (min-width: 768px) { .home .h-container { padding-inline: 2rem; } }
 
 .home .h-section { padding-block: 3rem; }
@@ -174,12 +174,12 @@
 
 /* Demo carousel: first card lines up with the container, the last one can scroll fully in */
 .home .h-carousel {
-  --pad: max(1.5rem, calc((100vw - 1080px) / 2 + 1.5rem));
+  --pad: max(1.5rem, calc((100vw - var(--wide-text)) / 2 + 1.5rem));
   padding-inline: var(--pad); scroll-padding-inline: var(--pad);
   scrollbar-width: none;
 }
 .home .h-carousel::-webkit-scrollbar { display: none; }
-@media (min-width: 768px) { .home .h-carousel { --pad: max(2rem, calc((100vw - 1080px) / 2 + 2rem)); } }
+@media (min-width: 768px) { .home .h-carousel { --pad: max(2rem, calc((100vw - var(--wide-text)) / 2 + 2rem)); } }
 
 /* Phones: buttons that share a row get tighter side padding */
 @media (max-width: 639px) {

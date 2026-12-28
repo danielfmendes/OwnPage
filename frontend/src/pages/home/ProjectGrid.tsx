@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { ArrowUpRight, Boxes } from "lucide-react";
 import type { Project } from "@/config/personal.tsx";
 import { CarouselControls, ProjectLink } from "./shared";
+import { unit } from "@/utils/use-px";
 
 function Title({ n }: { n: number }) {
     return (
@@ -55,7 +56,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
     const track = useRef<HTMLUListElement>(null);
     const [idx, setIdx] = useState(0);
     const [atEnd, setAtEnd] = useState(false);
-    const step = () => (track.current?.querySelector("li")?.clientWidth ?? 300) + 16;
+    const step = () => (track.current?.querySelector("li")?.clientWidth ?? 300) + 16 * unit();
     const go = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * step(), behavior: "smooth" });
     const onScroll = () => {
         const el = track.current;

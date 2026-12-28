@@ -11,6 +11,7 @@ import { useDashboard } from '@/features/house-prices/context/DashboardContext';
 import { wavg, minusYear } from '@/features/house-prices/lib/dataUtils';
 import { cn } from '@/features/house-prices/lib/utils';
 import type { HabitacaoRecord } from '@/features/house-prices/lib/types';
+import { usePx } from '@/utils/use-px';
 
 function useIsDark() {
   const [isDark, setIsDark] = useState(() =>
@@ -149,6 +150,7 @@ function yoyColor(pct: number | null, isDark: boolean): string {
 }
 
 export function TimeMachine() {
+  const px = usePx();
   const { districtData, tipoVenda } = useDashboard();
   const isDark = useIsDark();
 
@@ -306,7 +308,7 @@ export function TimeMachine() {
         {/* Inline trace above the slider — shows the district's price path */}
         <div className="relative mb-3 h-[64px] w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={districtSeries} margin={{ top: 4, right: 0, left: 0, bottom: 0 }}>
+            <AreaChart data={districtSeries} margin={{ top: px(4), right: 0, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="tmDistrictFill" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#6366f1" stopOpacity={0.35} />
@@ -511,22 +513,22 @@ export function TimeMachine() {
               </div>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chartData} margin={{ top: 5, right: 20, left: 40, bottom: 5 }} layout="vertical">
+                <BarChart data={chartData} margin={{ top: px(5), right: px(20), left: px(40), bottom: px(5) }} layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" stroke={gridColor} horizontal={false} />
                   <XAxis
                     type="number"
                     tickFormatter={v => `€${v}`}
-                    tick={{ fill: textColor, fontSize: 10 }}
+                    tick={{ fill: textColor, fontSize: px(10) }}
                     axisLine={false}
                     tickLine={false}
                   />
                   <YAxis
                     type="category"
                     dataKey="municipio"
-                    tick={{ fill: textColor, fontSize: 10 }}
+                    tick={{ fill: textColor, fontSize: px(10) }}
                     axisLine={false}
                     tickLine={false}
-                    width={110}
+                    width={px(110)}
                   />
                   <Tooltip
                     cursor={{ fill: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)' }}
@@ -534,7 +536,7 @@ export function TimeMachine() {
                       backgroundColor: isDark ? '#1e293b' : '#ffffff',
                       border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
                       borderRadius: '8px',
-                      fontSize: '12px',
+                      fontSize: '0.75rem',
                     }}
                     formatter={(value) => [`€${Number(value).toLocaleString('pt-PT')}/m²`, 'Price']}
                   />
